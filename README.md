@@ -30,6 +30,17 @@ uv run saa all     # full pipeline; works in PowerShell, bash and CI
 
 A `Makefile` wraps the same commands for anyone with GNU make.
 
+**Data location:** by default data goes in `./data`. To keep tens of GB out of a synced folder (OneDrive, Dropbox), create a `.env` file in the repo root with `SAA_DATA_DIR=C:/path/outside/sync`. The file is gitignored.
+
+**Phase 1 ingest** (`uv run saa ingest all`) downloads:
+- MEPS 2019–2024, about 125 MB
+- Part D Prescribers 2019–2024, kept as Parquet only
+- 31 quarters of Part D formulary files, read directly from CMS's zips
+- monthly plan enrollment
+- SVI and HPSA
+
+`uv run saa ingest --help` lists the individual steps. Downloads resume, and finished steps are skipped on rerun.
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use

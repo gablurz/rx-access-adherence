@@ -2,7 +2,7 @@
 
 Status: **Phase 0 approved 2026-12-02 with the decisions in section 10.** Last updated 2026-12-02.
 
-All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Items marked **(verify P1)** are assumptions that Phase 1 will confirm against the codebooks before any code depends on them.
+All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phase 1 changed.
 
 ---
 
@@ -53,9 +53,10 @@ Differences between the two get called out rather than averaged away.
 
 We use the standard 2-year files only. COVID-era extensions (Panel 23: HC-226/HC-236; Panel 24: HC-235/HC-245) add rounds 6–9, which would make follow-up uneven across panels. They are excluded.
 
-Additional MEPS files (verify P1):
-- **Pooled linkage variance file (HC-036, latest edition).** Gives consistent `VARSTR`/`VARPSU` when pooling years.
-- **Condition-event link (CLNK) appendix files** for each year. They link a purchase to the ICD-10/CCSR condition it treats, to describe indications by class.
+Additional MEPS files (confirmed in Phase 1):
+- **Pooled linkage variance file, HC-036 (1996–2024 edition, `h36u24`).** Gives consistent strata/PSUs (`STRA9624`, `PSU9624`) when pooling years.
+- **Condition-event link (CLNK) appendix files:** HC-213IF1, HC-220IF1, HC-229IF1 (2019–21), HC-239I, HC-248I, HC-254I (2022–24). They link a purchase (`LINKIDX` = `EVNTIDX`) to the ICD-10/CCSR condition it treats, to describe indications by class.
+- The **longitudinal files carry each round's start and end month/year** (`BEGRFM1`…`ENDRFY5`) plus the 2-year weight `LONGWT`. Persistence timing can therefore use real calendar months per round, not just round numbers.
 
 **Download pattern (verified):** `https://meps.ahrq.gov/mepsweb/data_files/pufs/h{num}/h{num}dta.zip` (Stata). For example, `h254a/h254adta.zip` returns 200 with 6.6 MB. ASCII/SAS/XLSX variants exist; we use Stata via `pyreadstat`. Codebooks are at `.../data_stats/download_data/pufs/h{num}/h{num}cb.pdf`.
 
@@ -67,7 +68,7 @@ Additional MEPS files (verify P1):
 - Payments: `RXSFyyX` (self/family = OOP), `RXPVyyX`, `RXMRyyX`, `RXMDyyX`, … , `RXXPyyX` (total)
 - Pharmacy: `PHARTP1`–`PHARTP6` (pharmacy type, e.g. mail order)
 
-Whether the same variables exist in 2019–2022 and 2024 is **(verify P1)**. Note the HC-248A erratum (Aug 2025), which corrected `RXDRGNAM`/`TC` values for a few NDCs. We apply it.
+All of these exist in every year 2019–2024 (Phase 1 check). Note the HC-248A erratum (Aug 2025), which corrected `RXDRGNAM`/`TC` values for a few NDCs. We apply it.
 
 > **Domain note:** MEPS interviews each household in 5 rounds over about 2 years. Each "panel" is a new cohort. Prescription purchases are reported by round, not by date, so time resolution is about 5 months. That is the main difference from claims data, which carry the exact fill date.
 
@@ -96,7 +97,7 @@ All CMS files come from the data.cms.gov catalog `https://data.cms.gov/data.json
 
 CPSC suppresses county cells with ≤ 10 enrollees, so plan-level weights sum enrollment across counties and ignore suppressed cells. Lost enrollment is reported.
 
-SPUF component files we expect (verify P1): plan information, basic drugs formulary (`FORMULARY_ID`, `RXCUI`, `NDC`, `TIER_LEVEL_VALUE`, `PRIOR_AUTHORIZATION_YN`, `STEP_THERAPY_YN`, `QUANTITY_LIMIT_YN`), beneficiary cost (copay/coinsurance by tier and phase), excluded drugs, insulin, pharmacy networks, pricing, geographic locator (county → PDP/MA region).
+SPUF component files (confirmed from the CMS sample files): plan information, basic drugs formulary (`FORMULARY_ID`, `RXCUI`, `NDC`, `TIER_LEVEL_VALUE`, `PRIOR_AUTHORIZATION_YN`, `STEP_THERAPY_YN`, `QUANTITY_LIMIT_YN`), beneficiary cost (copay/coinsurance by tier and phase), excluded drugs, insulin, pharmacy networks, pricing, geographic locator (county → PDP/MA region).
 
 ### Drug reference data (no license required)
 
@@ -192,7 +193,7 @@ Notation: an **episode** is a person × ingredient, followed within one panel (r
 **Eligibility:** person in scope for all rounds observed, ingredient is chronic, and `RXDAYSUP`/payments are not missing. Persons who die or become institutionalized are censored at their last in-scope round.
 
 **L1: Non-persistence (primary label, new starts only)**
-- *New start:* `RXBEGYRX/RXBEGMM` falls on or after the month of the person's round-1 interview and the first purchase is in rounds 1–3, which leaves ≥ 2 rounds of follow-up. Fallback if start month/year is missing (missingness checked in P1): no purchase in round 1 and first purchase in rounds 2–3, a washout approach.
+- *New start (revised after Phase 1; start month is missing on ~2/3 of records):* the first purchase of the ingredient in the panel is in rounds 2–3 (round 1 serves as a washout, so prevalent users are excluded), **and** `RXBEGYRX`, when reported, is ≥ the panel's first data year. Start time = the start of the first-purchase round, using that round's calendar dates from the longitudinal file. `RXBEGMM`, when present, refines it. Requiring a round-1 washout costs sample but avoids treating long-term users as new.
 - *Non-persistent = 1* if the ingredient has **no purchase in any later round** through round 5 (or the person's last in-scope round).
 - Strict ingredient-level non-persistence is the **primary label** (decision D2).
 
@@ -213,9 +214,10 @@ Each new-start episode gets one of four mutually exclusive outcomes at end of fo
 - *Survival form:* time = rounds from start to last round with a purchase. Event = no further purchases. Interval-censored, because we only know the round. Modeled as a discrete-time hazard (pooled logistic) plus lifelines interval-censored Weibull/Cox for comparison.
 
 **L2: Low adherence proxy (prevalent and new users, person × ingredient × calendar year)**
-- `DSR = min(1, Σ RXDAYSUP / days_at_risk)`, where `days_at_risk` = 365 for users who started before the year, and from mid-month of `RXBEGMM` to Dec 31 for users who started that year (or to end of scope).
+- `DSR = min(1, Σ days_supplied / days_at_risk)`, where `days_at_risk` = days in the year the person was in scope, from the start of the first-purchase round for users who started that year.
+- *Days supplied is "don't know" (−8) on 25–31% of purchases* (Phase 1). Those are imputed in silver: the person's own units/day for the same ingredient in other fills, else the NDC-level median units/day, applied to `RXQUANTY`. Every imputed value is flagged.
 - *Low adherence = 1* if DSR < 0.8. Requires ≥ 2 purchases in the year.
-- This is an **MPR-style days-supply ratio, not true PDC.** Without fill dates we can't remove overlapping supply, so it is biased upward and we treat it as a proxy. A sensitivity run excludes records with imputed days supplied.
+- This is an **MPR-style days-supply ratio, not true PDC.** Without fill dates we can't remove overlapping supply, so it is biased upward and we treat it as a proxy. A sensitivity run excludes person-ingredient-years with any imputed days supplied (ours or AHRQ's `IMPFLAG`).
 
 **L3: Cost-related burden**
 - *Primary (drug level, decision D3):* OOP share = Σ `RXSFyyX` / Σ `RXXPyyX` for the person × ingredient × year. High = **≥ 0.5** (the patient pays at least half).
@@ -339,3 +341,18 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | D8 | LLM explainer | Dropped; replaced by a plain-language `docs/OVERVIEW.md` + Streamlit landing page |
 | D9 | Task runner | GNU make isn't installed (and WSL has no Linux distro), so the **`saa` CLI is the primary runner** (`uv run saa all`), which works the same in PowerShell, Git Bash and CI. The Makefile stays as an optional thin wrapper |
 | D10 | License | MIT. Commits use the GitHub no-reply identity, set repo-locally |
+
+---
+
+## 11. Phase 1 findings that change the plan
+
+| Finding | Impact | Change |
+|---|---|---|
+| `RXBEGMM` (start month) is "cannot be computed" (−15) or missing on 65–70% of purchases; `RXBEGYRX` is missing on 15–18% | Can't build new starts from start dates alone | New start = first purchase in rounds 2–3 with a round-1 washout (§5) |
+| `RXDAYSUP` = −8 ("don't know") on 25–31% of purchases | DSR would drop a quarter of fills | Impute from units/day; flag; sensitivity without imputed (§5) |
+| Longitudinal files carry calendar start/end month for all 5 rounds | Better time resolution than round numbers | Survival time in months between round boundaries (still interval-censored) |
+| 2024 PMED already includes Panel 29 (rounds 1–3) | Panel 29 has no year-2 data yet | Panel 29 excluded from persistence; kept for calendar-year metrics |
+| CPSC enrollment is published at a stable URL only from Feb 2020 | No enrollment weights for 2019 formulary quarters | 2019 quarters report the unweighted metric only |
+| SPUF plans use SSA county codes | Need FIPS to join SVI/HPSA | SSA → FIPS crosswalk taken from the CPSC enrollment file (both codes present) |
+| SPUF zips are ~2.5 GB, ~90% of it the pharmacy-network file | 31 quarters ≈ 77 GB to download | Members are read straight from the remote zip; networks reduced to per-plan and per-ZIP summaries (a few hundred KB per quarter) |
+| Some CMS/HRSA files are Windows-1252 or have ragged rows | Strict CSV reads fail | Converter transcodes and pads; bronze keeps all values as text |
