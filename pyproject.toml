@@ -64,3 +64,7 @@ addopts = "-q"
 python_version = "3.11"
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*", "pyreadstat"]
+ignore_missing_imports = true

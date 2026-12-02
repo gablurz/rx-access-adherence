@@ -6,7 +6,25 @@ import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = Path(os.environ.get("SAA_DATA_DIR", REPO_ROOT / "data"))
+
+
+def _read_dotenv(path: Path) -> dict[str, str]:
+    """Minimal KEY=VALUE reader for the gitignored `.env` (no extra dependency)."""
+    out: dict[str, str] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
+
+
+_DOTENV = _read_dotenv(REPO_ROOT / ".env")
+
+# Data can live outside the repo (e.g. off a OneDrive-synced folder): set SAA_DATA_DIR in the
+# environment or in `.env`. Defaults to ./data.
+DATA_DIR = Path(os.environ.get("SAA_DATA_DIR") or _DOTENV.get("SAA_DATA_DIR") or REPO_ROOT / "data")
 
 RAW_DIR = DATA_DIR / "raw"
 BRONZE_DIR = DATA_DIR / "bronze"
