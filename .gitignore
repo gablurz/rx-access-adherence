@@ -1,0 +1,41 @@
+# --- Data: never committed (MEPS DUA + size). Only .gitkeep placeholders are tracked.
+data/**
+!data/*/
+!data/**/.gitkeep
+*.zip
+*.dta
+*.ssp
+*.sas7bdat
+*.xpt
+*.duckdb
+*.duckdb.wal
+*.parquet
+!tests/fixtures/**/*.parquet
+
+# Aggregated exports for Power BI are committed only after passing the
+# small-cell check (see docs/GOVERNANCE.md). Everything else in powerbi/data is ignored.
+powerbi/data/*
+!powerbi/data/.gitkeep
+
+# --- Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Tooling / notebooks / tracking
+.ipynb_checkpoints/
+mlruns/
+mlartifacts/
+.env
+.env.*
+.databricks/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
