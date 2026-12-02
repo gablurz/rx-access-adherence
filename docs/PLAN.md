@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 draft, waiting for approval.** Last updated 2026-12-02.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10.** Last updated 2026-12-02.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Items marked **(verify P1)** are assumptions that Phase 1 will confirm against the codebooks before any code depends on them.
 
@@ -27,6 +27,12 @@ All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.g
 ### Track A: AHRQ MEPS Household Component (person-level, public-use)
 
 **Years: 2019–2024**, six data years covering **Panels 24–28** across their full two-year windows (2024 data released Aug 2026).
+
+**COVID handling (decision D1):** every headline result is reported twice, side by side:
+- **All years:** panels 24–28, data years 2019–2024, with year fixed effects.
+- **Excluding 2020:** drops data year 2020. For panel-based persistence this removes Panels 24 (2019–20) and 25 (2020–21), leaving Panels 26–28. For calendar-year metrics (adherence, OOP) only the 2020 year is dropped.
+
+Differences between the two get called out rather than averaged away.
 
 | Data year | Full-Year Consolidated | Prescribed Medicines | Medical Conditions |
 |---|---|---|---|
@@ -79,9 +85,16 @@ All CMS files come from the data.cms.gov catalog `https://data.cms.gov/data.json
 | Medicare Part D Spending by Drug | DY2024 | drug (brand/generic, spend, per-unit cost) | data.cms.gov/…/medicare-part-d-spending-by-drug |
 | **CDC/ATSDR Social Vulnerability Index** | 2022 (latest) | county | atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html |
 | HRSA HPSA, primary care | current (daily refresh) | shortage area → county | data.hrsa.gov/data/download (`BCD_HPSA_FCT_DET_PC.csv`) |
+| **Monthly Enrollment by Contract/Plan/State/County (CPSC)** | monthly files (e.g. `monthly-enrollment-cpsc-2023-08`) | contract × plan × county | cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/monthly-enrollment-contract/plan/state/county |
 | *Optional:* Medicaid State Drug Utilization Data | yearly CSVs `download.medicaid.gov/data/StateDrugUtilizationData-{YYYY}.csv` | state × NDC × quarter | data.medicaid.gov |
 
-**Formulary snapshot policy:** use one SPUF release per year (Q1, i.e. the start-of-plan-year formulary) for 2019–2026 for trends, plus the latest quarter for the current-state views. **(Open question Q5.)**
+**Formulary snapshot policy (decision D5):** ingest **every quarterly SPUF release**, 2019 Q1 → 2026 Q3 (31 quarters). This allows quarter-over-quarter friction trends and drift (PSI). To keep the footprint manageable, bronze keeps only the columns we use, as partitioned Parquet (`year=/quarter=`), and raw zips can be deleted after conversion (`saa ingest --prune-raw`).
+
+**Enrollment weighting (decision D6):** class-level formulary metrics are computed **two ways**:
+- **Enrollment-weighted (primary):** each plan is weighted by its enrollment from the CPSC file for the matching month. This answers "what share of *beneficiaries* face PA for this class". It is the right match for MEPS persistence, which is a patient outcome.
+- **Unweighted (secondary):** each formulary counts once. This answers "what share of *plan designs* restrict this class", which is the market-access team's negotiating view.
+
+CPSC suppresses county cells with ≤ 10 enrollees, so plan-level weights sum enrollment across counties and ignore suppressed cells. Lost enrollment is reported.
 
 SPUF component files we expect (verify P1): plan information, basic drugs formulary (`FORMULARY_ID`, `RXCUI`, `NDC`, `TIER_LEVEL_VALUE`, `PRIOR_AUTHORIZATION_YN`, `STEP_THERAPY_YN`, `QUANTITY_LIMIT_YN`), beneficiary cost (copay/coinsurance by tier and phase), excluded drugs, insulin, pharmacy networks, pricing, geographic locator (county → PDP/MA region).
 
@@ -181,7 +194,22 @@ Notation: an **episode** is a person × ingredient, followed within one panel (r
 **L1: Non-persistence (primary label, new starts only)**
 - *New start:* `RXBEGYRX/RXBEGMM` falls on or after the month of the person's round-1 interview and the first purchase is in rounds 1–3, which leaves ≥ 2 rounds of follow-up. Fallback if start month/year is missing (missingness checked in P1): no purchase in round 1 and first purchase in rounds 2–3, a washout approach.
 - *Non-persistent = 1* if the ingredient has **no purchase in any later round** through round 5 (or the person's last in-scope round).
-- *Switch-tolerant variant:* no purchase of **any ingredient in the same Multum L2 class**. "Discontinued class" is distinguished from "switched within class".
+- Strict ingredient-level non-persistence is the **primary label** (decision D2).
+
+**L1b: Episode outcome and within-class switching (secondary metric, decision D2)**
+
+Each new-start episode gets one of four mutually exclusive outcomes at end of follow-up:
+
+| Outcome | Rule |
+|---|---|
+| **Persistent** | Index ingredient purchased in a later round |
+| **Switched within class** | Index ingredient not purchased again, **and** a *different* ingredient in the same Multum L2 class is first purchased in the same or a later round (its `RXBEGYRX/MM` falls on or after the index start) |
+| **Switched across class, same condition** | Not persistent, no within-class switch, but a new ingredient in another class is linked (via CLNK) to the same CCSR condition category as the index drug |
+| **Discontinued** | None of the above |
+
+- *Switch rate* = switched-within-class ÷ (all non-persistent), and ÷ all episodes. Reported by Multum class (L2/L3) **and by condition** (CCSR category via the condition-event link). Survey-weighted, with CIs. Small-cell rules apply.
+- Answers: "in which classes and diseases is apparent non-persistence really a switch?" This matters for patient services, because a switch is a clinical decision, not a lapse, and should be excluded from discontinuation outreach.
+- Caveats: round-level timing means a switch and a stop in the same round can't be ordered. The CLNK link depends on household-reported conditions, which may be incomplete.
 - *Survival form:* time = rounds from start to last round with a purchase. Event = no further purchases. Interval-censored, because we only know the round. Modeled as a discrete-time hazard (pooled logistic) plus lifelines interval-censored Weibull/Cox for comparison.
 
 **L2: Low adherence proxy (prevalent and new users, person × ingredient × calendar year)**
@@ -190,8 +218,8 @@ Notation: an **episode** is a person × ingredient, followed within one panel (r
 - This is an **MPR-style days-supply ratio, not true PDC.** Without fill dates we can't remove overlapping supply, so it is biased upward and we treat it as a proxy. A sensitivity run excludes records with imputed days supplied.
 
 **L3: Cost-related burden**
-- *Primary (drug level):* OOP share = Σ `RXSFyyX` / Σ `RXXPyyX` for the person × ingredient × year. High = **≥ 0.5** (the patient pays at least half).
-- *Secondary (person level):* annual Rx OOP ≥ **5% of family income** (FYC family income).
+- *Primary (drug level, decision D3):* OOP share = Σ `RXSFyyX` / Σ `RXXPyyX` for the person × ingredient × year. High = **≥ 0.5** (the patient pays at least half).
+- *Descriptive only:* annual Rx OOP as % of family income, used in class profiles, not as a label.
 - *Continuous exposure for causal work:* OOP per 30-day-equivalent fill = `RXSFyyX × 30 / RXDAYSUP`, in constant 2024 dollars (CPI-U).
 
 > **Domain note:** Industry PDC uses exact fill dates and days' supply over a fixed window (PQA standard). Persistence is usually "no gap > 60/90 days". MEPS can't support gap rules, so we use the closest round-based analogue and say so clearly. With real SP/claims data these definitions are one-line swaps (see README mapping).
@@ -221,6 +249,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 - Partial correlations (e.g. PA% vs persistence | OOP, brand share).
 - Within-person: persons with ≥ 2 chronic classes. Person random-intercept model plus pairwise phi coefficients for the most common class pairs.
 - Cost sensitivity: Δ persistence per +$10 OOP/30 days by class, from hierarchical random slopes. Classes ranked with uncertainty.
+- **Switching (L1b):** switch rate by class and by condition. A stacked bar shows persistent / switched within class / switched across class / discontinued for each class. Switch rate is added to the class profile, and the clustering is rerun with "true discontinuation" (non-persistence minus switches) to see whether the archetypes change.
 - Clustering of classes (standardized metrics, Ward + k-means, k by silhouette; UMAP for display only), with named archetypes.
 
 **Pre-specified primary hypotheses** (everything else is labelled exploratory):
@@ -238,7 +267,14 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 - Early warning: prescribers/regions with high specialty volume × high friction.
 - Optimization (PuLP): choose prescribers/territories under FRM capacity (visits per FRM per quarter) to maximize expected patients helped = volume × friction × assumed uplift (a parameter swept 5–20%). Compared against a top-volume baseline.
 
-**Phase 6–9:** PSI drift across MEPS years and SPUF quarters; subgroup performance by payer, income, race/ethnicity and region; MLflow (local); MODEL_CARD/GOVERNANCE; Power BI export + DAX spec; Streamlit; optional LLM explainer (off by default); Databricks Asset Bundle + Snowflake DDL; README/DOMAIN_PRIMER; CI.
+**Phase 6–9:** PSI drift across MEPS years and SPUF quarters; subgroup performance by payer, income, race/ethnicity and region; MLflow (local); MODEL_CARD/GOVERNANCE; Power BI export + DAX spec; Streamlit; Databricks Asset Bundle + Snowflake DDL; README/DOMAIN_PRIMER; CI.
+
+**No LLM explainer (decision D8).** Instead, Phase 7 adds a **plain-language overview of the analysis**: `docs/OVERVIEW.md`, mirrored as the Streamlit landing page. One page for a non-technical reader (e.g. a patient services director) covering:
+- the question
+- the data and its limits
+- 5–7 headline findings, each with one chart
+- what a hub or FRM team would do differently
+- what would change with real hub/SP/claims data
 
 ---
 
@@ -253,9 +289,9 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | 4 | Causal estimates + sensitivity | CATE table + limitations section |
 | 5 | AFS, early warning, optimizer | Uplift vs naive ranking quantified |
 | 6 | Drift, fairness, MLflow, model card, governance | Docs complete |
-| 7 | Power BI exports + MODEL_SPEC + Streamlit | App runs locally |
+| 7 | Power BI exports + MODEL_SPEC + Streamlit + plain-language OVERVIEW | App runs locally; OVERVIEW readable by a non-analyst |
 | 8 | Databricks bundle, Snowflake DDL | Optional |
-| 9 | README, primer, CI | `make all` from clean clone |
+| 9 | README, primer, CI | `uv run saa all` from a clean clone |
 
 ---
 
@@ -277,7 +313,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | **Multiple comparisons** | 30+ classes × many metrics → false "findings" | 4 pre-specified hypotheses; BH-FDR on the correlation matrix; exploratory results labelled |
 | **Ecological fallacy** | Class-level MEPS ↔ CMS correlations say nothing about individuals | Never phrased as individual effects; person-level analyses use MEPS-only variables; caveat box on every class-level chart |
 | **Population mismatch** | Part D formulary = Medicare (65+/disabled); MEPS = all ages/payers | Primary class-level join uses MEPS **Medicare-covered subset**; all-payer as sensitivity |
-| **Part B blind spot** | Many biotech specialty drugs are physician-administered (Part B), so they're absent from Part D formularies/prescriber files and largely from MEPS PMED | Stated explicitly; specialty findings limited to self-administered (pharmacy-benefit) drugs |
+| **Part B blind spot** | Many biotech specialty drugs are physician-administered (Part B), so they're absent from Part D formularies/prescriber files and largely from MEPS PMED | **Scope is pharmacy-benefit drugs only (decision D7).** Stated in README and OVERVIEW; Part B is listed as future work |
 | **Few class-level observations** | n ≈ 30–45 classes → wide CIs, low power | Bootstrap CIs; emphasize effect sizes; person-level models carry the main inference |
 | **Round-level timing** | No fill dates → coarse persistence, DSR not true PDC | Discrete-time / interval-censored survival; DSR named as a proxy; sensitivity to definitions |
 | **Recall and imputation in MEPS** | Household-reported purchases; imputed days supply and payments | Sensitivity excluding imputed records; compare with published MEPS totals |
@@ -289,15 +325,17 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 10. Open questions for you
+## 10. Decisions log
 
-1. **Years:** keep MEPS 2019–2024 including 2020 (with year effects + sensitivity), or drop 2020?
-2. **Primary persistence label:** strict ingredient-level (proposed) or switch-tolerant class-level?
-3. **Primary cost-burden label:** drug-level OOP share ≥ 0.5 (proposed) or person-level Rx OOP ≥ 5% of income?
-4. **Class threshold:** OK with ≥ 200 persons / ≥ 50 events? (A lower threshold gives more classes but noisier ones.)
-5. **Formulary snapshots:** one SPUF (Q1) per year 2019–2026 plus latest quarter (proposed), or every quarter (about 4× storage, better drift view)?
-6. **Enrollment weighting:** should class-level formulary metrics be weighted by plan enrollment (adds CMS monthly enrollment by contract/plan), or count each formulary equally (proposed for v1)?
-7. **Part B gap:** add Medicare Part B Spending by Drug as context for physician-administered specialty drugs, or keep scope to pharmacy-benefit drugs?
-8. **LLM explainer (Phase 7):** OK to use the Claude API behind a flag with an env-var key, sending only aggregated driver text (never MEPS rows)?
-9. **Tooling:** is GNU `make` available (WSL2/Git Bash), or should I add a `tasks.py` / PowerShell equivalent?
-10. **License:** MIT (set in `pyproject.toml`), OK? And is this git identity fine for commits: GitHub noreply `gablurz`, set repo-locally?
+| # | Topic | Decision (2026-12-02) |
+|---|---|---|
+| D1 | Years / COVID | Report every headline result both **with** and **without** 2020 (section 2) |
+| D2 | Persistence label | Strict same-ingredient refill is primary; add a **within-class switch metric** by class and condition (L1b) |
+| D3 | Cost-burden label | Drug-level OOP share ≥ 0.5 |
+| D4 | Class threshold | ≥ 200 persons / ≥ 50 events as a starting point; revisit after Phase 1 counts |
+| D5 | Formulary snapshots | Every SPUF quarter, 2019 Q1 → latest |
+| D6 | Enrollment weighting | Enrollment-weighted (CPSC) primary, unweighted secondary (section 2) |
+| D7 | Part B | Out of scope; pharmacy-benefit drugs only |
+| D8 | LLM explainer | Dropped; replaced by a plain-language `docs/OVERVIEW.md` + Streamlit landing page |
+| D9 | Task runner | GNU make isn't installed (and WSL has no Linux distro), so the **`saa` CLI is the primary runner** (`uv run saa all`), which works the same in PowerShell, Git Bash and CI. The Makefile stays as an optional thin wrapper |
+| D10 | License | MIT. Commits use the GitHub no-reply identity, set repo-locally |
