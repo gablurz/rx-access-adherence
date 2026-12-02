@@ -25,8 +25,12 @@ That patient-level data is not public. This project rebuilds the same analyses f
 ```bash
 uv sync            # Python 3.11+
 uv run pytest
-make all           # WSL2 / Git Bash; later phases download the data
+uv run saa all     # full pipeline; works in PowerShell, bash and CI
 ```
+
+A `Makefile` wraps the same commands for anyone with GNU make.
+
+Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
 

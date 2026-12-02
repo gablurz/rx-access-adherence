@@ -1,4 +1,5 @@
-# Run from WSL2 or Git Bash (GNU make). On plain PowerShell, call the `uv run ...` lines directly.
+# Optional convenience wrapper. The primary runner is the CLI: `uv run saa all`
+# (works in PowerShell without make).
 .PHONY: help setup lint format test ingest transform features models report all clean-data
 
 help:
@@ -35,7 +36,8 @@ models:
 report:
 	@echo "Phase 7: not implemented yet"
 
-all: setup ingest transform features models report
+all:
+	uv run saa all
 
 clean-data:
 	rm -rf data/bronze/* data/silver/* data/gold/* data/saa.duckdb

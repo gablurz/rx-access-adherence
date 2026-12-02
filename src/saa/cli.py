@@ -24,5 +24,22 @@ def init_dirs() -> None:
         typer.echo(f"ok  {d}")
 
 
+PIPELINE_STAGES: tuple[str, ...] = (
+    "ingest",
+    "transform",
+    "features",
+    "models",
+    "report",
+)
+
+
+@app.command(name="all")
+def run_all() -> None:
+    """Run every pipeline stage in order. Stages are filled in phase by phase."""
+    init_dirs()
+    for stage in PIPELINE_STAGES:
+        typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
+
+
 if __name__ == "__main__":
     app()
