@@ -13,7 +13,13 @@ from saa import config
 
 
 class RangeHandler(SimpleHTTPRequestHandler):
-    """Static file handler with single-range support (enough for resume + remote zip)."""
+    """Static file handler with single-range support (enough for resume + remote zip).
+
+    Set `truncate_at` to make ranged responses stop early, like a server dropping the
+    connection mid-response.
+    """
+
+    truncate_at: int | None = None
 
     def log_message(self, *args: object) -> None:  # silence test output
         pass
@@ -45,6 +51,10 @@ class RangeHandler(SimpleHTTPRequestHandler):
         remaining = getattr(self, "_remaining", None)
         if remaining is None:
             return super().copyfile(source, outputfile)
+        if self.truncate_at is not None and remaining > self.truncate_at:
+            outputfile.write(source.read(self.truncate_at))
+            self.close_connection = True
+            return None
         outputfile.write(source.read(remaining))
         return None
 

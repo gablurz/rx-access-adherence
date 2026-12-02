@@ -4,7 +4,11 @@ import io
 import zipfile
 from pathlib import Path
 
+import pytest
+
 from saa.ingest import http
+
+from .conftest import RangeHandler
 
 
 def test_download_and_resume(http_dir: tuple[str, Path], tmp_path: Path) -> None:
@@ -51,3 +55,19 @@ def test_url_exists(http_dir: tuple[str, Path]) -> None:
     (www / "here.txt").write_text("x")
     assert http.url_exists(f"{base}/here.txt")
     assert not http.url_exists(f"{base}/missing.txt")
+
+
+def test_remote_zip_survives_truncated_responses(
+    http_dir: tuple[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Server closes each ranged response after 64 kB; reads still complete correctly."""
+    base, www = http_dir
+    payload = bytes(range(256)) * 8000  # ~2 MB, stored uncompressed
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        z.writestr("big.bin", payload)
+    (www / "t.zip").write_bytes(buf.getvalue())
+    monkeypatch.setattr(RangeHandler, "truncate_at", 64 * 1024)
+
+    with http.open_remote(f"{base}/t.zip", buffer_size=1024 * 1024) as fh, zipfile.ZipFile(fh) as z:
+        assert z.read("big.bin") == payload

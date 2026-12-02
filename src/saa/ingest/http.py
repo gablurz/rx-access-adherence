@@ -137,13 +137,26 @@ class RemoteFile(io.RawIOBase):
         rng = f"bytes={self._pos}-{end}"
 
         def _get() -> bytes:
-            r = self._c.get(self.url, headers={"Range": rng})
-            r.raise_for_status()
-            if r.status_code != 206:
-                raise httpx.TransportError("server ignored Range header")
-            return r.content
+            # Stream the range and keep whatever arrives: CMS sometimes closes the connection
+            # mid-response. A partial read is fine (the caller asks again from the new
+            # position); only a read that returns nothing counts as a failure and is retried.
+            got = bytearray()
+            try:
+                with self._c.stream("GET", self.url, headers={"Range": rng}) as r:
+                    r.raise_for_status()
+                    if r.status_code != 206:
+                        raise httpx.TransportError("server ignored Range header")
+                    for chunk in r.iter_bytes():  # yield as received; keeps partials
+                        got += chunk
+            except (httpx.RemoteProtocolError, httpx.ReadError, httpx.ReadTimeout):
+                self._c.close()
+                self._c = client()  # fresh connection for the next request
+                if not got:
+                    raise
+                log.debug("range %s: kept %d partial bytes", rng, len(got))
+            return bytes(got)
 
-        data = with_retries(_get, what=f"range {rng}")
+        data = with_retries(_get, attempts=8, what=f"range {rng}")
         n = len(data)
         buffer[:n] = data
         self._pos += n
