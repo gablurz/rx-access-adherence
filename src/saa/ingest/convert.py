@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import struct
 import zipfile
+import zlib
+from collections.abc import Iterator
 from pathlib import Path
 
 import duckdb
+import inflate64
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pyreadstat
@@ -107,11 +111,54 @@ def stata_to_parquet(dta: Path, dest: Path, *, chunksize: int = 100_000) -> tupl
     return rows, cols
 
 
+ZIP_DEFLATE64 = 9
+_LOCAL_HEADER = struct.Struct("<4s5H3L2H")  # 30-byte zip local file header
+
+
+def iter_raw_member(
+    zf: zipfile.ZipFile, info: zipfile.ZipInfo, block: int = 8 << 20
+) -> Iterator[bytes]:
+    """Yield a member's stored (still-compressed) bytes, read straight from the archive."""
+    fp = zf.fp
+    if fp is None:
+        raise ValueError("zip file is closed")
+    fp.seek(info.header_offset)
+    header = _LOCAL_HEADER.unpack(fp.read(_LOCAL_HEADER.size))
+    if header[0] != b"PK\x03\x04":
+        raise zipfile.BadZipFile(f"bad local header for {info.filename}")
+    name_len, extra_len = header[-2], header[-1]
+    fp.seek(info.header_offset + _LOCAL_HEADER.size + name_len + extra_len)
+    left = info.compress_size
+    while left:
+        chunk = fp.read(min(block, left))
+        if not chunk:
+            raise zipfile.BadZipFile(f"truncated member {info.filename}")
+        left -= len(chunk)
+        yield chunk
+
+
 def extract_member(zf: zipfile.ZipFile, member: str, dest_dir: Path) -> Path:
-    """Extract one member to `dest_dir` (flattening any folder prefix) and return its path."""
+    """Extract one member to `dest_dir` (flattening any folder prefix) and return its path.
+
+    Handles Deflate64 (method 9), which some CMS zips use (Windows Explorer writes it for large
+    files) and Python's zipfile can't read: the raw stream is inflated with `inflate64` and
+    checked against the stored CRC-32.
+    """
     dest_dir.mkdir(parents=True, exist_ok=True)
     out = dest_dir / Path(member).name
-    with zf.open(member) as src, out.open("wb") as dst:
-        while block := src.read(8 * 1024 * 1024):
-            dst.write(block)
+    info = zf.getinfo(member)
+    with out.open("wb") as dst:
+        if info.compress_type == ZIP_DEFLATE64:
+            inflater = inflate64.Inflater()
+            crc = 0
+            for chunk in iter_raw_member(zf, info):
+                data = inflater.inflate(chunk)
+                crc = zlib.crc32(data, crc)
+                dst.write(data)
+            if crc != info.CRC:
+                raise zipfile.BadZipFile(f"CRC mismatch in {member}")
+        else:
+            with zf.open(member) as src:
+                while block := src.read(8 * 1024 * 1024):
+                    dst.write(block)
     return out

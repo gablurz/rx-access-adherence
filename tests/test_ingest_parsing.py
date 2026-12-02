@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import struct
+import zipfile
+import zlib
 from pathlib import Path
 
 import duckdb
+import inflate64
 import pytest
 
 from saa.ingest import cms, enrollment, manifest, meps, meps_checks
-from saa.ingest.convert import delimited_to_parquet
+from saa.ingest.convert import delimited_to_parquet, extract_member
 
 
 @pytest.mark.parametrize(
@@ -105,3 +109,41 @@ def test_manifest_roundtrip(data_dir: Path) -> None:
     doc = manifest.write_data_sources()
     text = doc.read_text(encoding="utf-8")
     assert "| cms | x | 2024 | 1 | 10 |" in text
+
+
+def _deflate64_zip(name: str, data: bytes) -> bytes:
+    """Hand-build a one-member zip whose member uses Deflate64 (method 9)."""
+    d = inflate64.Deflater()
+    comp = d.deflate(data) + d.flush()
+    crc, fn = zlib.crc32(data), name.encode()
+    sig_local, sig_central, sig_end = b"PK\x03\x04", b"PK\x01\x02", b"PK\x05\x06"
+    local = struct.pack(
+        "<4s5H3L2H", sig_local, 21, 0, 9, 0, 0, crc, len(comp), len(data), len(fn), 0
+    )
+    central = struct.pack(
+        "<4s6H3L5H2L", sig_central, 21, 21, 0, 9, 0, 0, crc, len(comp), len(data), len(fn),
+        0, 0, 0, 0, 0, 0,
+    )  # fmt: skip
+    body = local + fn + comp
+    central += fn
+    eocd = struct.pack("<4s4H2LH", sig_end, 0, 0, 1, 1, len(central), len(body), 0)
+    return body + central + eocd
+
+
+def test_extract_member_deflate64(tmp_path: Path) -> None:
+    payload = b"CONTRACT_ID|PLAN_ID\n" + b"H0028|007\n" * 50_000
+    zpath = tmp_path / "d64.zip"
+    zpath.write_bytes(_deflate64_zip("net.txt", payload))
+    with zipfile.ZipFile(zpath) as zf:
+        assert zf.getinfo("net.txt").compress_type == 9
+        out = extract_member(zf, "net.txt", tmp_path / "out")
+    assert out.read_bytes() == payload
+
+
+def test_extract_member_regular(tmp_path: Path) -> None:
+    zpath = tmp_path / "r.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("dir/a.txt", "hello")
+    with zipfile.ZipFile(zpath) as zf:
+        out = extract_member(zf, "dir/a.txt", tmp_path / "out")
+    assert out.name == "a.txt" and out.read_text() == "hello"
