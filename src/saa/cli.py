@@ -13,6 +13,8 @@ from saa.config import layer_dirs
 app = typer.Typer(help="rx-access-adherence pipeline", no_args_is_help=True)
 ingest_app = typer.Typer(help="Phase 1: download public data and convert it to bronze Parquet.")
 app.add_typer(ingest_app, name="ingest")
+transform_app = typer.Typer(help="Phase 2: drug reference, silver and gold tables, DQ tests.")
+app.add_typer(transform_app, name="transform")
 
 
 @app.callback()
@@ -120,8 +122,71 @@ def ingest_all(no_network: bool = False) -> None:
     ingest_docs()
 
 
+# --------------------------------------------------------------------------- transform
+@transform_app.command("reference")
+def transform_reference(
+    offline: Annotated[bool, typer.Option(help="Use only cached RxNav answers")] = False,
+) -> None:
+    """Drug reference tables (NDC/RxCUI/name -> ingredient -> ATC) via cached RxNav calls."""
+    from saa.reference import build
+
+    for name, n in build.build(offline=offline).items():
+        typer.echo(f"ok  ref/{name}: {n:,} rows")
+
+
+@transform_app.command("multum")
+def transform_multum() -> None:
+    """Multum class code -> name table, from MEPS Stata value labels."""
+    from saa.reference import multum
+
+    typer.echo(multum.build())
+
+
+@transform_app.command("run")
+def transform_run(
+    select: Annotated[list[str] | None, typer.Option(help="Model name; repeatable")] = None,
+    start: Annotated[str | None, typer.Option(help="Resume from this model")] = None,
+) -> None:
+    """Build silver and gold tables from sql/silver and sql/gold."""
+    from saa.transform import runner
+
+    for name, n in runner.run(select, start=start).items():
+        typer.echo(f"ok  {name}: {n:,} rows")
+
+
+@transform_app.command("test")
+def transform_test() -> None:
+    """Run the SQL data-quality tests in sql/tests (fails if any test fails)."""
+    from saa.transform import runner
+
+    results = runner.run_tests()
+    for r in results:
+        extra = f"  ({r.failures} rows, e.g. {r.sample[0]})" if r.failures else ""
+        typer.echo(f"{r.status:4s}  {r.name}{extra}")
+    if any(r.status == "fail" for r in results):
+        raise typer.Exit(1)
+
+
+@transform_app.command("report")
+def transform_report() -> None:
+    """Write docs/MAPPING_COVERAGE.md (aggregate coverage, chronic-flag review, table sizes)."""
+    from saa.transform import coverage
+
+    typer.echo(coverage.write_report())
+
+
+@transform_app.command("all")
+def transform_all(offline: bool = False) -> None:
+    """Reference tables, Multum labels, all models, then the data-quality tests."""
+    transform_reference(offline=offline)
+    transform_multum()
+    transform_run()
+    transform_test()
+    transform_report()
+
+
 # --------------------------------------------------------------------------- pipeline
-PIPELINE_STAGES: tuple[str, ...] = ("transform", "features", "models", "report")
+PIPELINE_STAGES: tuple[str, ...] = ("features", "models", "report")
 
 
 @app.command(name="all")
@@ -130,6 +195,7 @@ def run_all() -> None:
     init_dirs()
     typer.echo(f"data dir: {config.DATA_DIR}")
     ingest_all()
+    transform_all()
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 
