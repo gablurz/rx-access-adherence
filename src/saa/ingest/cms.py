@@ -129,16 +129,31 @@ _NETWORK_COLS = [
 def summarize_network(txts: list[Path], quarter: str) -> dict[str, tuple[Path, int]]:
     """Reduce the pharmacy-network file to per-plan and per-ZIP summaries."""
     try:
-        return _summarize_network(txts, quarter)
+        return _summarize_network_retrying(txts, quarter)
     except duckdb.InvalidInputException:
         log.warning("network %s: not valid UTF-8, transcoding", quarter)
-        return _summarize_network([to_utf8(t) for t in txts], quarter)
+        return _summarize_network_retrying([to_utf8(t) for t in txts], quarter)
 
 
-def _summarize_network(txts: list[Path], quarter: str) -> dict[str, tuple[Path, int]]:
+def _summarize_network_retrying(txts: list[Path], quarter: str) -> dict[str, tuple[Path, int]]:
+    """DuckDB 2.0.1 occasionally hits an internal assertion on these ~24 GB aggregations; the
+    same input succeeds on a rerun, so retry once on a fresh connection with fewer threads."""
+    try:
+        return _summarize_network(txts, quarter)
+    except duckdb.InternalException as exc:
+        log.warning("network %s: DuckDB internal error (%s); retrying", quarter, exc)
+        return _summarize_network(txts, quarter, threads=4)
+
+
+def _summarize_network(
+    txts: list[Path], quarter: str, *, threads: int | None = None
+) -> dict[str, tuple[Path, int]]:
     files = ", ".join(f"'{t.resolve().as_posix()}'" for t in txts)
     con = duck()
     con.execute(f"SET temp_directory='{(txts[0].parent / 'duck').as_posix()}'")
+    con.execute("SET preserve_insertion_order = false")
+    if threads:
+        con.execute(f"SET threads = {threads}")
     con.execute(
         f"""CREATE VIEW net AS SELECT * FROM read_csv([{files}], delim='|', header=true,
             all_varchar=true, union_by_name=true)"""

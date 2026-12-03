@@ -147,3 +147,26 @@ def test_extract_member_regular(tmp_path: Path) -> None:
     with zipfile.ZipFile(zpath) as zf:
         out = extract_member(zf, "dir/a.txt", tmp_path / "out")
     assert out.name == "a.txt" and out.read_text() == "hello"
+
+
+def test_network_summary_retries_duckdb_internal_error(
+    data_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    src = tmp_path / "net.txt"
+    src.write_text(
+        "CONTRACT_ID|PLAN_ID|SEGMENT_ID|PHARMACY_NUMBER|PHARMACY_ZIPCODE|PHARMACY_RETAIL\n"
+        "H1|001|0|P1|10001|Y\nH1|001|0|P2|10001|N\nH2|002|0|P1|10001|Y\n"
+    )
+    real, calls = cms._summarize_network, []
+
+    def flaky(txts: list[Path], quarter: str, *, threads: int | None = None) -> object:
+        calls.append(threads)
+        if len(calls) == 1:
+            raise duckdb.InternalException("optional pointer not set")
+        return real(txts, quarter, threads=threads)
+
+    monkeypatch.setattr(cms, "_summarize_network", flaky)
+    out = cms.summarize_network([src], "2023Q4")
+    assert calls == [None, 4]
+    assert out["pharmacy_network_plan"][1] == 2
+    assert out["pharmacy_supply_zip"][1] == 1
