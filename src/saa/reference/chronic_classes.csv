@@ -1,0 +1,62 @@
+level,multum_code,multum_name,chronic,note
+# Reviewed maintenance-therapy list (PLAN.md section 4, clinical criterion). A level-3 row
+# overrides its level-2 parent. Classes not listed are treated as not chronic. An ingredient
+# is chronic only if this list AND the empirical rule (median >= 3 fills and >= 90 days
+# supplied per person-year in MEPS) agree; disagreements are listed in the coverage report.
+2,42,angiotensin converting enzyme inhibitors,1,
+2,43,"antiadrenergic agents, peripherally acting",1,
+2,44,"antiadrenergic agents, centrally acting",1,
+2,45,antianginal agents,1,
+2,46,antiarrhythmic agents,1,
+2,47,beta-adrenergic blocking agents,1,
+2,48,calcium channel blocking agents,1,
+2,49,diuretics,1,
+2,53,vasodilators,1,
+2,55,antihypertensive combinations,1,
+2,56,angiotensin ii inhibitors,1,
+2,303,agents for pulmonary hypertension,1,
+2,482,angiotensin receptor blockers and neprilysin inhibitors,1,
+2,19,antihyperlipidemic agents,1,
+2,99,antidiabetic agents,1,
+2,194,antigout agents,1,
+2,409,bone resorption inhibitors,1,osteoporosis
+2,103,thyroid hormones,1,
+2,422,antithyroid agents,1,
+2,288,5-alpha-reductase inhibitors,1,
+2,519,alpha-adrenoreceptor antagonists,1,BPH
+2,264,urinary antispasmodics,1,
+2,82,anticoagulants,1,
+2,83,antiplatelet agents,1,
+2,64,anticonvulsants,1,
+2,66,antiparkinson agents,1,
+2,313,cholinesterase inhibitors,1,
+2,71,cns stimulants,1,ADHD
+2,516,noradrenergic uptake inhibitors for adhd,1,
+2,249,antidepressants,1,
+2,251,antipsychotics,1,
+2,504,antimanic agents,1,
+2,243,leukotriene modifiers,1,
+2,130,respiratory inhalant products,1,inhaled corticosteroids (controllers)
+2,272,proton pump inhibitors,1,often long-term; empirical rule decides
+2,277,5-aminosalicylates,1,IBD
+2,104,immunosuppressive agents,1,
+2,192,antirheumatics,1,DMARDs
+2,24,antineoplastic hormones,1,oral endocrine therapy
+2,23,antimetabolites,1,e.g. methotrexate
+2,98,adrenal cortical steroids,0,mostly short bursts
+2,67,"anxiolytics, sedatives, and hypnotics",0,often PRN
+2,320,smoking cessation agents,0,fixed short course
+2,58,analgesics,0,acute/PRN by default
+3,502,cgrp inhibitors,1,migraine prevention
+2,125,bronchodilators,0,
+3,181,bronchodilator combinations,1,ICS/LABA and LABA/LAMA controllers
+3,299,anticholinergic bronchodilators,1,LAMA controllers
+3,180,adrenergic bronchodilators,0,mostly short-acting rescue inhalers
+2,147,ophthalmic preparations,0,
+3,164,ophthalmic glaucoma agents,1,
+2,101,sex hormones,0,
+3,102,contraceptives,1,
+3,183,estrogens,1,
+3,182,androgens and anabolic steroids,1,
+2,7,antiviral agents,0,acyclovir/oseltamivir are short courses
+3,327,antiviral combinations,1,mostly HIV regimens
