@@ -1,0 +1,17 @@
+ingredient_name,chronic,note
+# Hand review of chronic-flag disagreements (PLAN.md section 4), from docs/MAPPING_COVERAGE.md.
+# A row here replaces the two-rule result for that ingredient. Reviewed 2026-12-02.
+bupropion,1,mostly antidepressant maintenance; MEPS often codes it under smoking cessation
+buspirone,1,daily maintenance anxiolytic
+baclofen,1,daily use for spasticity
+hydroxychloroquine,1,DMARD / lupus maintenance
+memantine,1,dementia maintenance
+linaclotide,1,IBS-C / chronic constipation maintenance
+potassium chloride,0,supplement adjunct to diuretics; not a disease-directed class
+alprazolam,0,often PRN; benzodiazepine persistence is not a desired outcome
+zolpidem,0,often PRN hypnotic
+melatonin,0,supplement / PRN
+folic acid,0,supplement
+progesterone,0,cyclic or time-limited use
+levocetirizine,0,seasonal / PRN antihistamine
+calcium carbonate,0,supplement / antacid

@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import logging
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
@@ -133,6 +134,24 @@ def match_names(nav: RxNav, names: list[str]) -> dict[str, tuple[str | None, str
     return out
 
 
+def accept_approximate(source: str, raw_name: str, ingredient_name: str | None) -> bool:
+    """Keep an approximate (fuzzy) name match only when it is plausibly the same drug.
+
+    MEPS generic names that fail an exact match are mostly Multum *class* names (e.g.
+    "ANTIDIABETIC COMBINATIONS"), so fuzzy matches are never used for MEPS. For CMS names,
+    which are abbreviated ("Elviteg/Cob/Emtri/Tenof Alafen"), accept when at least half of
+    the ingredient's words appear in the name, or a name word shares its first 4 letters
+    with an ingredient word.
+    """
+    if source == "meps" or not ingredient_name:
+        return False
+    if rxnav.name_overlap(raw_name, ingredient_name) >= OVERLAP_REVIEW:
+        return True
+    q = {w[:4] for w in rxnav.clean_name(raw_name).replace("-", " ").split() if len(w) >= 4}
+    ing = {w[:4] for w in ingredient_name.lower().replace("/", " ").split() if len(w) >= 4}
+    return bool(q & ing)
+
+
 def load_overrides(path: Path = OVERRIDES) -> dict[tuple[str, str], tuple[str, str]]:
     """(source or '*', raw name upper) -> (ingredient key, note)."""
     if not path.exists():
@@ -186,7 +205,7 @@ def build(*, offline: bool = False) -> dict[str, int]:
         for i, n in c.ingredients:
             ing_name.setdefault(i, n.lower())
 
-    rows_concept = []
+    rows_concept: list[dict[str, Any]] = []
     for c in concepts.values():
         key, nm = ingredient_key(c.ingredients)
         rows_concept.append({
@@ -196,8 +215,8 @@ def build(*, offline: bool = False) -> dict[str, int]:
             "ingredient_key": key, "ingredient_name": nm, "n_ingredients": len(c.ingredients),
         })  # fmt: skip
     df_concept = pd.DataFrame(rows_concept)
-    key_of = dict(zip(df_concept.rxcui, df_concept.ingredient_key, strict=True))
-    name_of = dict(zip(df_concept.rxcui, df_concept.ingredient_name, strict=True))
+    key_of = {r["rxcui"]: r["ingredient_key"] for r in rows_concept}
+    name_of = {r["rxcui"]: r["ingredient_name"] for r in rows_concept}
 
     df_ndc = pd.DataFrame({"ndc11": list(ndc_rx), "rxcui": list(ndc_rx.values())})
 
@@ -206,6 +225,8 @@ def build(*, offline: bool = False) -> dict[str, int]:
         for n in lst:
             rid, method, score = name_rx[n]
             key, nm = key_of.get(rid or ""), name_of.get(rid or "")
+            if method == "approximate" and not accept_approximate(src, n, nm):
+                key, method = None, "rejected"
             ov = overrides.get((src, n.upper())) or overrides.get(("*", n.upper()))
             if ov:
                 key, method = ov[0], "override"
@@ -214,7 +235,7 @@ def build(*, offline: bool = False) -> dict[str, int]:
                 "source": src, "raw_name": n, "clean_name": rxnav.clean_name(n),
                 "matched_rxcui": rid, "method": method, "score": score,
                 "ingredient_key": key, "ingredient_name": nm,
-                "name_overlap": rxnav.name_overlap(n, nm) if nm else None,
+                "name_overlap": rxnav.name_overlap(n, nm) if isinstance(nm, str) else None,
             })  # fmt: skip
     df_name = pd.DataFrame(rows_name)
 

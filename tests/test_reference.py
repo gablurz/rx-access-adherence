@@ -127,3 +127,17 @@ def test_load_overrides(tmp_path: Path) -> None:
     assert build.load_overrides(f) == {
         ("partd_prescriber", "AMLODIPINE/BENAZEPRIL"): ("18867+50166", "combo")
     }
+
+
+@pytest.mark.parametrize(
+    ("source", "raw", "ingredient", "ok"),
+    [("partd_geo", "Elviteg/Cob/Emtri/Tenof Alafen",
+      "cobicistat / elvitegravir / emtricitabine / tenofovir alafenamide", True),
+     ("partd_geo", "Iloprost Tromethamine", "iloprost", True),
+     ("partd_geo", "Copanlisib Di-Hcl", "eravacycline", False),
+     ("partd_geo", "Syringe,needle,insuln,safe,1ml", "fenbendazole", False),
+     ("meps", "ANGIOTENSIN II INHIBITORS", "angiotensin ii", False),
+     ("partd_geo", "Anything", None, False)],
+)  # fmt: skip
+def test_accept_approximate(source: str, raw: str, ingredient: str | None, ok: bool) -> None:
+    assert build.accept_approximate(source, raw, ingredient) is ok

@@ -1,1 +1,4 @@
 source,raw_name,ingredient_rxcuis,note
+*,Valproic Acid (As Sodium Salt),40254,valproate; approximate match picked formate
+*,Rsvpref3 Antigen/As01e/Pf,2636589,RSV prefusion F vaccine (Arexvy); RxNorm name has no word overlap
+*,"Rsv Vacc, Pref A And Pref B/Pf",2636589,RSV prefusion F vaccine (Abrysvo); RxNorm name has no word overlap
