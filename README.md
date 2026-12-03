@@ -18,7 +18,7 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 0 (plan).** See [docs/PLAN.md](docs/PLAN.md). The rest of the README (architecture, findings, and how this maps to real hub/SP/claims data) gets filled in as later phases land.
+> **Status: Phase 2 (pipeline) complete.** Bronze → silver → gold runs with `uv run saa transform all` (about 2 minutes after the one-time drug lookups). Drug mapping covers 99.8% of identifiable MEPS purchases and 99.7% of Part D claims; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
 
 ## Quick start
 
@@ -41,6 +41,13 @@ A `Makefile` wraps the same commands for anyone with GNU make.
 
 `uv run saa ingest --help` lists the individual steps. Downloads resume, and finished steps are skipped on rerun.
 
+**Phase 2 pipeline** (`uv run saa transform all`):
+- builds drug reference tables: NDC → RxCUI → ingredient → Multum class and ATC4, from NLM's RxNav API (answers cached locally, so reruns are offline)
+- runs the SQL models in `sql/silver` and `sql/gold` (DuckDB) and the data-quality tests in `sql/tests`
+- writes [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md)
+
+The gold tables are `person_drug_episodes` and `person_drug_years` (MEPS; never exported), plus `plan_drug_access`, `formulary_quarter`, `prescriber_drug_volume` and `county_access_context` (CMS and area data). See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
@@ -51,4 +58,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)

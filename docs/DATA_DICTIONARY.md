@@ -1,11 +1,103 @@
 # Data dictionary
 
-Phase 2 fills this in. For each gold table: grain, keys, column definitions, source lineage, and whether the table may leave `data/` (aggregated + small-cell-checked) or must stay local (person-level MEPS).
+The pipeline layers are raw → bronze → silver → gold. The SQL behind each table is in [`sql/silver`](../sql/silver) and [`sql/gold`](../sql/gold), and each file's header comment gives the exact rules. Row counts are in [MAPPING_COVERAGE.md](MAPPING_COVERAGE.md). The Exportable column says whether a table, or aggregates of it, may leave `data/` (see [GOVERNANCE.md](GOVERNANCE.md)).
 
-| Table | Grain | Exportable |
+> **Domain note:** a *formulary* is a plan's list of covered drugs. Each drug is assigned to a cost-sharing *tier* and may carry restrictions:
+> - *Prior authorization (PA):* the prescriber must get the plan's approval first.
+> - *Step therapy (ST):* the patient must try a cheaper drug first.
+> - *Quantity limit (QL):* a cap on how much the plan covers per fill.
+>
+> These are the "access barriers" a hub's benefits-verification and PA teams work through every day.
+
+## Gold tables
+
+| Table | Grain (unique key) | Track | Exportable |
+|---|---|---|---|
+| `person_drug_episodes` | MEPS panel × person × ingredient | A | **No** (person-level) |
+| `person_drug_years` | MEPS data year × person × ingredient | A | **No** (person-level) |
+| `plan_drug_access` | SPUF release quarter × formulary × ingredient | B | Yes |
+| `formulary_quarter` | SPUF release quarter × formulary | B | Yes |
+| `prescriber_drug_volume` | year × NPI × ingredient | B | Yes (public CMS data; README doesn't name clinicians) |
+| `county_access_context` | county FIPS × SPUF release quarter | B | Yes |
+| `class_profile` (Phase 3b) | drug class (× payer / period) | A + B aggregates | Yes, after the small-cell check |
+
+### `person_drug_episodes` (L1 persistence, L1b switching)
+
+Each row is one person's use of one ingredient within one MEPS panel (rounds 1–5, about 2 years). The L1 modelling population is `new_start = 1 AND is_chronic = 1 AND non_persistent IS NOT NULL`.
+
+| Column | Meaning |
+|---|---|
+| `panel`, `dupersid`, `ingredient_key` | Key. `ingredient_key` is the IN RxCUIs joined with "+" in ascending order, so a combination product is its own unit |
+| `multum_l1/l2/l3` (+ `_name`), `atc4`, `route_group`, `is_chronic` | Drug attributes from `ingredient_class` |
+| `first_round`, `last_round`, `n_rounds_with_fill`, `n_fills` | Rounds with a purchase of the ingredient |
+| `new_start` | 1 = first purchase in round 2 or 3, the person was in scope in round 1 (a washout with no purchase), and the reported start year, if any, is not before the panel start |
+| `non_persistent` | 1 = no purchase in any later round. NULL = no follow-up, because the person was out of scope after the first round |
+| `outcome` | `persistent`, `switched_within_class`, `switched_across_class` or `discontinued` (PLAN §5, L1b) |
+| `within_class_switch`, `within_class_switch_later`, `across_class_switch` | Switch flags. `_later` excludes switches that started in the same round |
+| `index_ccsr` | A CCSR condition linked to the index purchases, used for switch rates by disease |
+| `rounds_to_last_fill`, `rounds_followed` | Discrete-time survival inputs (interval-censored) |
+| `start_month`, `last_fill_round_end_month`, `followup_end_month` | Months counted as year × 12 + month − 1, from the round dates; `start_month` is refined by the reported start month when it falls inside the round |
+| `index_oop`, `index_total_paid`, `index_days_supply`, `index_oop_per_30d`, `index_oop_share`, `index_branded`, `index_*_paid` | Index-round purchases (nominal dollars) |
+| `age_baseline` … `health_baseline` | Round 1 / year 1 characteristics from the longitudinal file |
+| `longwt`, `varstr`, `varpsu`, `stra9624`, `psu9624` | 2-year weight, panel design variables, and pooled-variance strata/PSU |
+
+### `person_drug_years` (L2 adherence proxy, L3 cost burden)
+
+| Column | Meaning |
+|---|---|
+| `data_year`, `dupersid`, `ingredient_key` | Key |
+| `n_fills`, `days_supplied`, `n_missing_days`, `any_days_imputed`, `any_ahrq_imputed_payment` | Fill counts and data-quality flags |
+| `days_at_risk` | From the reported start month if the person started the drug that year, otherwise from January 1 |
+| `dsr`, `low_adherence` | min(1, days supplied ÷ days at risk). `low_adherence` = DSR < 0.8, set only with ≥ 2 fills and no missing days. **This is a proxy, not PDC** (no fill dates) |
+| `oop`, `total_paid`, `oop_share`, `high_oop_share`, `oop_per_30d` | `high_oop_share` = the person paid ≥ 50% of the total (decision D3) |
+| `age` … `n_conditions`, `perwt`, `varstr`, `varpsu` | Person-year covariates and design variables (FYC) |
+
+### `plan_drug_access`
+
+| Column | Meaning |
+|---|---|
+| `release_quarter`, `contract_year`, `formulary_id`, `ingredient_key` | Key. A Q4 release already describes the next `contract_year` |
+| `n_rxcui`, `tier_min`, `tier_max` | Listed versions of the ingredient and their tiers |
+| `pa_any/pa_all`, `st_any/st_all`, `ql_any/ql_all` | `_all` = every listed version is restricted, so the patient can't avoid the restriction |
+| `n_plans`, `n_pdp_plans`, `n_mapd_plans`, `enrollment` | Plans using the formulary and their CPSC enrollment, which is the weight for decision D6 |
+| `share_specialty_tier`, `share_coinsurance`, `median_copay`, `median_coinsurance`, `share_deductible_applies` | Cost sharing on the ingredient's lowest tier, for a 30-day retail fill in the initial coverage phase, across that formulary's plans |
+| `drug_cost_per_30d`, `est_oop_30d` | National Part D cost per 30-day fill, and the estimated patient cost (copay, or coinsurance × cost) |
+| `avg_network_pharmacies` | Mean pharmacy-network size of the formulary's plans |
+
+Only formularies that list an ingredient have a row for it. For "share of beneficiaries facing PA" in a class, use `formulary_quarter` as the denominator, so that non-covering formularies count too.
+
+### `formulary_quarter`
+
+Formulary × quarter. Columns: `n_plans` (also split into PDP and MA-PD counts), `enrollment`, `n_plans_no_enrollment`, `avg_premium`, `avg_deductible`, `avg_network_pharmacies` and `avg_preferred_pharmacies`. Enrollment is missing for 2019 Q1–Q3, because CPSC files start in February 2020.
+
+### `prescriber_drug_volume`
+
+NPI × ingredient × year, with `claims`, `fills_30d`, `days_supply`, `drug_cost`, `benes_upper`, `claims_65plus` and `claims_brand_name`, plus prescriber `specialty`, `state`, `zip5` and `ruca`, and the drug's class. `benes_upper` sums beneficiaries across the brand rows of one ingredient, so it's an upper bound. Rows with `ingredient_key` NULL are names that couldn't be mapped; they're kept so coverage can be measured.
+
+### `county_access_context`
+
+County × quarter:
+- **Plan supply:** `n_plans`, `n_pdp_plans`, `n_mapd_plans`, `n_formularies`, `n_contracts`, `min_pdp_premium`, `avg_network_pharmacies`.
+- **Enrollment:** `partd_enrollment`, `n_suppressed_cells`, `partd_enrollment_per_65plus`.
+- **SVI 2022:** `svi_overall` and the four theme percentile ranks, plus population shares.
+- **Primary-care shortage areas:** `n_primary_care_hpsa`, `max_hpsa_score`, `geographic_hpsa`, `whole_county_hpsa`.
+
+This table is **never joined to MEPS persons**.
+
+## Silver tables (selected)
+
+| Table | Grain | Notes |
 |---|---|---|
-| `person_drug_episodes` | MEPS person × ingredient × panel | **No** |
-| `plan_drug_access` | formulary × RxCUI × quarter | Yes |
-| `prescriber_drug_volume` | NPI × ingredient × year | Yes (public CMS data) |
-| `county_access_context` | county FIPS × year | Yes |
-| `class_profile` | drug class (× payer) | Yes, after small-cell check |
+| `meps_purchase` | MEPS purchase | Reserved codes → NULL. NDC → RxCUI → ingredient, with a generic-name fallback (`map_method`). Days supplied are imputed when −8 (`days_source` = person, ndc or ingredient) |
+| `meps_purchase_condition` | purchase × condition | Condition-event link (`EVENTYPE` 8), with CCSR and ICD-10 |
+| `meps_person_year`, `meps_person_panel`, `meps_person_round` | person-year, person-panel, person-panel-round | FYC, longitudinal file, round dates and in-scope flags |
+| `ingredient_class` | ingredient key | Drug dictionary: modal Multum class, ATC4, route, and chronic flags (clinical list in `src/saa/reference/chronic_classes.csv` **and** empirical rule). No person data |
+| `formulary_drug` | quarter × formulary × RxCUI | Typed formulary entries with ingredient key |
+| `plan_quarter`, `plan_county`, `plan_tier_cost`, `plan_network` | plan-quarter (and county / tier) | SPUF plan files. PDPs are expanded to the counties in their region |
+| `cpsc_enrollment` | quarter × contract-plan × county | Q1–Q3 use Feb/May/Aug of the same year; Q4 uses the following February. `*` → NULL (`suppressed`) |
+| `ssa_fips` | SSA county code | SSA → FIPS crosswalk built from CPSC |
+| `ingredient_cost_30d` | year × ingredient | National Part D cost per 30-day fill |
+| `prescriber_drug`, `prescriber` | year × NPI (× ingredient) | Typed CMS prescriber files |
+| `county_area` | county FIPS | SVI 2022 + HRSA HPSA (designated or proposed for withdrawal) |
+
+Reference tables in `silver/ref/` are `ndc_rxcui`, `rxcui_concept`, `name_ingredient`, `ingredient_atc`, `ingredient` and `multum_class`. They're built from RxNav (cached responses in `raw/rxnav/cache.sqlite`) and the MEPS value labels.
