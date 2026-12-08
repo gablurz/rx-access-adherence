@@ -267,6 +267,29 @@ def prioritize_run() -> None:
     typer.echo(f"wrote {report.REPORT}")
 
 
+monitor_app = typer.Typer(help="Phase 6: subgroup audit, drift, MLflow tracking.")
+app.add_typer(monitor_app, name="monitor")
+
+
+@monitor_app.command("run")
+def monitor_run(
+    mlflow: bool = typer.Option(
+        True, "--mlflow/--no-mlflow", help="Log to the local MLflow store."
+    ),
+) -> None:
+    """Audit subgroups, check drift, log models to MLflow; write MONITORING.md."""
+    from saa.monitoring import report
+
+    res = report.run(log_mlflow=mlflow)
+    typer.echo(pd_round(res["monitor"]))
+    typer.echo(f"wrote {report.REPORT}")
+
+
+def pd_round(d: dict[str, dict[str, float]]) -> str:
+    lines = [f"{k}: " + ", ".join(f"{m}={v:.3f}" for m, v in row.items()) for k, row in d.items()]
+    return chr(10).join(lines)
+
+
 PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
@@ -281,6 +304,7 @@ def run_all() -> None:
     classes_run()
     causal_run()
     prioritize_run()
+    monitor_run()
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 
