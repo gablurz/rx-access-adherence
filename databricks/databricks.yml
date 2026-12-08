@@ -1,0 +1,63 @@
+# Databricks Asset Bundle for rx-access-adherence (Phase 8, optional).
+#
+# Runs the same `saa` CLI stages as `uv run saa all`, as one job on a single-node job cluster,
+# then publishes CMS gold tables and the gated Power BI marts as Unity Catalog Delta tables.
+# MEPS person-level tables never leave the job cluster's local disk (GOVERNANCE.md).
+#
+#   databricks bundle validate -t dev
+#   databricks bundle deploy   -t dev      (workspace from DATABRICKS_HOST or ~/.databrickscfg)
+#   databricks bundle run saa_pipeline -t dev
+#
+# Run the commands from this folder (databricks/). `sync.include` ships the package, SQL models
+# and committed outputs from the repo root so REPO_ROOT resolves inside the bundle's files.
+
+bundle:
+  name: rx-access-adherence
+
+sync:
+  paths:
+    - ..
+  include:
+    - ../src/**
+    - ../sql/**
+    - ../docs/**
+    - ../powerbi/**
+    - ../pyproject.toml
+  exclude:
+    - ../data/**
+    - ../.venv/**
+    - "**/__pycache__/**"
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the published tables.
+    default: saa_dev
+  schema:
+    description: Schema for CMS gold tables and the Power BI marts.
+    default: patient_services
+  spark_version:
+    description: Databricks Runtime (15.4 LTS ships Python 3.11).
+    default: 15.4.x-scala2.12
+  node_type:
+    description: Single-node driver type. Ingest is network bound; transform needs ~32 GB RAM.
+    default: Standard_E8ds_v5
+  service_principal:
+    description: Application ID of the service principal that owns prod runs.
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: saa
+    run_as:
+      # A service principal owns production runs, so no person's credentials touch the data.
+      service_principal_name: ${var.service_principal}

@@ -1,0 +1,114 @@
+# One job, one single-node job cluster, tasks in pipeline order. Every task calls the `saa` CLI
+# through scripts/run_stage.py, so the job and `uv run saa all` cannot drift apart.
+#
+# Data lives on the cluster's local disk (/local_disk0/saa-data) for the whole run: DuckDB needs a
+# real file system, and MEPS person-level files must not land in shared storage. The publish task
+# then writes only CMS gold tables and the gated Power BI marts to Unity Catalog.
+
+resources:
+  jobs:
+    saa_pipeline:
+      name: saa-pipeline-${bundle.target}
+      description: Rx access and adherence pipeline (public MEPS + CMS Part D data).
+      max_concurrent_runs: 1
+      timeout_seconds: 21600
+      tags:
+        project: rx-access-adherence
+        data_classification: public-deidentified
+      schedule:
+        # SPUF quarters are released roughly quarterly; run monthly to pick up new files.
+        quartz_cron_expression: "0 0 6 3 * ?"
+        timezone_id: America/New_York
+        pause_status: PAUSED
+      job_clusters:
+        - job_cluster_key: single_node
+          new_cluster:
+            spark_version: ${var.spark_version}
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            spark_conf:
+              spark.master: "local[*, 4]"
+              spark.databricks.cluster.profile: singleNode
+            custom_tags:
+              ResourceClass: SingleNode
+            spark_env_vars:
+              SAA_DATA_DIR: /local_disk0/saa-data
+              SAA_REPO_COPY: /local_disk0/saa-repo
+              MLFLOW_DISABLE_AGENT_HINT: "1"
+      parameters:
+        - name: bundle_root
+          default: ${workspace.file_path}
+      tasks:
+        - task_key: setup
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["--setup", "{{job.parameters.bundle_root}}", "init-dirs"]
+          libraries:
+            - requirements: ${workspace.file_path}/databricks/requirements.txt
+
+        - task_key: ingest
+          depends_on: [{task_key: setup}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["ingest", "all"]
+
+        - task_key: transform
+          depends_on: [{task_key: ingest}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["transform", "all"]
+
+        - task_key: models
+          depends_on: [{task_key: transform}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["models", "run"]
+
+        - task_key: classes
+          depends_on: [{task_key: models}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["classes", "run"]
+
+        - task_key: causal
+          depends_on: [{task_key: classes}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["causal", "run"]
+
+        - task_key: prioritize
+          depends_on: [{task_key: causal}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["prioritize", "run"]
+
+        - task_key: monitor
+          depends_on: [{task_key: prioritize}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            # The local MLflow store is SQLite on the analysis machine; models fit on MEPS
+            # persons are not registered in a shared workspace registry (GOVERNANCE.md).
+            parameters: ["monitor", "run", "--no-mlflow"]
+
+        - task_key: powerbi
+          depends_on: [{task_key: monitor}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/run_stage.py
+            parameters: ["powerbi", "export"]
+
+        - task_key: publish
+          depends_on: [{task_key: powerbi}]
+          job_cluster_key: single_node
+          spark_python_task:
+            python_file: ../scripts/publish_delta.py
+            parameters: ["--catalog", "${var.catalog}", "--schema", "${var.schema}"]
