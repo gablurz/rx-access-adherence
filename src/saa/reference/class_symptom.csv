@@ -1,0 +1,36 @@
+# Hypothesis H3 (PLAN.md section 6): is cost sensitivity larger for classes treating conditions that
+# are usually ASYMPTOMATIC (the patient feels no different whether or not they take the drug)?
+# Clinical grouping by the class's main chronic use, following the plan's own examples (lipids,
+# hypertension). Classes whose main uses are mixed or neither are "unclassified" and left out of
+# the test. Written after Phase 3's per-class slopes were visible, so the grouping is kept strictly
+# to clinical grounds and documented here; it is not tuned to results.
+multum_l2_name,group,rationale
+antihyperlipidemic agents,asymptomatic,hyperlipidemia
+angiotensin converting enzyme inhibitors,asymptomatic,hypertension
+angiotensin ii inhibitors,asymptomatic,hypertension
+beta-adrenergic blocking agents,asymptomatic,hypertension / post-MI prevention
+calcium channel blocking agents,asymptomatic,hypertension
+diuretics,asymptomatic,hypertension (also edema)
+antihypertensive combinations,asymptomatic,hypertension
+antidiabetic agents,asymptomatic,type 2 diabetes is usually symptom-free day to day
+anticoagulants,asymptomatic,stroke / VTE prevention
+antiplatelet agents,asymptomatic,cardiovascular prevention
+bone resorption inhibitors,asymptomatic,osteoporosis
+proton pump inhibitors,symptomatic,reflux symptoms
+antidepressants,symptomatic,depression / anxiety
+anticonvulsants,symptomatic,seizures / neuropathic pain
+bronchodilators,symptomatic,asthma / COPD symptoms
+leukotriene modifiers,symptomatic,asthma / allergic rhinitis
+cns stimulants,symptomatic,ADHD
+urinary antispasmodics,symptomatic,overactive bladder
+muscle relaxants,symptomatic,spasm / pain
+"anxiolytics, sedatives, and hypnotics",symptomatic,anxiety / insomnia
+antipsychotics,symptomatic,psychosis / mood symptoms
+"antiadrenergic agents, peripherally acting",unclassified,mix of hypertension and BPH symptoms
+thyroid hormones,unclassified,hypothyroid symptoms are often subtle
+ophthalmic preparations,unclassified,mix of glaucoma (asymptomatic) and dry eye (symptomatic)
+antigout agents,unclassified,urate lowering between symptomatic flares
+5-alpha-reductase inhibitors,unclassified,BPH symptoms develop slowly
+sex hormones,unclassified,contraception / hormone therapy: neither
+smoking cessation agents,unclassified,neither
+antiarrhythmic agents,unclassified,mix of symptom control and prevention

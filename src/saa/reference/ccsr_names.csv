@@ -1,0 +1,21 @@
+# CCSR (ICD-10-CM diagnosis) category names, copied from the AHRQ HCUP DXCCSR User Guide v2027.1
+# (hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp), read 2026-12-08. Only codes whose name appears
+# verbatim in that guide are listed; other codes are reported as bare codes rather than guessed.
+ccsr,name
+BLD003,Aplastic anemia
+CIR008,Hypertension with complications and secondary hypertension
+CIR019,Heart failure
+END002,Diabetes mellitus without complication
+END003,Diabetes mellitus with complication
+END004,"Diabetes mellitus, Type 1"
+END005,"Diabetes mellitus, Type 2"
+GEN003,Chronic kidney disease
+MBD005,Anxiety and fear-related disorders
+MBD012,Suicidal ideation/attempt/intentional self-harm
+MUS003,Rheumatoid arthritis and related disease
+MUS011,Spondylopathies/spondyloarthropathy
+MUS038,Low back pain
+NVS010,Headache; including migraine
+NVS011,Neurocognitive disorders
+NVS016,Sleep wake disorders
+SYM016,Other general signs and symptoms

@@ -43,9 +43,12 @@ def analysis_frame(frame: pd.DataFrame, label: str) -> tuple[pd.DataFrame, list[
     d = frame[frame["drug_class"] != "other"].copy()
     d["branded"] = d["branded"].astype(int)
     d = d.dropna(subset=cols).reset_index(drop=True)
+    scale: dict[str, tuple[float, float]] = {}
     for c in cols:
         if d[c].nunique() > 2:
-            d[c] = (d[c] - d[c].mean()) / d[c].std()
+            scale[c] = (float(d[c].mean()), float(d[c].std()))
+            d[c] = (d[c] - scale[c][0]) / scale[c][1]
+    d.attrs["scale"] = scale  # raw mean / SD of each standardized driver
     d["y"] = d[spec.target].astype(int)
     return d, cols
 
