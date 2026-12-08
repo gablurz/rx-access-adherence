@@ -165,6 +165,10 @@ Built by `uv run saa monitor run` (`src/saa/monitoring/`). Model metrics come fr
 | `p6_drift_formulary.csv` | SPUF release quarter × feature | Enrollment-weighted PSI vs 2019Q4, vs the previous quarter and vs 2024Q3 (the AFS reference) |
 | `p6_formulary_trend.csv` | SPUF release quarter | Enrollment-weighted share of enrollee-drug pairs with PA / ST / QL on every version and with lowest tier ≥ 4 |
 
+## Phase 7 Power BI exports
+
+Built by `uv run saa powerbi export` (`src/saa/powerbi/export.py`) into `powerbi/data/`. Tables, keys, relationships and DAX measures are in [MODEL_SPEC.md](MODEL_SPEC.md). New tables: `dim_ingredient`, `dim_class`, `dim_state`, `fact_ingredient_year` and `fact_state_ingredient` (state × drug: 2024 volume, barrier and AFS in 2024 and 2026, patients newly or no longer facing a restriction, and enrollment weights). The other `fact_*` files are copies of the gated Phase 3–6 tables under Power BI names.
+
 ## Silver tables (selected)
 
 | Table | Grain | Notes |

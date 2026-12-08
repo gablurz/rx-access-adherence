@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–6 complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–7 complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–6)
+## 11. Findings that change the plan (Phases 1–7)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -397,4 +397,6 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | L1 under-predicts non-persistence in the test panel (observed / expected 1.13) while input PSI stays below 0.05 | Concept drift that input monitoring can't see | Monitoring tracks observed / expected by panel and by group, not only PSI; L1 recalibration is a precondition for use (MODEL_CARD) |
 | A single top-20% cut-off on L1 catches 71% of non-persistent 18–44-year-olds and 16% of those 65+ | Outreach would skip the Medicare-age core of most hub populations | Within-group capacity reported as the mitigation (TPR gap 55 → 5 points for 2 points fewer events caught); made a governance rule |
 | MLflow 3 serializes sklearn models with skops and rejects `numpy.dtype` as untrusted | Logging the logistic pipeline failed | `skops_trusted_types=["numpy.dtype"]`; tracking uses a SQLite store in the data directory |
+| The Phase 6 overall calibration trigger (0.85–1.15) did not fire on L1's 1.13, although the report said it did; the hand-written trigger summary also missed subgroup triggers | The monitoring summary was wrong | Phase 7: trigger set to ±10% (0.90–1.10, a common tolerance; tightened after seeing the data, so stated here) and the list of firing triggers is computed (`saa.monitoring.triggers`), not written by hand |
+| SVI 2022 uses Connecticut's 9 planning regions; CPSC enrollment still uses its 8 old counties | CT drops out of the county AFS × SVI table (3,122 counties) and had a blank state label in Phase 5 state tables | State labels come from a fixed FIPS map (`config.STATE_POSTAL`); county-level CT values stay missing (no 1:1 crosswalk) |
 | Estimated OOP per 30 days has a PSI of 0.12 vs contract year 2024 by 2026 | The Phase 5 AFS (z-scored on 2024) is drifting | Re-base trigger in MONITORING.md; re-basing left for when 2025 prescriber data arrive |

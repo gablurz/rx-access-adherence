@@ -18,7 +18,7 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 6 (monitoring and governance) complete.** The pipeline (Phase 2) runs with `uv run saa transform all`. Each analysis phase has one command:
+> **Status: Phase 7 (Power BI, app and overview) complete.** Start with the plain-language [OVERVIEW](docs/OVERVIEW.md), or run the app (below). The pipeline (Phase 2) runs with `uv run saa transform all`. Each analysis phase has one command:
 >
 > | Command | Does | Report |
 > |---|---|---|
@@ -27,6 +27,7 @@ That patient-level data is not public. This project rebuilds the same analyses f
 > | `uv run saa causal run` | Estimates the effects of out-of-pocket cost and prior authorization (about 2 min) | [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) |
 > | `uv run saa prioritize run` | Scores access friction and plans field reimbursement manager (FRM) coverage (about 3 min) | [PRIORITIZATION](docs/PRIORITIZATION.md) |
 > | `uv run saa monitor run` | Audits the models by subgroup, checks drift, logs to a local MLflow registry (about 1 min) | [MONITORING](docs/MONITORING.md), [MODEL_CARD](docs/MODEL_CARD.md) |
+> | `uv run saa powerbi export` | Writes the gated Power BI star schema to `powerbi/data` | [MODEL_SPEC](docs/MODEL_SPEC.md) |
 >
 > See also [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md), [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) and [PLAN](docs/PLAN.md).
 
@@ -98,6 +99,16 @@ Survival models, SHAP drivers and a cross-class comparison (pooled, per-class an
 - **Inputs don't drift; outcomes do.** No feature has a PSI above 0.05 between training and test panels, yet L1 under-predicts non-persistence in the test panel by 13%. Input monitoring alone would miss this; L1 needs recalibration before any use.
 - **Formulary restrictions creep up every contract year:** PA on every version from 22.8% to 28.1% of enrollee-drug pairs (2019Q4 to 2026Q3), quantity limits from 28.6% to 39.2%. Estimated OOP has shifted enough since 2024 (PSI 0.12) that the Phase 5 friction score is due for re-basing.
 
+**Phase 7 Power BI, app and overview.**
+- **[docs/OVERVIEW.md](docs/OVERVIEW.md):** a one-page, plain-language summary for a patient-services director. It covers the question, the data and its limits, seven findings each with one chart, what a hub or field team would do differently, and what real program data would change.
+- **Power BI:** `powerbi/data` holds 17 gated CSVs (dimensions for drug, class and state; facts for friction, early warning, FRM scenarios, MEPS class profiles and model monitoring). [docs/MODEL_SPEC.md](docs/MODEL_SPEC.md) gives the relationships, DAX measures and report pages. MEPS and CMS tables meet only at drug class.
+- **Streamlit app:** five pages (Overview, mirroring OVERVIEW.md; Access friction; Early warning, with a state map; FRM deployment, with headcount and uplift controls; Models & fairness). It reads only the committed CSVs, so it runs from a clean clone without downloading any data:
+
+```
+uv sync --extra models --extra viz
+uv run streamlit run app/streamlit_app.py
+```
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
@@ -108,4 +119,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [PRIORITIZATION](docs/PRIORITIZATION.md) · [MONITORING](docs/MONITORING.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [OVERVIEW](docs/OVERVIEW.md) · [PRIORITIZATION](docs/PRIORITIZATION.md) · [MONITORING](docs/MONITORING.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [MODEL_SPEC](docs/MODEL_SPEC.md) · [GOVERNANCE](docs/GOVERNANCE.md)
