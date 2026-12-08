@@ -13,10 +13,11 @@ data/**
 !tests/fixtures/**/*.parquet
 
 # Aggregated exports for Power BI are committed only after passing the
-# small-cell check (see docs/GOVERNANCE.md). Everything else in powerbi/data is ignored.
+# small-cell check (see docs/GOVERNANCE.md; pytest re-checks every CSV there).
+# Everything else in powerbi/data is ignored.
 powerbi/data/*
 !powerbi/data/.gitkeep
-!powerbi/data/afs_county.csv
+!powerbi/data/*.csv
 
 # --- Python
 __pycache__/

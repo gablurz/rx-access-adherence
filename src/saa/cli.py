@@ -290,6 +290,20 @@ def pd_round(d: dict[str, dict[str, float]]) -> str:
     return chr(10).join(lines)
 
 
+powerbi_app = typer.Typer(help="Phase 7: Power BI star-schema exports (docs/MODEL_SPEC.md).")
+app.add_typer(powerbi_app, name="powerbi")
+
+
+@powerbi_app.command("export")
+def powerbi_export() -> None:
+    """Write the gated Power BI tables to powerbi/data."""
+    from saa.powerbi import export
+
+    out = export.run()
+    for name, df in out.items():
+        typer.echo(f"{name:28s} {len(df):>8,d} rows")
+
+
 PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
@@ -305,6 +319,7 @@ def run_all() -> None:
     causal_run()
     prioritize_run()
     monitor_run()
+    powerbi_export()
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 

@@ -1,0 +1,1314 @@
+ingredient_key,ingredient_name,drug_class,is_chronic,is_specialty,n_formularies,claims_2024,patients_2024,n_unweighted
+190521,abacavir,unclassified,0,False,415,9903,2923,415
+68244+190521+1433868,abacavir / dolutegravir / lamivudine,unclassified,0,True,415,122674,21478,415
+68244+190521,abacavir / lamivudine,unclassified,0,False,415,11201,3080,415
+11413+68244+190521,abacavir / lamivudine / zidovudine,unclassified,0,True,415,0,0,415
+1921069,abaloparatide,unclassified,0,True,296,70786,15403,296
+614391,abatacept,unclassified,0,True,222,115081,19242,222
+1946825,abemaciclib,unclassified,0,True,415,53775,12311,415
+1100072,abiraterone,unclassified,0,False,415,362322,63668,415
+1100072+1918231,abiraterone / niraparib,unclassified,0,True,415,52,15,415
+2591476,abrocitinib,ophthalmic preparations,0,True,71,1143,390,71
+1986808,acalabrutinib,unclassified,0,True,415,103086,21014,415
+82819,acamprosate,drugs used in alcohol dependence,0,False,415,12512,4380,415
+16681,acarbose,unclassified,0,False,415,102012,27834,415
+149,acebutolol,beta-adrenergic blocking agents,0,False,408,27498,8116,408
+763096+763098+763100+798279+798302+798304+798306,"acellular pertussis vaccine, inactivated / diphtheria toxoid vaccine, inactivated / haemophilus influenzae type b, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine / poliovirus vaccine inactivated, type 1 (mahoney) / poliovirus vaccine inactivated, type 2 (mef-1) / poliovirus vaccine inactivated, type 3 (saukett) / tetanus toxoid vaccine, inactivated",unclassified,0,False,415,422,247,415
+763096+763098+763100+797752+798302+798304+798306,"acellular pertussis vaccine, inactivated / diphtheria toxoid vaccine, inactivated / hepatitis b surface antigen vaccine / poliovirus vaccine inactivated, type 1 (mahoney) / poliovirus vaccine inactivated, type 2 (mef-1) / poliovirus vaccine inactivated, type 3 (saukett) / tetanus toxoid vaccine, inactivated",unclassified,0,False,415,41,21,415
+763096+763098+763100+798302+798304+798306,"acellular pertussis vaccine, inactivated / diphtheria toxoid vaccine, inactivated / poliovirus vaccine inactivated, type 1 (mahoney) / poliovirus vaccine inactivated, type 2 (mef-1) / poliovirus vaccine inactivated, type 3 (saukett) / tetanus toxoid vaccine, inactivated",unclassified,0,False,415,0,0,415
+798302+798304+798306,"acellular pertussis vaccine, inactivated / diphtheria toxoid vaccine, inactivated / tetanus toxoid vaccine, inactivated",unclassified,0,False,415,1.49425e+06,1.48771e+06,415
+161+19860,acetaminophen / butalbital,analgesics,0,False,92,4794,1526,92
+161+1886+19860,acetaminophen / butalbital / caffeine,analgesics,0,False,218,500071,126256,218
+161+1886+2670+19860,acetaminophen / butalbital / caffeine / codeine,analgesics,0,False,104,18656,6070,104
+161+1886+23088,acetaminophen / caffeine / dihydrocodeine,analgesics,0,False,12,0,0,12
+161+2670,acetaminophen / codeine,analgesics,0,False,415,1.71784e+06,756728,415
+161+5489,acetaminophen / hydrocodone,analgesics,0,False,415,1.90573e+07,6.49979e+06,415
+161+7804,acetaminophen / oxycodone,analgesics,0,False,415,8.14113e+06,2.42414e+06,415
+161+10689,acetaminophen / tramadol,analgesics,0,False,407,183315,84372,407
+167,acetazolamide,ophthalmic preparations,0,False,415,152567,55221,415
+168,acetic acid,vitamins,0,False,411,36704,14362,411
+168+5492,acetic acid / hydrocortisone,dermatological agents,0,False,313,3232,2079,313
+16728,acetohydroxamic acid,antacids,0,False,68,659,195,68
+197,acetylcysteine,vitamins,0,False,393,11549,2854,393
+16818,acitretin,unclassified,0,False,415,24355,6848,415
+281,acyclovir,antiviral agents,0,False,415,1.27731e+06,398146,415
+2625882,adagrasib,analgesics,0,True,415,892,300,415
+327361,adalimumab,antirheumatics,1,True,415,573145,93613,415
+60223,adapalene,dermatological agents,0,False,185,1738,736,185
+1418+60223,adapalene / benzoyl peroxide,dermatological agents,0,False,54,148,72,54
+16521,adefovir,unclassified,0,False,406,1142,385,406
+1430438,afatinib,unclassified,0,True,415,2499,865,415
+426+1091+3024+4919+5340+6033+6308+6536+6837+8156+8737+9671+9863+10337+10524+10898+10962+11115+36696+42543+56443+70602,alanine / arginine / aspartate / cysteine / glutamate / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / sodium acetate / sodium chloride / sodium metabisulfite / taurine / threonine / tryptophan / tyrosine / valine,minerals and electrolytes,0,False,362,0,0,362
+426+1091+3024+4919+5340+6033+6308+6536+6837+8156+8737+9671+10337+10524+10898+10962+11115+42543+70602,alanine / arginine / aspartate / cysteine / glutamate / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / taurine / threonine / tryptophan / tyrosine / valine,unclassified,0,False,279,0,0,279
+426+1091+4919+5340+6033+6308+6536+6837+8156+8737+9671+10524+10898+10962+11115+42543+70602,alanine / arginine / aspartate / glutamate / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / threonine / tryptophan / tyrosine / valine,unclassified,0,False,356,0,0,356
+426+1091+1901+4850+4919+5340+6033+6308+6536+6579+6837+8156+8737+9671+9863+10524+10898+10962+11115+55018+56443,alanine / arginine / calcium chloride / dibasic potassium phosphate / glucose / glycine / histidine / isoleucine / leucine / lysine / magnesium chloride / methionine / phenylalanine / proline / serine / sodium acetate / sodium chloride / threonine / tryptophan / tyrosine / valine,minerals and electrolytes,0,False,179,0,0,179
+426+1091+4850+4919+5340+6033+6308+6536+6837+8156+8737+9671+10524+10898+10962+11115,alanine / arginine / glucose / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / threonine / tryptophan / tyrosine / valine,glucose elevating agents,0,False,304,0,0,304
+426+1091+4919+5340+6033+6308+6536+6837+8156+8737+9671+10524+10898+10962+11115,alanine / arginine / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / threonine / tryptophan / tyrosine / valine,unclassified,0,False,371,0,0,371
+430,albendazole,unclassified,0,False,415,857,338,415
+435,albuterol,bronchodilators,0,False,415,1.933e+07,7.40087e+06,415
+435+19831,albuterol / budesonide,bronchodilators,0,False,42,9883,3694,42
+435+7213,albuterol / ipratropium,bronchodilators,1,False,415,879141,296457,415
+108088,alclometasone,dermatological agents,0,False,376,23811,16588,376
+1727455,alectinib,unclassified,0,True,415,8686,2605,415
+46041,alendronate,bone resorption inhibitors,1,False,415,8.2432e+06,2.41981e+06,415
+2418+46041,alendronate / cholecalciferol,vitamins,0,False,64,438,145,64
+17300,alfuzosin,"antiadrenergic agents, peripherally acting",1,False,415,839076,271989,415
+1659152,alirocumab,antihyperlipidemic agents,0,False,167,326519,78389,167
+325646,aliskiren,beta-adrenergic blocking agents,0,False,407,7307,2425,407
+81864,alitretinoin,ophthalmic preparations,0,True,415,35,15,415
+519,allopurinol,antigout agents,1,False,415,9.0257e+06,2.45763e+06,415
+279645,almotriptan,analgesics,0,False,31,1405,510,31
+1368001,alogliptin,antidiabetic agents,1,False,23,43028,10627,23
+6809+1368001,alogliptin / metformin,antidiabetic agents,0,False,22,2479,702,22
+33738+1368001,alogliptin / pioglitazone,antidiabetic agents,0,False,20,311,105,20
+85248,alosetron,unclassified,0,False,415,6524,1945,415
+2169285,alpelisib,unclassified,0,True,415,1417,535,415
+535,alpha 1-antitrypsin,unclassified,0,True,406,25655,6666,406
+596,alprazolam,"anxiolytics, sedatives, and hypnotics",0,False,391,1.09962e+07,2.50292e+06,391
+620,amantadine,unclassified,0,False,415,418639,103407,415
+358274,ambrisentan,agents for pulmonary hypertension,0,True,405,57847,9043,405
+17652,amcinonide,dermatological agents,0,False,59,1218,486,59
+1116977+1116979,american house dust mite allergenic extract / european house dust mite allergenic extract,unclassified,0,False,16,796,285,16
+2106338,amifampridine,unclassified,0,True,127,2916,845,127
+641,amikacin,dermatological agents,0,False,360,14634,3606,360
+644,amiloride,unclassified,0,False,415,41322,12362,415
+644+5487,amiloride / hydrochlorothiazide,diuretics,0,False,410,5991,1928,410
+703,amiodarone,antiarrhythmic agents,1,False,415,2.499e+06,847493,415
+704,amitriptyline,antidepressants,1,False,415,2.94011e+06,733656,415
+704+2356,amitriptyline / chlordiazepoxide,antidepressants,0,False,69,1087,435,69
+704+8076,amitriptyline / perphenazine,antidepressants,0,False,132,885,351,132
+17767,amlodipine,calcium channel blocking agents,1,False,415,4.92466e+07,1.50362e+07,415
+17767+83367,amlodipine / atorvastatin,antihyperlipidemic agents,0,False,254,26302,8134,254
+17767+18867,amlodipine / benazepril,antihypertensive combinations,1,False,415,1.20743e+06,330737,415
+5487+17767+321064,amlodipine / hydrochlorothiazide / olmesartan,calcium channel blocking agents,0,False,321,0,0,321
+5487+17767+69749,amlodipine / hydrochlorothiazide / valsartan,calcium channel blocking agents,0,False,218,0,0,218
+17767+321064,amlodipine / olmesartan,calcium channel blocking agents,0,False,372,245226,66280,372
+17767+73494,amlodipine / telmisartan,calcium channel blocking agents,0,False,258,5567,1783,258
+17767+69749,amlodipine / valsartan,calcium channel blocking agents,0,False,404,227089,65869,404
+722,amoxapine,antidepressants,0,False,415,776,251,415
+723,amoxicillin,penicillins,0,False,415,7.96784e+06,6.13412e+06,415
+723+17128+21212,amoxicillin / clarithromycin / lansoprazole,penicillins,0,False,66,0,0,66
+723+48203,amoxicillin / clavulanate,penicillins,0,False,415,5.80466e+06,5.02537e+06,415
+723+7646+55672,amoxicillin / omeprazole / rifabutin,proton pump inhibitors,0,False,17,387,383,17
+725+3288,amphetamine / dextroamphetamine,cns stimulants,1,False,415,1.93968e+06,336570,415
+732,amphotericin b,tetracyclines,0,False,415,601,145,415
+733,ampicillin,penicillins,0,False,415,36049,19196,415
+733+10167,ampicillin / sulbactam,penicillins,0,False,415,10984,2596,415
+743+6406+8031,amylase / lipase / protease,digestive enzymes,0,False,415,686879,163878,415
+596724,anagrelide,analgesics,0,False,415,13274,3836,415
+72435,anakinra,unclassified,0,True,179,2801,940,179
+84857,anastrozole,antineoplastic hormones,1,False,415,1.49536e+06,465862,415
+341018,anidulafungin,unclassified,0,False,73,142,35,73
+1999574,apalutamide,unclassified,0,True,415,80841,15433,415
+1364430,apixaban,anticoagulants,1,False,415,2.29965e+07,5.45942e+06,415
+1043,apomorphine,agents for pulmonary hypertension,0,True,215,1051,357,215
+14845,apraclonidine,"antiadrenergic agents, centrally acting",0,False,254,1288,462,254
+1492727,apremilast,unclassified,0,True,412,163042,38251,412
+358255,aprepitant,unclassified,0,False,415,7158,2541,415
+304962,arformoterol,unclassified,0,False,197,10176,2853,197
+89013,aripiprazole,antipsychotics,1,False,415,3.53896e+06,678902,415
+1673265,aripiprazole lauroxil,antipsychotics,1,True,357,63412,14630,357
+641465,armodafinil,cns stimulants,0,False,383,70176,19389,383
+18343+847728,artemether / lumefantrine,unclassified,0,False,415,145,45,415
+2584304,asciminib,unclassified,0,True,415,3987,1237,415
+1151+8591+9863+36721+221147+267366,ascorbic acid / polyethylene glycol 3350 / potassium chloride / sodium ascorbate / sodium chloride / sodium sulfate,laxatives,0,False,212,0,0,212
+784649,asenapine,antipsychotics,0,False,415,44987,12131,415
+1191+1886+19860,aspirin / butalbital / caffeine,analgesics,0,False,162,13512,4687,162
+1191+1886+2670+19860,aspirin / butalbital / caffeine / codeine,analgesics,0,False,108,8283,2975,108
+1191+3521,aspirin / dipyridamole,penicillins,0,False,411,28958,9751,411
+343047,atazanavir,unclassified,0,False,415,6733,2010,415
+343047+1306284,atazanavir / cobicistat,unclassified,0,True,415,4146,1233,415
+1202,atenolol,beta-adrenergic blocking agents,1,False,415,5.82244e+06,1.58803e+06,415
+1202+2409,atenolol / chlorthalidone,antihypertensive combinations,1,False,414,137561,41087,414
+2571813,atogepant,analgesics,0,False,213,158395,36990,213
+38400,atomoxetine,noradrenergic uptake inhibitors for adhd,1,False,415,184241,47235,415
+83367,atorvastatin,antihyperlipidemic agents,1,False,415,7.24782e+07,2.21838e+07,415
+60212,atovaquone,unclassified,0,False,415,44082,12300,415
+2382+60212,atovaquone / proguanil,unclassified,0,False,415,37996,36046,415
+1223,atropine,functional bowel disorder agents,0,False,405,122865,70044,405
+1223+3500,atropine / diphenoxylate,antidiarrheals,0,False,408,372740,138067,408
+1227,auranofin,unclassified,0,True,203,349,110,203
+2572100,avacopan,unclassified,0,True,75,2146,735,75
+2272107,avapritinib,unclassified,0,True,415,2291,655,415
+2045726,avatrombopag,unclassified,0,True,276,5314,1640,276
+2191+1603834,avibactam / ceftazidime,unclassified,0,True,29,1379,345,29
+1242999,axitinib,unclassified,0,True,415,13853,3836,415
+1251,azacitidine,dermatological agents,0,True,415,2943,790,415
+1256,azathioprine,antimetabolites,0,False,415,264876,71715,415
+18603,azelastine,nasal preparations,0,False,415,2.67035e+06,1.14306e+06,415
+18603+41126,azelastine / fluticasone,nasal preparations,0,False,40,57678,21261,40
+618278,azelate,dermatological agents,0,False,239,32988,14917,239
+1091643,azilsartan,angiotensin ii inhibitors,0,False,163,44717,10842,163
+2409+1091643,azilsartan / chlorthalidone,diuretics,0,False,165,32711,7692,165
+18631,azithromycin,macrolide derivatives,0,False,415,7.14146e+06,5.68989e+06,415
+1272,aztreonam,unclassified,0,False,415,2157,614,415
+1291,bacitracin,dermatological agents,0,False,415,1790,1138,415
+1291+5492+7299+8536,bacitracin / hydrocortisone / neomycin / polymyxin b,dermatological agents,0,False,400,233,149,400
+1291+7299+8536,bacitracin / neomycin / polymyxin b,dermatological agents,0,False,407,682,406,407
+1291+8536,bacitracin / polymyxin b,dermatological agents,0,False,415,14253,9522,415
+1292,baclofen,muscle relaxants,1,False,415,4.47277e+06,1.30429e+06,415
+2099995,baloxavir marboxil,unclassified,0,False,287,1046,1018,287
+18747,balsalazide,5-aminosalicylates,0,False,415,56768,15758,415
+2047232,baricitinib,unclassified,0,True,96,4892,1462,96
+4099+1441386,"bazedoxifene / estrogens, conjugated (usp)",sex hormones,0,False,231,1256,351,231
+221050,"bcg, live, tice strain",unclassified,0,False,415,0,0,415
+115238,becaplermin,vasopressors,0,True,295,118,63,295
+1347,beclomethasone,respiratory inhalant products,0,False,171,74209,24509,171
+1364504,bedaquiline,unclassified,0,True,415,291,95,415
+1092437,belimumab,unclassified,0,True,412,35996,7905,412
+2564025,belumosudil,unclassified,0,True,356,8245,1703,356
+2567226,belzutifan,analgesics,0,True,415,3590,1021,415
+2282403,bempedoic acid,antihyperlipidemic agents,0,False,244,48827,14074,244
+341248+2282403,bempedoic acid / ezetimibe,antihyperlipidemic agents,0,False,244,57035,15614,244
+18867,benazepril,angiotensin converting enzyme inhibitors,1,False,414,1.57078e+06,422942,414
+5487+18867,benazepril / hydrochlorothiazide,antihypertensive combinations,1,False,411,77653,23789,411
+1989100,benralizumab,unclassified,0,True,327,28049,7139,327
+18994,benznidazole,unclassified,0,False,176,0,0,176
+1418+2582,benzoyl peroxide / clindamycin,dermatological agents,0,False,200,4209,1775,200
+1418+4053,benzoyl peroxide / erythromycin,dermatological agents,0,False,302,1062,435,302
+1424,benztropine,antiparkinson agents,1,False,415,1.73244e+06,294806,415
+863035,bepotastine,ophthalmic preparations,0,False,76,49349,13475,76
+2467540,berotralstat,unclassified,0,True,79,1204,405,79
+819911,besifloxacin,quinolones,0,False,215,25245,16633,215
+1512,betaine,nutraceutical products,0,True,404,733,210,404
+1514,betamethasone,dermatological agents,0,False,415,790876,407670,415
+1514+29365,betamethasone / calcipotriene,dermatological agents,0,False,143,2299,659,143
+1514+2623,betamethasone / clotrimazole,dermatological agents,0,False,415,1.20604e+06,601483,415
+1520,betaxolol,beta-adrenergic blocking agents,0,False,415,12621,3852,415
+19257,bethanechol,unclassified,0,False,415,130142,35845,415
+233272,bexarotene,dermatological agents,0,True,415,4677,999,415
+83008,bicalutamide,unclassified,0,False,415,140559,51083,415
+276237+1721603+1999660,bictegravir / emtricitabine / tenofovir alafenamide,unclassified,0,True,415,781030,115940,415
+283810,bimatoprost,ophthalmic preparations,1,False,400,1.3029e+06,352465,400
+2049122,binimetinib,unclassified,0,True,415,3981,1097,415
+2675583,birch triterpenes,unclassified,0,True,27,0,0,27
+6922+10395+47181,bismuth subcitrate / metronidazole / tetracycline,amebicides,0,False,70,84,76,70
+19484,bisoprolol,beta-adrenergic blocking agents,1,False,414,728027,223687,414
+5487+19484,bisoprolol / hydrochlorothiazide,antihypertensive combinations,1,False,412,314711,88557,412
+75207,bosentan,agents for pulmonary hypertension,0,True,345,5650,1647,345
+1307619,bosutinib,unclassified,0,True,415,8967,2730,415
+1658314,brexpiprazole,antipsychotics,0,False,415,460866,94499,415
+1921217,brigatinib,unclassified,0,True,415,1033,380,415
+134615,brimonidine,ophthalmic preparations,1,False,415,2.42483e+06,729951,415
+134615+194881,brimonidine / brinzolamide,ophthalmic preparations,0,False,356,234298,62920,356
+10600+134615,brimonidine / timolol,ophthalmic preparations,1,False,398,798560,201026,398
+194881,brinzolamide,ophthalmic preparations,0,False,331,146622,43205,331
+1739745,brivaracetam,anticonvulsants,0,True,415,111759,20458,415
+1872251,brodalumab,unclassified,0,True,23,975,330,23
+19737,bromfenac,ophthalmic preparations,0,False,332,214117,116530,332
+1760,bromocriptine,antiparkinson agents,0,False,415,16766,4902,415
+19831,budesonide,adrenal cortical steroids,0,False,415,310477,85205,415
+19831+25255,budesonide / formoterol,bronchodilators,1,False,321,3.46692e+06,848428,321
+19831+25255+1546438,budesonide / formoterol / glycopyrronium,bronchodilators,1,False,362,0,0,362
+1808,bumetanide,diuretics,1,False,415,1.82454e+06,512687,415
+1819,buprenorphine,analgesics,0,False,415,927386,212924,415
+1819+7242,buprenorphine / naloxone,analgesics,0,False,415,1.6689e+06,288073,415
+42347,bupropion,smoking cessation agents,1,False,415,8.14156e+06,1.66674e+06,415
+3289+42347,bupropion / dextromethorphan,smoking cessation agents,0,False,415,44742,11097,415
+1827,buspirone,"anxiolytics, sedatives, and hypnotics",1,False,415,7.17015e+06,1.62624e+06,415
+19884,butoconazole,dermatological agents,0,False,14,0,0,14
+1841,butorphanol,unclassified,0,False,221,16311,4370,221
+1599832,c1 esterase inhibitor,unclassified,0,True,390,2563,650,390
+47579,cabergoline,antiparkinson agents,0,False,415,47785,13265,415
+1363268,cabozantinib,unclassified,0,True,415,32442,7971,415
+1886+4025,caffeine / ergotamine,unclassified,0,False,331,4081,1359,331
+1889,calcifediol,vitamins,0,True,201,25817,5279,201
+29365,calcipotriene,dermatological agents,0,False,415,79221,41564,415
+1894,calcitriol,vitamins,0,False,415,1.03871e+06,301394,415
+214342,calcium acetate,phosphate binders,0,False,415,282992,85637,415
+1901+4850+8591+9863+114202,calcium chloride / glucose / lactate / potassium chloride / sodium chloride,minerals and electrolytes,0,False,212,921,364,212
+1901+6579+8591+9863+56443,calcium chloride / magnesium chloride / potassium chloride / sodium acetate / sodium chloride,minerals and electrolytes,0,False,220,0,0,220
+1373458,canagliflozin,antidiabetic agents,1,False,89,116409,33863,89
+6809+1373458,canagliflozin / metformin,antidiabetic agents,0,False,87,6626,2297,87
+214354,candesartan,angiotensin ii inhibitors,0,False,415,267847,74632,415
+5487+214354,candesartan / hydrochlorothiazide,diuretics,0,False,332,50768,13604,332
+2045371,cannabidiol,anticonvulsants,0,True,415,37883,6885,415
+2669967,capivasertib,unclassified,0,True,415,2165,731,415
+2110605,caplacizumab,unclassified,0,True,245,25,10,245
+2362165,capmatinib,unclassified,0,True,415,2609,915,415
+1998,captopril,angiotensin converting enzyme inhibitors,0,False,392,17957,5229,392
+2002,carbamazepine,anticonvulsants,1,False,415,855051,164459,415
+2019,carbidopa,unclassified,0,False,290,12367,3490,290
+2019+6375+60307,carbidopa / entacapone / levodopa,unclassified,0,False,362,32446,8173,362
+2019+6375,carbidopa / levodopa,antiparkinson agents,1,False,415,3.30834e+06,780214,415
+20220,carbinoxamine,antihistamines,0,False,43,2513,968,43
+401713,carglumic acid,nutraceutical products,0,True,412,42,15,412
+1667655,cariprazine,antipsychotics,0,False,415,620682,124057,415
+2101,carisoprodol,muscle relaxants,0,False,135,235319,58937,135
+2116,carteolol,antiarrhythmic agents,0,False,410,10660,3281,410
+20352,carvedilol,beta-adrenergic blocking agents,1,False,415,1.49409e+07,4.37816e+06,415
+140108,caspofungin,unclassified,0,False,393,2962,1013,393
+15657+2384449,cedazuridine / decitabine,unclassified,0,True,415,5666,1643,415
+2176,cefaclor,cephalosporins,0,False,412,2151,989,412
+2177,cefadroxil,cephalosporins,0,False,414,379209,309202,414
+2180,cefazolin,cephalosporins,0,False,415,48182,12111,415
+25037,cefdinir,cephalosporins,0,False,415,1.64612e+06,1.43379e+06,415
+20481,cefepime,unclassified,0,False,415,56811,16408,415
+25033,cefixime,cephalosporins,0,False,415,2770,1970,415
+2187,cefotetan,cephalosporins,0,False,135,0,0,135
+2189,cefoxitin,cephalosporins,0,False,415,715,185,415
+20489,cefpodoxime,cephalosporins,0,False,415,227615,200164,415
+19552,cefprozil,cephalosporins,0,False,407,15862,12988,407
+1040004,ceftaroline fosamil,unclassified,0,True,415,1613,385,415
+2191,ceftazidime,cephalosporins,0,False,415,5892,1529,415
+37617+1597609,ceftolozane / tazobactam,unclassified,0,True,52,1917,475,52
+2193,ceftriaxone,cephalosporins,0,False,415,242730,108184,415
+2194,cefuroxime,cephalosporins,0,False,415,780011,655951,415
+140587,celecoxib,analgesics,0,False,412,4.99311e+06,1.74065e+06,412
+2104332,cenegermin,vitamins,0,True,120,10391,2750,120
+2265690,cenobamate,anticonvulsants,0,False,415,103708,16736,415
+2231,cephalexin,cephalosporins,0,False,415,5.74349e+06,4.6286e+06,415
+1535457,ceritinib,unclassified,0,True,415,212,80,415
+709271,certolizumab pegol,antirheumatics,0,True,90,26688,7074,90
+20610,cetirizine,antihistamines,0,False,242,11699,4264,242
+44281,cevimeline,unclassified,0,False,293,55174,16170,293
+42588,chenodeoxycholate,beta-adrenergic blocking agents,0,True,105,288,105,105
+2673238,"chikungunya virus antigen, live attenuated lr2006 opy1 strain",unclassified,0,False,410,150,150,410
+2346,chlorambucil,unclassified,0,False,415,287,85,415
+2356,chlordiazepoxide,anticonvulsants,0,False,169,54796,14682,169
+2356+21232,chlordiazepoxide / clidinium,unclassified,0,False,16,5037,1625,16
+2358,chlorhexidine,antiseptic and germicides,0,False,415,2.05114e+06,1.36561e+06,415
+2393,chloroquine,antimalarial agents,0,False,415,877,278,415
+2396,chlorothiazide,diuretics,0,False,53,44,15,53
+2403,chlorpromazine,unclassified,0,False,415,174886,33709,415
+2409,chlorthalidone,diuretics,1,False,415,2.24664e+06,653760,415
+2410,chlorzoxazone,unclassified,0,False,154,34442,11502,154
+2447,cholestyramine resin,antihyperlipidemic agents,1,False,415,283642,96143,415
+1440856,cholic acid,beta-adrenergic blocking agents,0,True,144,63,25,144
+274964,ciclesonide,respiratory inhalant products,0,False,123,187862,81979,123
+21090,ciclopirox,dermatological agents,0,False,414,1.0178e+06,478342,414
+2540+5690,cilastatin / imipenem,unclassified,0,False,415,5365,1180,415
+21107,cilostazol,miscellaneous cardiovascular agents,0,False,415,527294,149368,415
+2541,cimetidine,h2 antagonists,0,False,232,42352,12183,232
+407990,cinacalcet,vitamins,0,False,414,200573,51494,414
+2551,ciprofloxacin,quinolones,0,False,415,3.36282e+06,2.65413e+06,415
+2551+3264,ciprofloxacin / dexamethasone,otic preparations,0,False,343,106245,72163,343
+2551+25126,ciprofloxacin / fluocinolone,quinolones,0,False,27,0,0,27
+2551+5492,ciprofloxacin / hydrocortisone,otic preparations,0,False,95,30,10,95
+2556,citalopram,antidepressants,1,False,415,6.0618e+06,1.42624e+06,415
+21183+114202+223779,citric acid / lactate / potassium bitartrate,dermatological agents,0,False,11,11,5,11
+6582+21183+1546458,citric acid / magnesium oxide / picosulfurate,laxatives,0,False,169,134304,130810,169
+44157,cladribine,unclassified,0,True,103,650,293,103
+21212,clarithromycin,macrolide derivatives,0,False,415,52036,40939,415
+2578,clemastine,antihistamines,0,False,105,3660,992,105
+2582,clindamycin,lincomycin derivatives,0,False,415,1.50882e+06,1.00596e+06,415
+2582+10753,clindamycin / tretinoin,dermatological agents,0,False,11,24,10,11
+21241,clobazam,anticonvulsants,0,False,415,150448,28955,415
+2590,clobetasol,dermatological agents,0,False,404,2.08153e+06,1.1149e+06,404
+21249,clocortolone,dermatological agents,0,False,17,64,40,17
+2597,clomipramine,antidepressants,0,False,413,78450,19890,413
+2598,clonazepam,anticonvulsants,1,False,415,8.26384e+06,1.54532e+06,415
+2599,clonidine,"antiadrenergic agents, centrally acting",1,False,415,2.98116e+06,779381,415
+32968,clopidogrel,antiplatelet agents,1,False,415,1.26812e+07,3.81705e+06,415
+2353,clorazepate,anticonvulsants,0,False,415,66221,19660,415
+2623,clotrimazole,dermatological agents,0,False,415,502509,218087,415
+2626,clozapine,antipsychotics,0,False,415,1.10854e+06,114336,415
+1306284,cobicistat,unclassified,0,False,382,313,125,382
+460132+1306284,cobicistat / darunavir,unclassified,0,True,415,85239,15284,415
+276237+460132+1306284+1721603,cobicistat / darunavir / emtricitabine / tenofovir alafenamide,unclassified,0,True,415,76838,13934,415
+276237+1306284+1306286+1721603,cobicistat / elvitegravir / emtricitabine / tenofovir alafenamide,unclassified,0,True,414,112011,20245,414
+276237+300195+1306284+1306286,cobicistat / elvitegravir / emtricitabine / tenofovir disoproxil,unclassified,0,True,415,2818,935,415
+1722365,cobimetinib,unclassified,0,True,415,604,207,415
+2670,codeine,analgesics,0,False,189,4467,1526,189
+2683,colchicine,antigout agents,0,False,415,825465,285485,415
+2683+8698,colchicine / probenecid,antigout agents,0,False,414,9307,2978,414
+141626,colesevelam,antihyperlipidemic agents,0,False,321,125726,38262,321
+2685,colestipol,antihyperlipidemic agents,0,False,413,351397,113622,413
+2709,colistin,miscellaneous antibiotics,0,False,415,1561,454,415
+58939,collagenase,dermatological agents,0,False,415,0,0,415
+376,corticotropin,unclassified,0,True,101,3871,1065,101
+1865953,crisaborole,ophthalmic preparations,0,False,131,2525,770,131
+1148495,crizotinib,unclassified,0,True,415,1463,575,415
+1364449,crofelemer,antidiarrheals,0,True,19,1674,451,19
+42612,cromolyn,ophthalmic preparations,0,False,415,47800,19324,415
+21766,crotamiton,unclassified,0,False,54,1162,675,54
+21949,cyclobenzaprine,muscle relaxants,0,False,415,6.28162e+06,2.36937e+06,415
+3002,cyclophosphamide,unclassified,0,False,415,1519,453,415
+3007,cycloserine,unclassified,0,True,170,0,0,170
+3008,cyclosporine,ophthalmic preparations,0,False,415,1.87613e+06,629706,415
+3013,cyproheptadine,antihistamines,0,False,369,130958,38506,369
+3022,cysteamine,vitamins,0,False,414,687,190,414
+1037042,dabigatran etexilate,anticoagulants,1,False,316,548684,199272,316
+1424911,dabrafenib,unclassified,0,True,415,6719,2068,415
+2058849,dacomitinib,unclassified,0,True,415,65,25,415
+1539239,dalbavancin,unclassified,0,True,90,1630,515,90
+897018,dalfampridine,unclassified,0,False,415,96448,19125,415
+67109,dalteparin,anticoagulants,0,False,67,140,50,67
+3102,danazol,unclassified,0,False,415,1824,615,415
+3105,dantrolene,unclassified,0,False,380,25313,6786,380
+1488564,dapagliflozin,antidiabetic agents,1,False,372,5.20069e+06,1.30408e+06,372
+6809+1488564,dapagliflozin / metformin,antidiabetic agents,0,False,369,0,0,369
+857974+1488564,dapagliflozin / saxagliptin,antidiabetic agents,0,False,20,905,242,20
+3108,dapsone,dermatological agents,0,False,415,37122,11347,415
+22299,daptomycin,dermatological agents,0,True,415,109063,26688,415
+283838,darbepoetin alfa,unclassified,0,False,96,18619,4541,96
+2591497,daridorexant,unclassified,0,False,25,19726,6031,25
+136198,darifenacin,urinary antispasmodics,0,False,181,14624,4651,181
+2180325,darolutamide,unclassified,0,True,415,64907,13032,415
+460132,darunavir,unclassified,0,False,415,45742,9478,415
+475342,dasatinib,unclassified,0,True,415,23139,6427,415
+2535233,dasiglucagon,unclassified,0,False,124,15,5,124
+614373,deferasirox,unclassified,0,False,415,9471,2693,415
+11645,deferiprone,unclassified,0,True,213,1296,344,213
+22396,deflazacort,adrenal cortical steroids,0,True,20,855,186,20
+475230,degarelix,unclassified,0,False,407,1499,344,407
+1927663,delafloxacin,quinolones,0,True,56,22,10,56
+3154,demeclocycline,tetracyclines,0,False,222,4798,1491,222
+993449,denosumab,unclassified,0,False,415,291226,170989,415
+3247,desipramine,antidepressants,0,False,415,21508,7030,415
+275635,desloratadine,antihistamines,0,False,182,68861,24549,182
+3251,desmopressin,unclassified,0,False,415,121690,34693,415
+4124+22656+748794,desogestrel / ethinyl estradiol / inert ingredients,sex hormones,1,False,411,935,355,411
+3254,desonide,dermatological agents,0,False,278,85914,55556,278
+3255,desoximetasone,dermatological agents,0,False,264,10395,4630,264
+734064,desvenlafaxine,antidepressants,1,False,415,674327,151661,415
+2612087,deucravacitinib,unclassified,0,True,42,3494,1189,42
+1876905,deutetrabenazine,unclassified,0,True,351,178660,34879,351
+3264,dexamethasone,adrenal cortical steroids,0,False,415,1.07175e+06,644388,415
+3264+7299+8536,dexamethasone / neomycin / polymyxin b,ophthalmic preparations,0,False,415,928759,698332,415
+3264+10627,dexamethasone / tobramycin,ophthalmic preparations,0,False,414,379830,278487,414
+816346,dexlansoprazole,proton pump inhibitors,1,False,96,571900,139566,96
+352372,dexmethylphenidate,cns stimulants,1,False,344,30037,9126,344
+3288,dextroamphetamine,cns stimulants,1,False,308,42709,13014,308
+3289+9068,dextromethorphan / quinidine,antitussives,0,True,363,126336,23944,363
+3322,diazepam,anticonvulsants,0,False,415,2.23929e+06,653417,415
+3327,diazoxide,unclassified,0,False,415,781,253,415
+4850+6579+8591+55018+56443,dibasic potassium phosphate / glucose / magnesium chloride / potassium chloride / sodium acetate,minerals and electrolytes,0,False,273,0,0,273
+3353,dichlorphenamide,ophthalmic preparations,0,True,25,444,185,25
+3355,diclofenac,analgesics,0,False,415,6.33501e+06,2.43883e+06,415
+3355+42331,diclofenac / misoprostol,analgesics,0,False,219,9399,3561,219
+3356,dicloxacillin,unclassified,0,False,415,4900,2975,415
+3361,dicyclomine,functional bowel disorder agents,0,False,415,1.66775e+06,612104,415
+4083+22968+748794,dienogest / estradiol / inert ingredients,sex hormones,0,False,25,0,0,25
+91311,diflorasone,dermatological agents,0,False,62,23090,6662,62
+3393,diflunisal,analgesics,0,False,299,3326,1344,299
+23043,difluprednate,ophthalmic preparations,0,False,290,94835,44180,290
+3407,digoxin,antiarrhythmic agents,1,False,415,1.14806e+06,305994,415
+3418,dihydroergotamine,unclassified,0,True,415,13361,2548,415
+3443,diltiazem,antiarrhythmic agents,1,False,415,4.09368e+06,976717,415
+1373478,dimethyl fumarate,immunosuppressive agents,1,False,351,56069,11605,351
+798304+798306,"diphtheria toxoid vaccine, inactivated / tetanus toxoid vaccine, inactivated",unclassified,0,False,415,21814,21748,415
+3521,dipyridamole,antiplatelet agents,0,False,309,3131,1099,309
+2261783,diroximel fumarate,antimetabolites,0,True,223,16143,3923,223
+3541,disopyramide,unclassified,0,False,255,3724,1179,255
+3554,disulfiram,drugs used in alcohol dependence,0,False,415,3123,1027,415
+49247,dofetilide,antiarrhythmic agents,0,False,415,254175,75769,415
+68091,dolasetron,antiemetic/antivertigo agents,0,False,15,0,0,15
+1433868,dolutegravir,unclassified,0,False,415,228372,36392,415
+68244+1433868,dolutegravir / lamivudine,unclassified,0,True,415,159927,24536,415
+1102270+1433868,dolutegravir / rilpivirine,unclassified,0,True,415,97084,16870,415
+135447,donepezil,cholinesterase inhibitors,1,False,415,7.51198e+06,1.74029e+06,415
+6719+135447,donepezil / memantine,cholinesterase inhibitors,0,False,263,90765,19807,263
+2055755,doravirine,unclassified,0,True,415,34892,6678,415
+68244+300195+2055755,doravirine / lamivudine / tenofovir disoproxil,unclassified,0,True,415,4488,1229,415
+337623,dornase alfa,unclassified,0,True,415,156,55,415
+60207,dorzolamide,ophthalmic preparations,1,False,415,902858,287075,415
+10600+60207,dorzolamide / timolol,ophthalmic preparations,1,False,415,2.85656e+06,862514,415
+49276,doxazosin,"antiadrenergic agents, peripherally acting",1,False,415,1.6467e+06,441387,415
+3638,doxepin,"anxiolytics, sedatives, and hypnotics",0,False,415,870008,215399,415
+11516,doxercalciferol,vitamins,0,False,196,534,168,196
+3640,doxycycline,antimalarial agents,0,False,415,6.5252e+06,4.99989e+06,415
+3642+684879,doxylamine / pyridoxine,vitamins,0,False,39,0,0,39
+10402,dronabinol,unclassified,0,False,415,6688,2326,415
+233698,dronedarone,antiarrhythmic agents,0,False,376,226664,60244,376
+4083+11636,drospirenone / estradiol,sex hormones,0,False,12,177,75,12
+4124+11636+748794,drospirenone / ethinyl estradiol / inert ingredients,sex hormones,1,False,391,0,0,391
+4124+11636+1592257,drospirenone / ethinyl estradiol / levomefolate,sex hormones,1,False,132,41,15,132
+11636+748794,drospirenone / inert ingredients,unclassified,0,False,66,0,0,66
+1489913,droxidopa,vasopressors,0,False,395,21706,5502,395
+1551291,dulaglutide,antidiabetic agents,1,False,412,3.81638e+06,827507,412
+72625,duloxetine,antidepressants,1,False,415,1.22989e+07,2.97896e+06,415
+1876376,dupilumab,immunosuppressive agents,1,True,415,522353,90501,415
+228790,dutasteride,5-alpha-reductase inhibitors,0,False,412,672355,198145,412
+77492+228790,dutasteride / tamsulosin,"antiadrenergic agents, peripherally acting",0,False,266,16222,5103,266
+2058509,duvelisib,unclassified,0,True,415,287,90,415
+3743,econazole,dermatological agents,0,False,303,80295,41845,303
+89778,ecothiopate,unclassified,0,False,127,384,89,127
+1921877,edaravone,unclassified,0,True,122,25184,3930,122
+195085,efavirenz,unclassified,0,False,415,6336,1906,415
+195085+276237+300195,efavirenz / emtricitabine / tenofovir disoproxil,unclassified,0,False,415,15543,4477,415
+68244+195085+300195,efavirenz / lamivudine / tenofovir disoproxil,unclassified,0,True,415,403,150,415
+1539753,efinaconazole,dermatological agents,0,False,63,52039,14954,63
+569,eflornithine,dermatological agents,0,True,415,0,0,415
+2628469,elacestrant,antineoplastic hormones,0,True,415,3591,1230,415
+2049846,elagolix,unclassified,0,True,86,580,235,86
+4083+7514+2049846,elagolix / estradiol / norethindrone,sex hormones,0,True,33,70,30,33
+2059219,elapegademase,unclassified,0,True,158,65,25,158
+1734628+1734630,elbasvir / grazoprevir,unclassified,0,True,45,0,0,45
+231049,eletriptan,analgesics,0,False,103,27610,8458,103
+1243041+1999382+2256951,elexacaftor / ivacaftor / tezacaftor,unclassified,0,True,372,26306,3651,372
+1547220,eliglustat,nutraceutical products,0,True,263,1139,272,263
+711942,eltrombopag,unclassified,0,True,415,29041,8034,415
+1653781,eluxadoline,antidiarrheals,0,True,78,14438,4762,78
+1545653,empagliflozin,antidiabetic agents,1,False,412,1.06546e+07,2.73134e+06,412
+1100699+1545653,empagliflozin / linagliptin,antidiabetic agents,0,False,357,85355,21230,357
+6809+1100699+1545653,empagliflozin / linagliptin / metformin,antidiabetic agents,0,False,299,85911,19251,299
+6809+1545653,empagliflozin / metformin,antidiabetic agents,1,False,409,324848,77330,409
+276237,emtricitabine,unclassified,0,False,415,2475,841,415
+276237+1102270+1721603,emtricitabine / rilpivirine / tenofovir alafenamide,unclassified,0,True,415,82689,15289,415
+276237+300195+1102270,emtricitabine / rilpivirine / tenofovir disoproxil,unclassified,0,True,414,3509,1220,414
+276237+1721603,emtricitabine / tenofovir alafenamide,antiviral agents,1,True,415,206851,37403,415
+276237+300195,emtricitabine / tenofovir disoproxil,antiviral agents,1,False,415,31512,9617,415
+3827,enalapril,angiotensin converting enzyme inhibitors,1,False,415,1.43945e+06,382497,415
+3827+5487,enalapril / hydrochlorothiazide,diuretics,0,False,412,9504,3152,412
+1940332,enasidenib,unclassified,0,True,415,2492,810,415
+2049106,encorafenib,unclassified,0,True,415,4290,1221,415
+139896,enfuvirtide,unclassified,0,True,415,61,25,415
+67108,enoxaparin,anticoagulants,0,False,415,210307,92253,415
+60307,entacapone,unclassified,0,False,415,92140,24648,415
+306266,entecavir,unclassified,0,False,415,81911,20835,415
+2197862,entrectinib,unclassified,0,True,415,341,135,415
+1307298,enzalutamide,unclassified,0,True,415,227932,40861,415
+39684,epinastine,ophthalmic preparations,0,False,244,10292,4018,244
+3992,epinephrine,vasopressors,0,False,415,139114,101030,415
+298869,eplerenone,diuretics,0,False,371,172453,50932,371
+2671939,eplontersen,unclassified,0,True,19,738,185,19
+105694,epoetin alfa,unclassified,0,False,415,116869,27163,415
+2123125,erdafitinib,unclassified,0,True,415,131,55,415
+2045613,erenumab,analgesics,1,False,309,272021,55633,309
+4024,"ergoloid mesylates, usp",unclassified,0,False,166,0,0,166
+337525,erlotinib,unclassified,0,True,415,2884,945,415
+325642,ertapenem,unclassified,0,False,415,103253,35881,415
+1992672,ertugliflozin,antidiabetic agents,0,False,21,14315,4273,21
+6809+1992672,ertugliflozin / metformin,antidiabetic agents,0,False,21,504,170,21
+4053,erythromycin,ophthalmic preparations,0,False,415,966686,608632,415
+321988,escitalopram,antidepressants,1,False,415,1.19387e+07,2.96588e+06,415
+1482502,eslicarbazepine,anticonvulsants,0,False,415,68101,13331,415
+283742,esomeprazole,proton pump inhibitors,1,False,383,2.33538e+06,611977,383
+4077,estazolam,"anxiolytics, sedatives, and hypnotics",0,False,47,55862,10454,47
+4083,estradiol,sex hormones,1,False,415,3.88243e+06,1.48274e+06,415
+4083+6373,estradiol / levonorgestrel,sex hormones,0,False,58,1541,579,58
+4083+7514,estradiol / norethindrone,sex hormones,0,False,358,19262,6184,358
+4083+7514+2472778,estradiol / norethindrone / relugolix,sex hormones,0,True,66,362,145,66
+4083+31994,estradiol / norgestimate,sex hormones,0,False,20,0,0,20
+4083+8727,estradiol / progesterone,sex hormones,0,False,24,274,95,24
+4089,estramustine,analgesics,0,False,412,14,5,412
+4099,"estrogens, conjugated (usp)",sex hormones,0,False,341,261101,94228,341
+4099+6691,"estrogens, conjugated (usp) / medroxyprogesterone",antineoplastic hormones,0,False,266,28572,9910,266
+214549,"estrogens, esterified (usp)",unclassified,0,False,239,818,330,239
+461016,eszopiclone,"anxiolytics, sedatives, and hypnotics",0,False,239,553455,148819,239
+214555,etanercept,antirheumatics,1,True,412,362373,49262,412
+62349,ethacrynate,unclassified,0,False,56,2819,995,56
+4110,ethambutol,unclassified,0,False,415,50246,12260,415
+4124+24591+748794,ethinyl estradiol / ethynodiol / inert ingredients,sex hormones,1,False,410,0,0,410
+4124+14584,ethinyl estradiol / etonogestrel,sex hormones,1,False,415,530,210,415
+4124+7514+24941,ethinyl estradiol / ferrous fumarate / norethindrone,sex hormones,1,False,410,12728,4665,410
+4124+6373+748794,ethinyl estradiol / inert ingredients / levonorgestrel,sex hormones,1,False,408,25,10,408
+4124+7514+748794,ethinyl estradiol / inert ingredients / norethindrone,sex hormones,1,False,403,0,0,403
+4124+31994+748794,ethinyl estradiol / inert ingredients / norgestimate,sex hormones,1,False,413,0,0,413
+4124+7518+748794,ethinyl estradiol / inert ingredients / norgestrel,sex hormones,1,False,404,0,0,404
+4124+6373,ethinyl estradiol / levonorgestrel,sex hormones,1,False,319,10156,3645,319
+4124+326374,ethinyl estradiol / norelgestromin,sex hormones,0,False,272,1474,570,272
+4124+7514,ethinyl estradiol / norethindrone,sex hormones,1,False,411,19270,6547,411
+4124+2055978,ethinyl estradiol / segesterone,sex hormones,0,False,44,0,0,44
+4127,ethionamide,unclassified,0,False,415,0,0,415
+4135,ethosuximide,unclassified,0,False,415,7420,2525,415
+24605,etodolac,analgesics,0,False,398,153359,67666,398
+14584,etonogestrel,sex hormones,0,False,36,0,0,36
+2668045,etrasimod,unclassified,0,True,14,23,10,14
+475969,etravirine,unclassified,0,False,415,16393,4280,415
+141704,everolimus,unclassified,0,False,415,23484,6452,415
+1665684,evolocumab,antihyperlipidemic agents,1,False,397,1.88353e+06,395443,397
+258494,exemestane,antineoplastic hormones,0,False,415,165249,47871,415
+60548,exenatide,antidiabetic agents,1,False,296,87285,26312,296
+341248,ezetimibe,antihyperlipidemic agents,1,False,415,8.11262e+06,2.47194e+06,415
+36567+341248,ezetimibe / simvastatin,antihyperlipidemic agents,0,False,379,84801,27086,379
+68099,famciclovir,antiviral agents,0,False,409,31263,12142,409
+4278,famotidine,h2 antagonists,0,False,415,1.30172e+07,3.97346e+06,415
+4278+5640,famotidine / ibuprofen,analgesics,0,False,25,4586,1258,25
+73689,febuxostat,antihyperuricemic agents,0,False,308,163160,45138,308
+2636537,"fecal microbiota spores, live",unclassified,0,True,137,0,0,137
+2197490,fedratinib,unclassified,0,True,415,1141,367,415
+24812,felbamate,anticonvulsants,0,False,415,17161,4228,415
+4316,felodipine,calcium channel blocking agents,1,False,383,142297,41391,383
+4328,fenfluramine,anticonvulsants,0,True,415,1805,501,415
+8703,fenofibrate,antihyperlipidemic agents,1,False,415,3.27763e+06,692294,415
+4331,fenoprofen,analgesics,0,False,58,24,10,58
+4337,fentanyl,analgesics,0,False,415,672396,156673,415
+1594675,ferric citrate,phosphate binders,0,True,123,53294,13650,123
+797195,fesoterodine,urinary antispasmodics,0,False,249,86039,25360,249
+2637134,fezolinetant,unclassified,0,False,18,14393,5074,18
+1111103,fidaxomicin,miscellaneous antibiotics,0,True,415,463,198,415
+68442,filgrastim,unclassified,0,True,415,24618,7389,415
+25025,finasteride,5-alpha-reductase inhibitors,1,False,415,6.70684e+06,1.91418e+06,415
+25025+358263,finasteride / tadalafil,5-alpha-reductase inhibitors,0,False,24,0,0,24
+2562811,finerenone,diuretics,0,False,415,329040,77154,415
+1012892,fingolimod,unclassified,0,True,397,22243,5251,397
+4440,flavoxate,urinary antispasmodics,0,False,151,1527,481,151
+4441,flecainide,antiarrhythmic agents,1,False,415,1.04574e+06,325588,415
+4450,fluconazole,antifungals,0,False,415,2.30853e+06,1.3573e+06,415
+4451,flucytosine,antifungals,0,True,415,1016,499,415
+4452,fludrocortisone,unclassified,0,False,415,252735,69562,415
+25120,flunisolide,nasal preparations,0,False,397,13261,5354,397
+25126,fluocinolone,dermatological agents,0,False,414,204571,123339,414
+4462,fluocinonide,dermatological agents,0,False,414,510803,271679,414
+4491,fluorometholone,ophthalmic preparations,0,False,412,326482,162409,412
+4492,fluorouracil,dermatological agents,0,False,415,586754,510933,415
+4493,fluoxetine,antidepressants,1,False,415,6.77512e+06,1.51432e+06,415
+4493+61381,fluoxetine / olanzapine,antidepressants,0,False,101,2620,831,101
+4496,fluphenazine,antiemetic/antivertigo agents,0,False,415,219866,39317,415
+4500,flurandrenolide,dermatological agents,0,False,29,532,205,29
+4501,flurazepam,"anxiolytics, sedatives, and hypnotics",0,False,32,32,10,32
+4502,flurbiprofen,analgesics,0,False,414,22985,12453,414
+41126,fluticasone,nasal preparations,0,False,415,1.25293e+07,5.19179e+06,415
+36117+41126,fluticasone / salmeterol,bronchodilators,1,False,415,3.2705e+06,827622,415
+41126+1424884+1487514,fluticasone / umeclidinium / vilanterol,bronchodilators,1,False,403,5.72595e+06,1.3551e+06,403
+41126+1424884,fluticasone / vilanterol,bronchodilators,1,False,402,2.14434e+06,528840,402
+41127,fluvastatin,antihyperlipidemic agents,0,False,307,7108,2364,307
+42355,fluvoxamine,antidepressants,0,False,415,296124,60024,415
+321208,fondaparinux,unclassified,0,False,395,5691,1903,395
+25255,formoterol,nasal preparations,0,False,176,6045,1767,176
+25255+1546438,formoterol / glycopyrronium,unclassified,0,False,164,59678,17430,164
+25255+108118,formoterol / mometasone,bronchodilators,0,False,231,172439,50381,231
+358262,fosamprenavir,unclassified,0,False,415,703,265,415
+4550,fosfomycin,dermatological agents,0,False,116,42163,17055,116
+50166,fosinopril,angiotensin converting enzyme inhibitors,0,False,412,57128,17553,412
+5487+50166,fosinopril / hydrochlorothiazide,diuretics,0,False,393,1388,496,393
+2044896,fostamatinib,unclassified,0,True,57,1371,535,57
+2380373,fostemsavir,unclassified,0,True,415,9327,2306,415
+2056691,fremanezumab,analgesics,0,False,87,79571,17525,87
+228783,frovatriptan,analgesics,0,False,26,2445,815,26
+2670179,fruquintinib,unclassified,0,True,415,1094,375,415
+4603,furosemide,diuretics,1,False,415,2.25019e+07,7.05941e+06,415
+2628190,futibatinib,unclassified,0,True,415,199,80,415
+25480,gabapentin,anticonvulsants,1,False,415,3.55442e+07,9.91673e+06,415
+4637,galantamine,miscellaneous central nervous system agents,0,False,404,189232,45190,404
+2058846,galcanezumab,analgesics,0,False,305,274363,52681,305
+2604689,ganaxolone,anticonvulsants,0,True,415,64,25,415
+4678,ganciclovir,antiviral agents,0,False,334,4414,1578,334
+228476,gatifloxacin,quinolones,0,False,289,24318,15769,289
+328134,gefitinib,unclassified,0,True,415,397,150,415
+4719,gemfibrozil,antihyperlipidemic agents,1,False,415,429519,115710,415
+1596450,gentamicin,dermatological agents,0,False,415,235171,140075,415
+2105806,gilteritinib,unclassified,0,True,415,1846,558,415
+2105845,glasdegib,unclassified,0,True,415,13,5,415
+214582,glatiramer,unclassified,0,True,414,76592,14320,414
+1940635+1940636,glecaprevir / pibrentasvir,unclassified,0,True,264,1239,523,264
+25789,glimepiride,antidiabetic agents,1,False,415,4.10446e+06,1.14116e+06,415
+25789+33738,glimepiride / pioglitazone,antidiabetic agents,0,False,125,825,300,125
+4821,glipizide,antidiabetic agents,1,False,415,6.70188e+06,1.68315e+06,415
+4821+6809,glipizide / metformin,antidiabetic agents,0,False,414,120960,34541,414
+4832,glucagon,unclassified,0,False,415,85644,47686,415
+4850,glucose,glucose elevating agents,0,False,415,32,10,415
+4850+8591,glucose / potassium chloride,minerals and electrolytes,0,False,326,0,0,326
+4850+8591+9863,glucose / potassium chloride / sodium chloride,minerals and electrolytes,0,False,347,761,120,347
+4850+9863,glucose / sodium chloride,minerals and electrolytes,0,False,415,10566,5332,415
+4885,glutamine,nutraceutical products,0,True,392,613,159,392
+4815,glyburide,antidiabetic agents,1,False,245,59023,18308,245
+4815+6809,glyburide / metformin,antidiabetic agents,0,False,236,10775,3516,236
+1368451,glycerol phenylbutyrate,nutraceutical products,0,True,146,719,185,146
+1546438,glycopyrronium,unclassified,0,False,415,134457,36247,415
+819300,golimumab,antirheumatics,0,True,71,21232,5612,71
+5011+7299+8536,gramicidin / neomycin / polymyxin b,unclassified,0,False,412,160,114,412
+26237,granisetron,antiemetic/antivertigo agents,0,False,364,6181,2184,364
+5021,griseofulvin,dermatological agents,0,False,415,1985,806,415
+40114,guanfacine,"antiadrenergic agents, centrally acting",1,False,376,140181,33684,376
+1928588,guselkumab,unclassified,0,True,194,19172,5716,194
+798444,haemophilus influenzae b (ross strain) capsular polysaccharide meningococcal protein conjugate vaccine,unclassified,0,False,415,215,112,415
+798279,"haemophilus influenzae type b, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine",unclassified,0,False,415,573,459,415
+5084,halcinonide,dermatological agents,0,False,25,825,284,25
+41208,halobetasol,dermatological agents,0,False,388,113396,51358,388
+41208+83947,halobetasol / tazarotene,dermatological agents,0,True,11,62,30,11
+5093,haloperidol,antipsychotics,1,False,415,1.06446e+06,163642,415
+5224,heparin,vitamins,0,False,415,30054,7038,415
+798361,hepatitis a vaccine (inactivated) strain hm175,unclassified,0,False,415,0,0,415
+797752+798361,hepatitis a vaccine (inactivated) strain hm175 / hepatitis b surface antigen vaccine,unclassified,0,False,415,259716,180040,415
+2274413,"hepatitis a virus strain cr 326f antigen, inactivated",unclassified,0,False,415,0,0,415
+797752,hepatitis b surface antigen vaccine,unclassified,0,False,415,3231,2151,415
+798286+798288+798290+798292+798294,human-bovine reassortant rotavirus strain g1 vaccine / human-bovine reassortant rotavirus strain g2 vaccine / human-bovine reassortant rotavirus strain g3 vaccine / human-bovine reassortant rotavirus strain g4 vaccine / human-bovine reassortant rotavirus strain p1a[8] vaccine,unclassified,0,False,415,0,0,415
+5470,hydralazine,vasodilators,1,False,415,5.29907e+06,1.51558e+06,415
+5470+6058,hydralazine / isosorbide dinitrate,vasodilators,0,False,214,9139,2770,214
+5487,hydrochlorothiazide,diuretics,1,False,415,1.77588e+07,5.50949e+06,415
+5487+83818,hydrochlorothiazide / irbesartan,diuretics,0,False,412,323621,89627,412
+5487+29046,hydrochlorothiazide / lisinopril,antihypertensive combinations,1,False,415,5.0281e+06,1.45657e+06,415
+5487+52175,hydrochlorothiazide / losartan,antihypertensive combinations,1,False,415,4.97094e+06,1.43713e+06,415
+5487+6918,hydrochlorothiazide / metoprolol,beta-adrenergic blocking agents,0,False,383,5048,1743,383
+5487+321064,hydrochlorothiazide / olmesartan,antihypertensive combinations,1,False,407,621934,176646,407
+5487+9997,hydrochlorothiazide / spironolactone,diuretics,0,False,387,105237,31771,387
+5487+73494,hydrochlorothiazide / telmisartan,diuretics,0,False,321,99431,29791,321
+5487+10763,hydrochlorothiazide / triamterene,antihypertensive combinations,1,False,415,2.21428e+06,617718,415
+5487+69749,hydrochlorothiazide / valsartan,antihypertensive combinations,1,False,414,1.22416e+06,343989,414
+5489,hydrocodone,analgesics,0,False,154,23472,6195,154
+5489+5640,hydrocodone / ibuprofen,analgesics,0,False,348,7227,2782,348
+5492,hydrocortisone,dermatological agents,0,False,415,1.95236e+06,951508,415
+5492+7299+8536,hydrocortisone / neomycin / polymyxin b,otic preparations,0,False,415,0,0,415
+5492+34347,hydrocortisone / pramoxine,dermatological agents,0,False,58,1281,481,58
+3423,hydromorphone,analgesics,0,False,411,534513,154199,411
+5521,hydroxychloroquine,antimalarial agents,1,False,415,2.22488e+06,663450,415
+27291,hydroxypropylcellulose,unclassified,0,False,95,0,0,95
+5552,hydroxyurea,analgesics,0,False,415,434230,112511,415
+5553,hydroxyzine,"anxiolytics, sedatives, and hypnotics",0,False,415,4.87987e+06,1.32784e+06,415
+115264,ibandronate,bone resorption inhibitors,1,False,413,570311,172307,413
+1442981,ibrutinib,unclassified,0,True,415,127477,24581,415
+5640,ibuprofen,analgesics,0,False,415,5.97572e+06,3.18624e+06,415
+1148138,icatibant,unclassified,0,True,415,1485,408,415
+1304974,icosapent ethyl,antihyperlipidemic agents,1,False,415,1.57312e+06,362596,415
+1544460,idelalisib,unclassified,0,True,415,110,40,415
+73178,iloperidone,antipsychotics,0,False,415,31502,7400,415
+40138,iloprost,antiplatelet agents,0,True,276,0,0,276
+282388,imatinib,unclassified,0,True,415,99254,22584,415
+5691,imipramine,antidepressants,0,False,415,90293,27383,415
+59943,imiquimod,dermatological agents,0,False,415,130683,85364,415
+5666,immunoglobulin g,unclassified,0,True,415,240238,27359,415
+5764,indapamide,diuretics,0,False,414,196204,57695,414
+5781,indomethacin,analgesics,0,False,251,55848,21412,251
+191831,infliximab,antirheumatics,0,True,39,12639,3113,39
+2099289,inotersen,unclassified,0,True,95,0,0,95
+51428+352385,"insulin aspart protamine, human / insulin aspart, human",antidiabetic agents,1,False,269,0,0,269
+51428,"insulin aspart, human",antidiabetic agents,1,False,269,2.06653e+06,518414,269
+1670007,insulin degludec,antidiabetic agents,1,False,256,1.60587e+06,407595,256
+475968+1670007,insulin degludec / liraglutide,antidiabetic agents,0,False,227,185512,54294,227
+139825,insulin detemir,antidiabetic agents,1,False,155,290117,87728,155
+274783,insulin glargine,antidiabetic agents,1,False,415,8.14141e+06,1.824e+06,415
+274783+1440051,insulin glargine / lixisenatide,antidiabetic agents,0,False,351,189307,48158,351
+1605101,insulin isophane,antidiabetic agents,1,False,415,525965,139739,415
+253182+1605101,"insulin isophane / insulin, regular, human",antidiabetic agents,1,False,415,322964,75642,415
+86009,insulin lispro,antidiabetic agents,1,False,312,2.17171e+06,553008,312
+86009+314684,"insulin lispro / insulin lispro protamine, human",antidiabetic agents,0,False,237,0,0,237
+253182,"insulin, regular, human",antidiabetic agents,1,False,415,290456,72129,415
+75917,interferon beta-1a,unclassified,0,True,280,32430,7876,280
+72257,interferon beta-1b,unclassified,0,True,395,5874,1940,395
+5882,interferon gamma-1b,unclassified,0,True,415,280,85,415
+7213,ipratropium,nasal preparations,0,False,415,1.73304e+06,724474,415
+2671061,iptacopan,unclassified,0,True,32,255,80,32
+83818,irbesartan,angiotensin ii inhibitors,1,False,415,2.02335e+06,557955,415
+1608322,isavuconazonium,unclassified,0,True,115,8617,2502,115
+6011,isocarboxazid,unclassified,0,False,415,152,55,415
+6038,isoniazid,unclassified,0,False,415,13155,4014,415
+6057,isosorbide,antianginal agents,1,False,415,4.10896e+06,1.15969e+06,415
+6058,isosorbide dinitrate,antianginal agents,1,False,415,283069,76333,415
+6064,isotretinoin,miscellaneous antineoplastics,0,False,415,1608,603,415
+33910,isradipine,calcium channel blocking agents,0,False,313,1461,451,313
+2199015,istradefylline,unclassified,0,True,63,14881,3511,63
+28031,itraconazole,antifungals,0,False,415,10922,3623,415
+1649480,ivabradine,analgesics,0,False,415,22117,6851,415
+1243041,ivacaftor,unclassified,0,True,414,830,235,414
+1243041+1655922,ivacaftor / lumacaftor,unclassified,0,True,410,12,5,410
+1243041+1999382,ivacaftor / tezacaftor,unclassified,0,True,280,377,135,280
+6069,ivermectin,dermatological agents,0,False,415,23946,12738,415
+2049873,ivosidenib,unclassified,0,True,415,4081,1380,415
+1723735,ixazomib,unclassified,0,True,415,14002,3678,415
+1745099,ixekizumab,unclassified,0,True,242,55560,14892,242
+845525,"japanese encephalitis virus vaccine, inactivated",unclassified,0,False,415,1438,998,415
+851878+851898+851994+852819+852834,kentucky bluegrass pollen extract / orchard grass pollen extract / perennial rye grass pollen extract / sweet vernal grass pollen extract / timothy grass pollen extract,unclassified,0,False,40,12,5,40
+6135,ketoconazole,dermatological agents,0,False,415,3.55052e+06,1.68253e+06,415
+6142,ketoprofen,analgesics,0,False,74,817,268,74
+35827,ketorolac,ophthalmic preparations,0,False,415,1.4287e+06,891663,415
+798262+798264+798266+798268+1596930+1596931+1596932+1596933+1596934,"l1 protein, human papillomavirus type 11 vaccine / l1 protein, human papillomavirus type 16 vaccine / l1 protein, human papillomavirus type 18 vaccine / l1 protein, human papillomavirus type 31 vaccine / l1 protein, human papillomavirus type 33 vaccine / l1 protein, human papillomavirus type 45 vaccine / l1 protein, human papillomavirus type 52 vaccine / l1 protein, human papillomavirus type 58 vaccine / l1 protein, human papillomavirus type 6 vaccine",unclassified,0,False,415,6188,4471,415
+6185,labetalol,beta-adrenergic blocking agents,1,False,415,618803,167773,415
+623400,lacosamide,anticonvulsants,0,False,415,752421,142608,415
+114202,lactate,dermatological agents,0,False,415,1.04356e+06,453334,415
+6218,lactulose,laxatives,0,False,415,1.25212e+06,365186,415
+68244,lamivudine,unclassified,0,False,415,21193,5638,415
+68244+300195,lamivudine / tenofovir disoproxil,unclassified,0,True,415,59,25,415
+11413+68244,lamivudine / zidovudine,unclassified,0,False,415,3233,1055,415
+28439,lamotrigine,anticonvulsants,1,False,415,3.76659e+06,712086,415
+2055641,lanadelumab,unclassified,0,True,137,3718,1008,137
+17128,lansoprazole,proton pump inhibitors,1,False,396,750934,210768,396
+234416,lanthanum carbonate,phosphate binders,0,False,225,28657,8043,225
+480167,lapatinib,unclassified,0,True,415,624,255,415
+2105628,larotrectinib,unclassified,0,True,415,433,165,415
+2256930,lasmiditan,analgesics,0,False,47,5809,1630,47
+43611,latanoprost,ophthalmic preparations,1,False,415,1.04826e+07,2.89382e+06,415
+43611+1992864,latanoprost / netarsudil,ophthalmic preparations,0,False,365,280674,74033,365
+1988390,latanoprostene bunod,ophthalmic preparations,0,False,246,242669,65820,246
+1484911+1591922,ledipasvir / sofosbuvir,unclassified,0,True,308,153,56,308
+2198944,lefamulin,dermatological agents,0,True,51,0,0,51
+27169,leflunomide,antirheumatics,1,False,415,511975,158508,415
+2272403,lemborexant,unclassified,0,False,129,26294,7656,129
+2625651,lenacapavir,unclassified,0,True,415,176,65,415
+342369,lenalidomide,antimetabolites,0,True,415,393258,66654,415
+2633005,leniolisib,unclassified,0,True,55,59,25,55
+1603296,lenvatinib,unclassified,0,True,415,18625,5155,415
+1988648,letermovir,unclassified,0,True,415,9224,2356,415
+72965,letrozole,antineoplastic hormones,1,False,415,750236,228023,415
+72965+1873916,letrozole / ribociclib,antineoplastic hormones,0,True,415,0,0,415
+6313,leucovorin,unclassified,0,False,415,80934,23633,415
+42375,leuprolide,unclassified,0,False,415,28350,9692,415
+237159,levalbuterol,bronchodilators,0,False,315,113787,38459,315
+114477,levetiracetam,anticonvulsants,1,False,415,4.05746e+06,834451,415
+1813,levobunolol,ophthalmic preparations,0,False,415,30187,8592,415
+42955,levocarnitine,nutraceutical products,0,False,386,35192,9038,386
+356887,levocetirizine,antihistamines,0,False,415,1.90679e+06,624208,415
+6375,levodopa,unclassified,0,True,311,5054,1416,311
+82122,levofloxacin,quinolones,0,False,415,1.45589e+06,1.12928e+06,415
+1433212,levomilnacipran,antidepressants,0,False,415,21714,6213,415
+6373,levonorgestrel,sex hormones,0,False,60,11,5,60
+6378,levorphanol,unclassified,0,True,38,3032,799,38
+10582,levothyroxine,thyroid hormones,1,False,415,4.71599e+07,1.20292e+07,415
+6387,lidocaine,dermatological agents,0,False,415,1.32683e+06,460376,415
+6387+8686,lidocaine / prilocaine,dermatological agents,0,False,413,247633,134863,413
+1801820,lifitegrast,vitamins,0,False,275,378326,130015,275
+1307404,linaclotide,functional bowel disorder agents,1,False,415,2.05603e+06,560557,415
+1100699,linagliptin,antidiabetic agents,1,False,360,1.10645e+06,237256,360
+6809+1100699,linagliptin / metformin,antidiabetic agents,0,False,355,83185,18359,355
+190376,linezolid,dermatological agents,0,False,415,24362,15225,415
+10814,liothyronine,thyroid hormones,1,False,415,499819,143809,415
+475968,liraglutide,antidiabetic agents,1,False,201,86554,24839,201
+700810,lisdexamfetamine,cns stimulants,1,False,139,201316,46939,139
+29046,lisinopril,angiotensin converting enzyme inhibitors,1,False,415,3.54195e+07,1.0689e+07,415
+42351,lithium carbonate,antimanic agents,1,False,415,851926,137430,415
+52105,lithium citrate,unclassified,0,False,415,198,71,415
+52151,lodoxamide,ophthalmic preparations,0,False,39,23,10,39
+28863,lofexidine,analgesics,0,True,58,276,230,58
+1364479,lomitapide,antihyperlipidemic agents,0,True,157,60,25,157
+6466,lomustine,unclassified,0,False,415,1213,363,415
+2467553,lonafarnib,nutraceutical products,0,True,156,0,0,156
+2569562,lonapegsomatropin,unclassified,0,True,47,0,0,47
+6468,loperamide,antidiarrheals,0,False,413,427496,179819,413
+85762+195088,lopinavir / ritonavir,unclassified,0,False,415,2246,777,415
+6470,lorazepam,anticonvulsants,0,False,415,7.29851e+06,1.82327e+06,415
+2103164,lorlatinib,unclassified,0,True,415,3003,1025,415
+52175,losartan,angiotensin ii inhibitors,1,False,415,3.54247e+07,1.08979e+07,415
+52177,loteprednol etabonate,ophthalmic preparations,0,False,361,205828,101073,361
+10627+52177,loteprednol etabonate / tobramycin,ophthalmic preparations,0,False,190,2992,1779,190
+1998841,lotilaner,antiseptic and germicides,0,True,218,37433,35108,218
+6472,lovastatin,antihyperlipidemic agents,1,False,414,1.99716e+06,531933,414
+6475,loxapine,antipsychotics,0,False,415,45579,10680,415
+623033,lubiprostone,functional bowel disorder agents,0,False,332,265945,75458,332
+2275602,lumateperone,antipsychotics,0,False,415,113807,25767,415
+1040028,lurasidone,antipsychotics,1,False,415,680461,128556,415
+2054984,lusutrombopag,unclassified,0,True,31,0,0,31
+1442132,macitentan,agents for pulmonary hypertension,0,True,402,93092,13438,402
+358263+1442132,macitentan / tadalafil,agents for pulmonary hypertension,0,True,53,1033,274,53
+6572,mafenide,dermatological agents,0,False,176,59,20,176
+6579+8591+9863+34322+56443+56476+236719,"magnesium chloride / potassium chloride / potassium phosphate / sodium acetate / sodium chloride / sodium gluconate / sodium phosphate, dibasic",minerals and electrolytes,0,False,262,0,0,262
+6579+8591+9863+56443+56476,magnesium chloride / potassium chloride / sodium acetate / sodium chloride / sodium gluconate,minerals and electrolytes,0,False,302,0,0,302
+6585,magnesium sulfate,anticonvulsants,1,False,415,7719,1467,415
+6585+8591+9863+36721+221147,magnesium sulfate / polyethylene glycol 3350 / potassium chloride / sodium chloride / sodium sulfate,laxatives,0,False,48,20178,19757,48
+6585+8591+36721,magnesium sulfate / potassium chloride / sodium sulfate,laxatives,0,False,171,115858,113286,171
+6585+34323+36721,magnesium sulfate / potassium sulfate / sodium sulfate,laxatives,0,False,391,867092,846745,391
+6606,malathion,dermatological agents,0,False,407,170,101,407
+6628,mannitol,laxatives,0,True,297,0,0,297
+2571074,maralixibat,unclassified,0,True,48,24,10,48
+620216,maraviroc,unclassified,0,False,415,11841,2950,415
+2586068,maribavir,unclassified,0,True,111,551,170,111
+2600867,mavacamten,analgesics,0,True,128,31927,5974,128
+2684021,mavorixafor,unclassified,0,True,42,0,0,42
+762817+798372+2603499,"measles virus vaccine live, attenuated schwarz strain / mumps virus vaccine live, jeryl lynn strain / rubella virus vaccine live (wistar ra 27-3 strain)",unclassified,0,False,415,0,0,415
+762817+798372+804179,"measles virus vaccine live, enders' attenuated edmonston strain / mumps virus vaccine live, jeryl lynn strain / rubella virus vaccine live (wistar ra 27-3 strain)",unclassified,0,False,415,17519,15682,415
+762817+798372+804179+1292422,"measles virus vaccine live, enders' attenuated edmonston strain / mumps virus vaccine live, jeryl lynn strain / rubella virus vaccine live (wistar ra 27-3 strain) / varicella-zoster virus vaccine live (oka-merck) strain",unclassified,0,False,415,0,0,415
+6672,mebendazole,unclassified,0,True,165,49,24,165
+6673,mecamylamine,unclassified,0,False,41,0,0,41
+274403,mecasermin,unclassified,0,True,415,0,0,415
+6674,mechlorethamine,unclassified,0,True,415,837,236,415
+6676,meclizine,antiemetic/antivertigo agents,0,False,415,2.08686e+06,836120,415
+588003,meclofenamate,unclassified,0,False,48,43,15,48
+6691,medroxyprogesterone,antineoplastic hormones,0,False,415,186076,49438,415
+257844,mefenamate,unclassified,0,False,73,50,35,73
+6694,mefloquine,unclassified,0,False,415,550,427,415
+6703,megestrol,sex hormones,0,False,415,269765,88064,415
+41493,meloxicam,analgesics,0,False,415,1.1322e+07,4.27236e+06,415
+6719,memantine,miscellaneous central nervous system agents,1,False,415,5.61526e+06,1.16335e+06,415
+1593128,meningococcal group b vaccine,unclassified,0,False,415,1696,1300,415
+1593128+2360571+2360572+2360573+2360574,meningococcal group b vaccine / neisseria meningitidis serogroup a capsular polysaccharide tetanus toxoid protein conjugate vaccine / neisseria meningitidis serogroup c capsular polysaccharide tetanus toxoid protein conjugate vaccine / neisseria meningitidis serogroup w-135 capsular polysaccharide tetanus toxoid protein conjugate vaccine / neisseria meningitidis serogroup y capsular polysaccharide tetanus toxoid protein conjugate vaccine,unclassified,0,False,415,0,0,415
+6754,meperidine,analgesics,0,False,14,5200,4173,14
+1720597,mepolizumab,unclassified,0,True,246,57845,13613,246
+6760,meprobamate,unclassified,0,False,26,1063,420,26
+103,mercaptopurine,unclassified,0,False,415,17142,5144,415
+29561,meropenem,unclassified,0,False,415,58547,16435,415
+29561+1945213,meropenem / vaborbactam,unclassified,0,False,14,80,20,14
+52582,mesalamine,5-aminosalicylates,1,False,415,419212,94411,415
+44,mesna,unclassified,0,True,415,131,45,415
+59078,metaxalone,muscle relaxants,0,False,59,17269,6276,59
+6809,metformin,antidiabetic agents,1,False,415,3.30084e+07,9.51176e+06,415
+6809+33738,metformin / pioglitazone,antidiabetic agents,0,False,313,13464,4038,313
+6809+857974,metformin / saxagliptin,antidiabetic agents,0,False,51,1619,503,51
+6809+593411,metformin / sitagliptin,antidiabetic agents,1,False,397,695511,157065,397
+6813,methadone,analgesics,0,False,406,465551,96648,406
+6816,methamphetamine,cns stimulants,0,False,21,0,0,21
+6826,methazolamide,ophthalmic preparations,0,False,377,28603,8673,377
+6832,methenamine,dermatological agents,0,False,409,715495,189230,409
+6835,methimazole,antithyroid agents,1,False,415,672584,191430,415
+6845,methocarbamol,muscle relaxants,0,False,293,2.40155e+06,1.08398e+06,293
+6851,methotrexate,antimetabolites,1,False,415,2.2405e+06,627096,415
+6854,methoxsalen,unclassified,0,True,261,130,43,261
+89785,methscopolamine,unclassified,0,False,189,2131,783,189
+47858,methsuximide,unclassified,0,False,415,748,250,415
+29899,methylnaltrexone,unclassified,0,True,257,36231,11294,257
+6901,methylphenidate,cns stimulants,1,False,415,541201,125063,415
+6902,methylprednisolone,adrenal cortical steroids,0,False,415,4.78172e+06,4.06158e+06,415
+6904,methyltestosterone,sex hormones,0,True,144,67,15,144
+6915,metoclopramide,antiemetic/antivertigo agents,0,False,415,625234,213170,415
+6916,metolazone,diuretics,1,False,406,377889,116859,406
+6918,metoprolol,beta-adrenergic blocking agents,1,False,415,4.64087e+07,1.36423e+07,415
+1491625,metreleptin,nutraceutical products,0,True,124,44,15,124
+6922,metronidazole,amebicides,0,False,415,1.01944e+06,674380,415
+266604,metyrosine,unclassified,0,True,415,75,30,415
+6926,mexiletine,dermatological agents,0,False,304,45232,13458,304
+325887,micafungin,unclassified,0,True,312,6495,1749,312
+6932,miconazole,tetracyclines,0,False,168,27,10,168
+6960,midazolam,"anxiolytics, sedatives, and hypnotics",0,False,415,71479,53384,415
+6963,midodrine,miscellaneous cardiovascular agents,0,False,415,1.08478e+06,301751,415
+1919083,midostaurin,unclassified,0,True,415,464,170,415
+6964,mifepristone,unclassified,0,True,415,7566,1776,415
+2054252,migalastat,nutraceutical products,0,True,132,1151,305,132
+30009,miglitol,unclassified,0,False,153,489,155,153
+402316,miglustat,nutraceutical products,0,True,331,320,115,331
+588250,milnacipran,antidepressants,0,False,266,32173,10121,266
+1494066,miltefosine,unclassified,0,True,149,0,0,149
+6980,minocycline,tetracyclines,0,False,415,200406,97155,415
+6984,minoxidil,vasodilators,1,False,415,397676,122182,415
+1300786,mirabegron,urinary antispasmodics,1,False,414,3.09712e+06,766543,414
+15996,mirtazapine,antidepressants,1,False,415,7.52474e+06,1.68935e+06,415
+42331,misoprostol,analgesics,0,False,415,34466,16021,415
+2594468,mitapivat,unclassified,0,True,143,133,45,143
+7004,mitotane,analgesics,0,True,415,457,140,415
+2570736,mobocertinib,unclassified,0,True,413,0,0,413
+30125,modafinil,cns stimulants,1,False,409,219335,59333,409
+30131,moexipril,angiotensin converting enzyme inhibitors,0,False,395,1355,495,395
+7019,molindone,antipsychotics,0,False,415,432,74,415
+2587901,molnupiravir,antiviral agents,0,False,330,48845,48071,330
+2665204,momelotinib,unclassified,0,True,415,6288,1693,415
+108118,mometasone,nasal preparations,0,False,415,643594,342570,415
+108118+135391,mometasone / olopatadine,nasal preparations,0,False,19,3376,1317,19
+1546433,monomethyl fumarate,antimetabolites,0,True,123,559,165,123
+88249,montelukast,leukotriene modifiers,1,False,415,1.1835e+07,3.41242e+06,415
+7052,morphine,analgesics,0,False,415,2.20857e+06,466512,415
+139462,moxifloxacin,ophthalmic preparations,0,False,415,930438,590576,415
+42372,mupirocin,dermatological agents,0,False,415,2.97317e+06,2.1736e+06,415
+68149,mycophenolate mofetil,immunosuppressive agents,1,False,415,384506,100216,415
+7145,mycophenolic acid,unclassified,0,False,415,0,0,415
+31448,nabumetone,analgesics,0,False,412,404891,164216,412
+7226,nadolol,beta-adrenergic blocking agents,1,False,354,82080,25883,354
+28656,nafarelin,unclassified,0,True,348,19,5,348
+7233,nafcillin,unclassified,0,False,411,1262,355,411
+31476,naftifine,antifungals,0,False,91,7060,2454,91
+1876597,naldemedine,unclassified,0,False,47,8237,2455,47
+31479,nalmefene,drugs used in alcohol dependence,0,False,84,0,0,84
+1551777,naloxegol,unclassified,0,False,379,221180,61412,379
+7242,naloxone,analgesics,0,False,415,401305,339427,415
+7242+8001,naloxone / pentazocine,unclassified,0,False,16,2315,839,16
+7243,naltrexone,drugs used in alcohol dependence,0,False,415,256091,70222,415
+7258,naproxen,analgesics,0,False,415,2.05906e+06,951211,415
+7258+37418,naproxen / sumatriptan,analgesics,0,False,57,2557,523,57
+141366,naratriptan,analgesics,0,False,387,46143,13490,387
+7268,natamycin,tetracyclines,0,False,415,64,25,415
+274332,nateglinide,antidiabetic agents,0,False,411,87375,24731,411
+31555,nebivolol,beta-adrenergic blocking agents,1,False,385,1.01417e+06,277621,385
+2675287,nedosiran,nutraceutical products,0,True,59,0,0,59
+31565,nefazodone,antidepressants,0,False,415,1529,560,415
+797629+797631+797633+797635,neisseria meningitidis serogroup a capsular polysaccharide diphtheria toxoid protein conjugate vaccine / neisseria meningitidis serogroup c capsular polysaccharide diphtheria toxoid protein conjugate vaccine / neisseria meningitidis serogroup w-135 capsular polysaccharide diphtheria toxoid protein conjugate vaccine / neisseria meningitidis serogroup y capsular polysaccharide diphtheria toxoid protein conjugate vaccine,unclassified,0,False,415,3391,3009,415
+2360571+2360572+2360573+2360574,neisseria meningitidis serogroup a capsular polysaccharide tetanus toxoid protein conjugate vaccine / neisseria meningitidis serogroup c capsular polysaccharide tetanus toxoid protein conjugate vaccine / neisseria meningitidis serogroup w-135 capsular polysaccharide tetanus toxoid protein conjugate vaccine / neisseria meningitidis serogroup y capsular polysaccharide tetanus toxoid protein conjugate vaccine,unclassified,0,False,415,5638,5303,415
+901505+901507+901509+901511,neisseria meningitidis serogroup a oligosaccharide diphtheria crm197 protein conjugate vaccine / neisseria meningitidis serogroup c oligosaccharide diphtheria crm197 protein conjugate vaccine / neisseria meningitidis serogroup w-135 oligosaccharide diphtheria crm197 protein conjugate vaccine / neisseria meningitidis serogroup y oligosaccharide diphtheria crm197 protein conjugate vaccine,unclassified,0,False,415,0,0,415
+134527,nelfinavir,unclassified,0,True,415,224,85,415
+7299,neomycin,dermatological agents,0,False,415,51982,47504,415
+298665,nepafenac,analgesics,0,False,242,28316,16561,242
+1940643,neratinib,unclassified,0,True,415,527,195,415
+1992864,netarsudil,ophthalmic preparations,0,False,379,297810,85081,379
+53654,nevirapine,unclassified,0,False,415,7066,1748,415
+7393,niacin,vitamins,0,False,412,55314,17157,412
+7396,nicardipine,calcium channel blocking agents,0,False,318,1167,308,318
+7407,nicotine,smoking cessation agents,0,False,415,2882,1000,415
+7417,nifedipine,calcium channel blocking agents,1,False,413,3.08769e+06,883872,413
+7421,nifurtimox,unclassified,0,False,58,0,0,58
+662281,nilotinib,unclassified,0,True,415,17234,5355,415
+31805,nilutamide,unclassified,0,True,415,201,60,415
+7426,nimodipine,calcium channel blocking agents,0,False,330,602,173,330
+1592737,nintedanib,unclassified,0,True,415,142734,26644,415
+1918231,niraparib,unclassified,0,True,415,5991,1777,415
+85762+2587892,nirmatrelvir / ritonavir,antiviral agents,0,False,415,869861,857900,415
+2670631,nirogacestat,analgesics,0,True,369,229,80,369
+7435,nisoldipine,calcium channel blocking agents,0,False,140,2213,744,140
+31819,nitazoxanide,unclassified,0,True,414,154,78,414
+61805,nitisinone,nutraceutical products,0,True,406,39,10,406
+7454,nitrofurantoin,urinary anti-infectives,0,False,415,3.39057e+06,2.43844e+06,415
+4917,nitroglycerin,antianginal agents,0,False,415,1.7734e+06,972851,415
+42319,nizatidine,h2 antagonists,0,False,360,1154,426,360
+7514,norethindrone,sex hormones,1,False,415,39877,13000,415
+7531,nortriptyline,antidepressants,1,False,415,813506,228549,415
+7597,nystatin,dermatological agents,0,False,415,2.14038e+06,944167,415
+7597+10759,nystatin / triamcinolone,dermatological agents,0,False,292,70393,33982,292
+1798288,obeticholic acid,beta-adrenergic blocking agents,0,True,198,10535,3150,198
+7617,octreotide,unclassified,0,False,415,11251,3298,415
+2563966,odevixibat,unclassified,0,True,60,25,10,60
+712566,ofatumumab,unclassified,0,True,331,52350,9331,331
+7623,ofloxacin,ophthalmic preparations,0,False,415,1.08137e+06,791916,415
+61381,olanzapine,antipsychotics,1,False,415,3.3992e+06,588394,415
+61381+2559612,olanzapine / samidorphan,antipsychotics,0,True,260,0,0,260
+1597582,olaparib,unclassified,0,True,415,24854,6676,415
+321064,olmesartan,angiotensin ii inhibitors,1,False,408,2.94387e+06,842406,408
+1546059,olodaterol,bronchodilators,0,False,144,2563,986,144
+69120+1546059,olodaterol / tiotropium,bronchodilators,1,False,288,489884,128770,288
+135391,olopatadine,ophthalmic preparations,0,False,401,18079,7182,401
+32385,olsalazine,5-aminosalicylates,0,True,106,660,250,106
+2623641,olutasidenib,unclassified,0,True,415,76,30,415
+27100,omacetaxine mepesuccinate,analgesics,0,True,411,0,0,411
+2059269,omadacycline,tetracyclines,0,True,149,3804,1431,149
+302379,omalizumab,unclassified,0,True,415,80363,15611,415
+2631931,omaveloxolone,unclassified,0,True,91,2390,646,91
+484348,omega-3 acid ethyl esters (usp),nutraceutical products,0,False,394,612648,175034,394
+7646,omeprazole,proton pump inhibitors,1,False,415,2.79498e+07,8.56604e+06,415
+7646+36676,omeprazole / sodium bicarbonate,proton pump inhibitors,0,False,32,77726,15826,32
+26225,ondansetron,antiemetic/antivertigo agents,0,False,415,6.58825e+06,3.73861e+06,415
+2362167,opicapone,unclassified,0,False,54,11707,2940,54
+7715,orphenadrine,unclassified,0,False,107,29223,16848,107
+260101,oseltamivir,antiviral agents,0,False,415,164589,149099,415
+2286252,osilodrostat,dermatological agents,0,True,133,1719,466,133
+1721560,osimertinib,unclassified,0,True,415,79546,16408,415
+1370971,ospemifene,antineoplastic hormones,0,False,146,4548,1584,146
+2602577,oteseconazole,antifungals,0,False,23,0,0,23
+7773,oxacillin,unclassified,0,False,279,973,286,279
+32613,oxaprozin,analgesics,0,False,234,4593,1703,234
+7781,oxazepam,anticonvulsants,0,False,184,14469,5146,184
+32624,oxcarbazepine,anticonvulsants,1,False,415,995156,203606,415
+32638,oxiconazole,dermatological agents,0,False,33,11253,3615,33
+2387302,oxybate,unclassified,0,True,394,5837,1750,394
+32675,oxybutynin,urinary antispasmodics,1,False,415,4.23176e+06,1.04772e+06,415
+7804,oxycodone,analgesics,0,False,415,8.5411e+06,3.18526e+06,415
+7814,oxymorphone,analgesics,0,False,95,21653,5816,95
+2288236,ozanimod,unclassified,0,True,103,5290,1508,103
+2595243,pacritinib,unclassified,0,True,415,1946,660,415
+1601374,palbociclib,unclassified,0,True,415,111354,22262,415
+679314,paliperidone,antipsychotics,0,False,415,894168,126611,415
+2663954,palovarotene,unclassified,0,True,54,0,0,54
+40790,pantoprazole,proton pump inhibitors,1,False,415,2.445e+07,7.7034e+06,415
+1427222,parathyroid hormone,unclassified,0,True,376,0,0,376
+73710,paricalcitol,vitamins,0,False,406,17509,4805,406
+7934,paromomycin,miscellaneous antibiotics,0,False,412,0,0,412
+32937,paroxetine,antidepressants,1,False,415,2.71177e+06,610041,415
+1364105,pasireotide,unclassified,0,True,415,389,150,415
+1716203,patiromer,unclassified,0,False,354,107301,31722,354
+714438,pazopanib,unclassified,0,True,415,2584,836,415
+338036,pegfilgrastim,unclassified,0,True,366,14733,3242,366
+120608,peginterferon alfa-2a,unclassified,0,True,415,5390,1310,415
+1546168,peginterferon beta-1a,unclassified,0,True,180,2291,715,180
+2046360,pegvaliase,unclassified,0,True,125,704,210,125
+278739,pegvisomant,unclassified,0,True,415,1523,491,415
+2359268,pemigatinib,unclassified,0,True,415,573,200,415
+59839,penciclovir,antiviral agents,0,False,139,273,100,139
+7975,penicillamine,unclassified,0,True,415,641,220,415
+7980,penicillin g,dermatological agents,0,False,415,1607,580,415
+7984,penicillin v,penicillins,0,False,415,288358,220539,415
+7994,pentamidine,unclassified,0,False,415,12,5,415
+155046,pentosan polysulfate,antacids,0,False,280,19029,5771,280
+8013,pentoxifylline,unclassified,0,False,415,226107,59372,415
+1356552,perampanel,anticonvulsants,0,False,415,47067,9897,415
+2637547,perfluorohexyloctane,unclassified,0,False,97,100852,31787,97
+54552,perindopril,angiotensin converting enzyme inhibitors,0,False,401,4107,1273,401
+33199,permethrin,dermatological agents,0,False,415,51756,29755,415
+8076,perphenazine,antiemetic/antivertigo agents,0,False,415,140105,30242,415
+2183102,pexidartinib,unclassified,0,True,415,40,15,415
+8123,phenelzine,unclassified,0,False,415,3582,1245,415
+8134,phenobarbital,anticonvulsants,0,False,415,264801,60827,415
+8149,phenoxybenzamine,unclassified,0,True,132,167,65,132
+81647,phenylbutyrate,nutraceutical products,0,True,387,297,95,387
+81647+2613950,phenylbutyrate / taurursodiol,unclassified,0,True,71,2746,1015,71
+8163+8745,phenylephrine / promethazine,antiemetic/antivertigo agents,0,False,15,16,16,15
+8183,phenytoin,antiarrhythmic agents,1,False,415,489369,100318,415
+8328,pilocarpine,unclassified,0,False,415,178238,58729,415
+1791685,pimavanserin,antipsychotics,0,True,415,116719,22903,415
+321952,pimecrolimus,ophthalmic preparations,0,False,279,25123,11725,279
+8331,pimozide,unclassified,0,False,415,4291,1440,415
+8332,pindolol,antiarrhythmic agents,0,False,377,10344,2751,377
+33738,pioglitazone,antidiabetic agents,1,False,415,2.76044e+06,784548,415
+8339+37617,piperacillin / tazobactam,unclassified,0,False,415,38530,12204,415
+1592254,pirfenidone,antimetabolites,0,True,415,47092,10445,415
+8356,piroxicam,analgesics,0,False,368,24306,8603,368
+2629338,pirtobrutinib,unclassified,0,True,415,5114,1489,415
+861634,pitavastatin,antihyperlipidemic agents,0,False,215,122939,31240,215
+2197878,pitolisant,unclassified,0,True,69,6748,1918,69
+2049549,plazomicin,dermatological agents,0,True,38,0,0,38
+1873752,plecanatide,functional bowel disorder agents,0,False,96,86086,25361,96
+8463,podofilox,dermatological agents,0,False,415,264,119,415
+763096+763098+763100,"poliovirus vaccine inactivated, type 1 (mahoney) / poliovirus vaccine inactivated, type 2 (mef-1) / poliovirus vaccine inactivated, type 3 (saukett)",unclassified,0,False,415,6998,6530,415
+8591+9863+36676+221147,polyethylene glycol 3350 / potassium chloride / sodium bicarbonate / sodium chloride,laxatives,0,False,411,325083,315120,411
+8591+9863+36676+36721+221147,polyethylene glycol 3350 / potassium chloride / sodium bicarbonate / sodium chloride / sodium sulfate,laxatives,0,False,415,1.25587e+06,1.20663e+06,415
+8536,polymyxin b,dermatological agents,0,False,165,68,25,165
+8536+10829,polymyxin b / trimethoprim,ophthalmic preparations,0,False,415,137573,110036,415
+1369713,pomalidomide,antimetabolites,0,True,415,79949,18415,415
+1364347,ponatinib,unclassified,0,True,415,4095,1240,415
+2532300,ponesimod,unclassified,0,True,21,254,95,21
+282446,posaconazole,antifungals,0,True,415,23692,6687,415
+8591,potassium chloride,minerals and electrolytes,0,False,415,1.41271e+07,3.86482e+06,415
+8591+9863,potassium chloride / sodium chloride,minerals and electrolytes,0,False,362,614,115,362
+54993,potassium citrate,urinary ph modifiers,0,False,415,331660,98199,415
+2394936,pralsetinib,unclassified,0,True,415,431,150,415
+746741,pramipexole,antiparkinson agents,1,False,415,1.28917e+06,317688,415
+139953,pramlintide,antidiabetic agents,0,True,239,378,140,239
+3143,prasterone,nutraceutical products,0,False,33,3384,1167,33
+613391,prasugrel,antiplatelet agents,0,False,403,185824,57025,403
+42463,pravastatin,antihyperlipidemic agents,1,False,415,8.7873e+06,2.45586e+06,415
+8628,praziquantel,unclassified,0,False,327,56,20,327
+8629,prazosin,"antiadrenergic agents, peripherally acting",1,False,415,968423,196303,415
+8638,prednisolone,ophthalmic preparations,0,False,415,3.65895e+06,2.25826e+06,415
+8638+10169,prednisolone / sulfacetamide,ophthalmic preparations,0,False,413,224,154,413
+8640,prednisone,adrenal cortical steroids,0,False,415,1.4221e+07,8.79592e+06,415
+187832,pregabalin,anticonvulsants,1,False,415,6.82104e+06,1.72103e+06,415
+2198359,pretomanid,unclassified,0,False,98,0,0,98
+8687,primaquine,antimalarial agents,0,False,415,92,25,415
+8691,primidone,anticonvulsants,1,False,415,1.08747e+06,274338,415
+8698,probenecid,antigout agents,0,False,415,12280,4111,415
+8702,procarbazine,unclassified,0,True,415,31,10,415
+8704,prochlorperazine,antiemetic/antivertigo agents,0,False,415,507025,306131,415
+8727,progesterone,sex hormones,0,False,393,458603,132773,393
+8745,promethazine,antiemetic/antivertigo agents,0,False,415,841358,299590,415
+8754,propafenone,antiarrhythmic agents,0,False,415,147270,40577,415
+8787,propranolol,antiarrhythmic agents,1,False,415,2.87891e+06,658082,415
+8794,propylthiouracil,unclassified,0,False,415,12922,3934,415
+8886,protriptyline,antidepressants,0,False,415,2066,617,415
+2107310,prucalopride,functional bowel disorder agents,0,False,57,56364,15368,57
+8987,pyrazinamide,unclassified,0,False,415,331,137,415
+9000,pyridostigmine,unclassified,0,False,415,182158,48864,415
+9010,pyrimethamine,unclassified,0,True,265,224,85,265
+51272,quetiapine,antipsychotics,1,False,415,8.92838e+06,1.62568e+06,415
+35208,quinapril,angiotensin converting enzyme inhibitors,1,False,412,11,5,412
+9068,quinidine,unclassified,0,False,415,785,286,415
+9071,quinine,unclassified,0,False,413,572,191,413
+2643048,quizartinib,unclassified,0,True,415,94,35,415
+114979,rabeprazole,proton pump inhibitors,0,False,285,120239,39076,285
+830457,rabies virus vaccine flury-lep strain,unclassified,0,False,415,291,148,415
+830464,"rabies virus vaccine wistar strain pm-1503-3m (human), inactivated",unclassified,0,False,415,216,118,415
+72143,raloxifene,antineoplastic hormones,1,False,415,438566,118825,415
+719872,raltegravir,unclassified,0,False,415,50809,11429,415
+596205,ramelteon,"anxiolytics, sedatives, and hypnotics",0,False,234,110574,30838,234
+35296,ramipril,angiotensin converting enzyme inhibitors,1,False,415,1.06514e+06,294273,415
+35829,ranolazine,antianginal agents,1,False,415,964535,268066,415
+134748,rasagiline,unclassified,0,False,415,114040,30968,415
+1312397,regorafenib,unclassified,0,True,415,1283,460,415
+2472778,relugolix,unclassified,0,True,415,165331,30110,415
+73044,repaglinide,antidiabetic agents,0,False,415,251513,70849,415
+2670644,repotrectinib,unclassified,0,True,415,29,10,415
+2677894,resmetirom,unclassified,0,True,53,7350,2061,53
+2636589,respiratory syncytial virus pre-fusion f protein,unclassified,0,False,415,4.20003e+06,4.18654e+06,415
+2102775,revefenacin,bronchodilators,0,True,51,1988,592,51
+9344,ribavirin,unclassified,0,False,415,231,85,415
+1873916,ribociclib,unclassified,0,True,415,36945,9051,415
+55672,rifabutin,amebicides,0,False,415,5001,1969,415
+9384,rifampin,unclassified,0,False,415,56546,16439,415
+35617,rifapentine,unclassified,0,False,415,342,127,415
+35619,rifaximin,miscellaneous antibiotics,0,False,415,280807,72003,415
+763450,rilonacept,unclassified,0,True,389,1240,387,389
+1102270,rilpivirine,unclassified,0,True,415,10743,2979,415
+35623,riluzole,unclassified,0,False,415,40253,9359,415
+9386,rimantadine,unclassified,0,False,342,224,89,342
+2282307,rimegepant,analgesics,1,False,326,310598,78257,326
+1439816,riociguat,agents for pulmonary hypertension,0,True,411,47812,7207,411
+2369389,ripretinib,unclassified,0,True,415,612,235,415
+2166040,risankizumab,unclassified,0,True,409,53448,15753,409
+2390935,risdiplam,unclassified,0,True,172,4965,940,172
+73056,risedronate,unclassified,0,False,338,142881,43344,338
+35636,risperidone,antipsychotics,1,False,415,3.40629e+06,541144,415
+2641595,ritlecitinib,unclassified,0,True,50,348,125,50
+85762,ritonavir,unclassified,0,False,415,38960,8495,415
+1114195,rivaroxaban,anticoagulants,1,False,415,5.88883e+06,1.37248e+06,415
+183379,rivastigmine,miscellaneous central nervous system agents,0,False,415,546737,121129,415
+88014,rizatriptan,analgesics,0,False,413,428412,123058,413
+1091836,roflumilast,vitamins,0,False,415,269657,65923,415
+1665496,rolapitant,unclassified,0,False,91,180,60,91
+2123126,romosozumab,unclassified,0,True,31,25665,5952,31
+2587059,ropeginterferon alfa-2b,unclassified,0,True,415,3517,934,415
+72302,ropinirole,antiparkinson agents,1,False,415,2.86528e+06,649696,415
+301542,rosuvastatin,antihyperlipidemic agents,1,False,415,3.01173e+07,9.58288e+06,415
+805573,"rotavirus vaccine, live attenuated, g1p[8] human 89-12 strain",unclassified,0,False,415,0,0,415
+616739,rotigotine,antiparkinson agents,0,False,326,50058,13061,326
+1862579,rucaparib,unclassified,0,True,415,924,330,415
+69036,rufinamide,anticonvulsants,0,False,415,20078,4829,415
+1193326,ruxolitinib,ophthalmic preparations,0,True,415,133293,29820,415
+214817,sacrosidase,unclassified,0,True,198,4053,1175,198
+69749+1656328,sacubitril / valsartan,angiotensin receptor blockers and neprilysin inhibitors,1,False,415,3.38489e+06,866140,415
+36117,salmeterol,nasal preparations,0,False,363,16315,5838,363
+36118,salmon calcitonin,unclassified,0,False,415,63142,21156,415
+753340,sapropterin,nutraceutical products,0,True,415,1955,365,415
+69634,sargramostim,unclassified,0,True,191,273,80,191
+1923319,sarilumab,unclassified,0,True,196,28106,6815,196
+2391541,satralizumab,unclassified,0,True,92,1549,440,92
+857974,saxagliptin,antidiabetic agents,0,False,71,11437,3417,71
+9601,scopolamine,unclassified,0,False,415,125888,39650,415
+36314,secnidazole,amebicides,0,False,14,0,0,14
+1599788,secukinumab,unclassified,0,True,245,119311,27339,245
+9639,selegiline,unclassified,0,False,415,33865,9711,415
+36345,selenium sulfide,antifungals,0,False,411,20867,9462,411
+1729002,selexipag,antiplatelet agents,0,True,148,36269,5576,148
+2178390,selinexor,analgesics,0,True,415,875,280,415
+2370147,selpercatinib,unclassified,0,True,415,2305,750,415
+2289380,selumetinib,unclassified,0,True,415,706,200,415
+1991302,semaglutide,antidiabetic agents,1,False,396,1.09064e+07,2.24383e+06,396
+36437,sertraline,antidepressants,1,False,415,1.53944e+07,3.66363e+06,415
+214824,sevelamer,phosphate binders,0,False,414,654108,193054,414
+136411,sildenafil,agents for pulmonary hypertension,0,False,415,513686,139410,415
+720825,silodosin,"antiadrenergic agents, peripherally acting",0,False,247,210898,65690,247
+9793,silver sulfadiazine,dermatological agents,0,False,415,252000,122527,415
+36567,simvastatin,antihyperlipidemic agents,1,False,415,1.44826e+07,4.07596e+06,415
+753346,sinecatechins,anorectal preparations,0,True,18,0,0,18
+2121085,siponimod,unclassified,0,False,203,4874,1279,203
+35302,sirolimus,vitamins,0,False,415,26419,6662,415
+593411,sitagliptin,antidiabetic agents,1,False,400,3.49185e+06,778725,400
+9863,sodium chloride,minerals and electrolytes,0,False,415,285935,99430,415
+36709,sodium phosphate,laxatives,0,False,23,0,0,23
+56512,sodium polystyrene sulfonate,unclassified,0,False,415,58932,25033,415
+2047628,sodium zirconium cyclosilicate,phosphate binders,0,False,316,221554,68258,316
+1484911,sofosbuvir,unclassified,0,True,51,12,5,51
+1484911+1799206,sofosbuvir / velpatasvir,unclassified,0,True,405,13829,4554,405
+1484911+1799206+1939323,sofosbuvir / velpatasvir / voxilaprevir,unclassified,0,True,386,71,25,386
+322167,solifenacin,urinary antispasmodics,1,False,373,1.03092e+06,324410,373
+2121751,solriamfetol,cns stimulants,0,False,108,10812,3101,108
+2557373,somapacitan,unclassified,0,True,39,156,50,39
+2644503,somatrogon,unclassified,0,True,14,0,0,14
+61148,somatropin,unclassified,0,True,415,19514,4361,415
+1659191,sonidegib,unclassified,0,True,415,1514,465,415
+495881,sorafenib,unclassified,0,True,415,1254,430,415
+2638675,sotagliflozin,antidiabetic agents,0,False,17,4470,1128,17
+9947,sotalol,antiarrhythmic agents,1,False,415,846182,251180,415
+2678930,sotatercept,agents for pulmonary hypertension,0,True,64,9156,1767,64
+2550714,sotorasib,analgesics,0,True,415,3632,1205,415
+9949,soybean oil,unclassified,0,False,411,0,0,411
+2630535,sparsentan,unclassified,0,True,100,1175,389,100
+2610417,spesolimab,unclassified,0,True,31,0,0,31
+299081,spinosad,dermatological agents,0,False,17,194,109,17
+9997,spironolactone,diuretics,1,False,415,8.10373e+06,2.44073e+06,415
+2054968,stiripentol,anticonvulsants,0,True,415,180,65,415
+10109,streptomycin,miscellaneous antibiotics,0,False,366,279,139,366
+3446,succimer,unclassified,0,False,293,12,5,293
+10156,sucralfate,miscellaneous gi agents,0,False,415,1.6414e+06,542511,415
+1484283,sucroferric oxyhydroxide,phosphate binders,0,False,282,129929,33120,282
+10169,sulfacetamide,dermatological agents,0,False,415,5904,3188,415
+10171,sulfadiazine,unclassified,0,False,415,60,20,415
+10180+10829,sulfamethoxazole / trimethoprim,sulfonamides,0,False,415,3.0866e+06,2.1647e+06,415
+9524,sulfasalazine,5-aminosalicylates,1,False,415,410972,114384,415
+10237,sulindac,analgesics,0,False,413,98156,38656,413
+37418,sumatriptan,analgesics,0,False,415,1.32261e+06,337616,415
+357977,sunitinib,unclassified,0,True,415,2911,980,415
+1547099,suvorexant,unclassified,0,False,208,189941,51545,208
+42316,tacrolimus,immunosuppressive agents,0,False,415,494640,194430,415
+358263,tadalafil,agents for pulmonary hypertension,1,False,299,238511,59132,299
+1545063,tafamidis,unclassified,0,True,246,107897,17026,246
+2054023,tafenoquine,antimalarial agents,0,False,90,0,0,90
+1244607,tafluprost,ophthalmic preparations,0,False,99,59937,14872,99
+2099704,talazoparib,unclassified,0,True,415,1191,375,415
+10324,tamoxifen,antineoplastic hormones,1,False,415,309492,92644,415
+77492,tamsulosin,"antiadrenergic agents, peripherally acting",1,False,415,2.05623e+07,6.23313e+06,415
+787390,tapentadol,analgesics,0,True,19,62408,13876,19
+2602286,tapinarof,vitamins,0,True,13,6107,1934,13
+1490468,tasimelteon,"anxiolytics, sedatives, and hypnotics",0,True,328,2161,830,328
+83947,tazarotene,dermatological agents,0,False,415,2134,822,415
+2274378,tazemetostat,analgesics,0,True,415,514,190,415
+1540825,tedizolid,dermatological agents,0,True,203,416,125,203
+1364468,teduglutide,nutraceutical products,0,True,375,4885,1353,375
+73494,telmisartan,angiotensin ii inhibitors,1,False,404,883892,254154,404
+1872441,telotristat ethyl,unclassified,0,True,395,1225,395,395
+10355,temazepam,"anxiolytics, sedatives, and hypnotics",0,False,386,1.88684e+06,396864,386
+1721603,tenofovir alafenamide,unclassified,0,True,305,108432,19526,305
+300195,tenofovir disoproxil,unclassified,0,False,415,51818,12967,415
+2477103,tepotinib,unclassified,0,True,415,606,215,415
+37798,terazosin,"antiadrenergic agents, peripherally acting",1,False,415,868211,253901,415
+37801,terbinafine,antifungals,0,False,415,436623,215882,415
+10368,terbutaline,bronchodilators,0,False,341,1125,457,341
+37806,terconazole,unclassified,0,False,415,40692,24687,415
+1310520,teriflunomide,antirheumatics,0,True,247,56860,10613,247
+32915,teriparatide,unclassified,0,True,397,102964,20876,397
+1044584,tesamorelin,unclassified,0,True,109,3041,792,109
+10379,testosterone,sex hormones,1,False,415,1.22199e+06,293077,415
+10390,tetrabenazine,unclassified,0,False,415,15834,4687,415
+10395,tetracycline,tetracyclines,0,False,395,4632,3410,395
+10432,thalidomide,antimetabolites,0,True,415,1293,458,415
+10438,theophylline,unclassified,0,False,415,92933,25514,415
+10485,thioguanine,unclassified,0,False,415,26,5,415
+10502,thioridazine,unclassified,0,False,415,15033,4212,415
+10510,thiothixene,unclassified,0,False,415,11744,3502,415
+31914,tiagabine,anticonvulsants,0,False,415,9474,2789,415
+1116632,ticagrelor,antiplatelet agents,1,False,415,688744,187309,415
+2583637,tick-borne encephalitis purified antigen,unclassified,0,False,415,54,22,415
+384455,tigecycline,tetracyclines,0,True,371,1495,355,371
+2053436,tildrakizumab,unclassified,0,True,33,191,55,33
+10600,timolol,ophthalmic preparations,1,False,415,2.74403e+06,860367,415
+851994,timothy grass pollen extract,unclassified,0,False,17,204,65,17
+10612,tinidazole,dermatological agents,0,False,298,1234,653,298
+6765,tiopronin,antacids,0,True,124,2570,910,124
+69120,tiotropium,bronchodilators,1,False,319,1.27443e+06,321039,319
+10803+1670304,tipiracil / trifluridine,unclassified,0,True,415,8412,2402,415
+190548,tipranavir,unclassified,0,True,415,318,125,415
+2471078,tirbanibulin,amebicides,0,True,89,494,324,89
+2601723,tirzepatide,antidiabetic agents,1,False,379,4.69491e+06,961669,379
+2534233,tivozanib,unclassified,0,True,415,1527,490,415
+57258,tizanidine,muscle relaxants,0,False,415,6.27072e+06,2.10178e+06,415
+10627,tobramycin,ophthalmic preparations,0,False,415,103189,73771,415
+612865,tocilizumab,unclassified,0,True,154,70288,13664,154
+1357536,tofacitinib,unclassified,0,True,352,114152,20657,352
+72937,tolcapone,unclassified,0,True,118,55,20,118
+10636,tolmetin,analgesics,0,False,33,1092,437,33
+119565,tolterodine,urinary antispasmodics,1,False,408,432267,122195,408
+358257,tolvaptan,unclassified,0,True,173,7963,2450,173
+38404,topiramate,anticonvulsants,1,False,415,2.70947e+06,642824,415
+38409,toremifene,antineoplastic hormones,0,False,415,358,135,415
+38413,torsemide,diuretics,1,False,415,2.4096e+06,723658,415
+2682434,tovorafenib,unclassified,0,True,412,0,0,412
+2589225,tralokinumab,ophthalmic preparations,0,True,81,6777,2069,81
+10689,tramadol,analgesics,0,False,415,1.20034e+07,4.22671e+06,415
+1425099,trametinib,unclassified,0,True,415,6832,2180,415
+38454,trandolapril,angiotensin converting enzyme inhibitors,0,False,405,10967,3553,405
+11170+38454,trandolapril / verapamil,antiarrhythmic agents,0,False,208,412,155,208
+10691,tranexamic acid,unclassified,0,False,415,38168,32163,415
+10734,tranylcypromine,unclassified,0,False,415,5080,1714,415
+283809,travoprost,ophthalmic preparations,1,False,335,376339,100089,335
+10737,trazodone,antidepressants,1,False,415,1.76327e+07,4.55612e+06,415
+343048,treprostinil,antiplatelet agents,0,False,129,47734,5939,129
+10753,tretinoin,dermatological agents,0,False,415,139224,60739,415
+10759,triamcinolone,dermatological agents,0,False,415,5.5407e+06,3.34766e+06,415
+10763,triamterene,unclassified,0,False,38,1283,490,38
+10767,triazolam,"anxiolytics, sedatives, and hypnotics",0,False,106,42644,19529,106
+10798,trientine,nutraceutical products,0,True,415,448,160,415
+10800,trifluoperazine,antiemetic/antivertigo agents,0,False,415,22834,6007,415
+10803,trifluridine,antiviral agents,0,False,415,990,449,415
+1313234,triheptanoin,nutraceutical products,0,True,71,71,30,71
+10811,trihexyphenidyl,unclassified,0,False,343,145271,34598,343
+38685,trimethobenzamide,antihistamines,0,False,73,44,10,73
+10829,trimethoprim,unclassified,0,False,412,122043,39628,412
+10834,trimipramine,antidepressants,0,False,415,225,90,415
+38782,triptorelin,unclassified,0,False,309,5128,1953,309
+2632852,trofinetide,unclassified,0,True,58,368,105,58
+236778,trospium,urinary antispasmodics,0,False,350,401207,135456,350
+2361285,tucatinib,unclassified,0,True,415,2256,790,415
+807219,"typhoid vi polysaccharide vaccine, s typhi ty2 strain",unclassified,0,False,415,22071,22034,415
+2268216,ubrogepant,analgesics,0,False,345,238556,61158,345
+1487514,umeclidinium,bronchodilators,1,False,251,570145,146171,251
+1424884+1487514,umeclidinium / vilanterol,bronchodilators,1,False,366,1.04475e+06,255165,366
+2196092,upadacitinib,unclassified,0,True,408,161517,31041,408
+1665222,uridine triacetate,nutraceutical products,0,True,51,0,0,51
+62427,ursodeoxycholate,beta-adrenergic blocking agents,0,False,415,312326,83781,415
+847083,ustekinumab,unclassified,0,True,413,85101,18464,413
+1668221,vaccinia virus,unclassified,0,False,415,0,0,415
+73645,valacyclovir,antiviral agents,0,False,415,2.14176e+06,844773,415
+1918219,valbenazine,unclassified,0,True,224,195113,44176,224
+275891,valganciclovir,antiviral agents,0,False,415,86294,35453,415
+40254,valproate,anticonvulsants,1,False,415,4.64736e+06,673694,415
+69749,valsartan,angiotensin ii inhibitors,1,False,415,4.00421e+06,1.1502e+06,415
+2669799,vamorolone,adrenal cortical steroids,0,True,11,11,5,11
+11124,vancomycin,dermatological agents,0,False,415,157901,46297,415
+1098413,vandetanib,unclassified,0,True,415,132,55,415
+591622,varenicline,smoking cessation agents,0,False,415,263214,86233,415
+1986821,varicella zoster virus glycoprotein e,immunostimulants,0,False,415,3.71021e+06,2.92124e+06,415
+1292422,varicella-zoster virus vaccine live (oka-merck) strain,unclassified,0,False,415,1717,1452,415
+1538097,vedolizumab,unclassified,0,True,26,7683,2198,26
+1147220,vemurafenib,unclassified,0,True,415,560,220,415
+1747556,venetoclax,analgesics,0,False,415,81793,20372,415
+39786,venlafaxine,antidepressants,1,False,415,5.08033e+06,1.00426e+06,415
+11170,verapamil,antiarrhythmic agents,1,False,415,720930,191389,415
+2475830,vericiguat,unclassified,0,False,415,31967,8195,415
+2472254,vibegron,urinary antispasmodics,0,False,248,1.19547e+06,314293,248
+14851,vigabatrin,anticonvulsants,0,True,415,1118,375,415
+1086769,vilazodone,antidepressants,1,False,415,223412,54289,415
+11196,viloxazine,antidepressants,0,False,11,4091,1287,11
+1242987,vismodegib,unclassified,0,True,415,3634,1187,415
+2475166,voclosporin,ophthalmic preparations,0,True,86,954,380,86
+1537034,vorapaxar,antiplatelet agents,0,False,49,43,20,49
+121243,voriconazole,antifungals,0,False,415,12727,3950,415
+194337,vorinostat,unclassified,0,True,415,157,55,415
+1455099,vortioxetine,antidepressants,1,False,415,436130,94210,415
+2586354,vosoritide,unclassified,0,True,22,0,0,22
+2265678,voxelotor,unclassified,0,True,100,3616,918,100
+11289,warfarin,anticoagulants,1,False,415,4.29301e+06,939031,415
+804187,yellow fever virus strain 17d-204 live antigen,unclassified,0,False,415,6065,6060,415
+114970,zafirlukast,"antiadrenergic agents, peripherally acting",0,False,402,25755,7950,402
+74667,zaleplon,"anxiolytics, sedatives, and hypnotics",0,False,353,88063,28286,353
+69722,zanamivir,antiviral agents,0,False,395,22,5,395
+2262435,zanubrutinib,unclassified,0,True,415,110650,21800,415
+2637955,zavegepant,analgesics,0,True,45,2604,813,45
+11413,zidovudine,unclassified,0,False,415,1164,390,415
+40575,zileuton,unclassified,0,True,29,8231,1773,29
+2672489,zilucoplan,unclassified,0,True,58,445,115,58
+115698,ziprasidone,antipsychotics,1,False,415,500403,94060,415
+135775,zolmitriptan,analgesics,0,False,210,15693,5169,210
+39993,zolpidem,"anxiolytics, sedatives, and hypnotics",0,False,415,7.1715e+06,1.57818e+06,415
+39998,zonisamide,anticonvulsants,1,False,415,317841,74751,415
+2669905,zuranolone,antidepressants,0,True,415,0,0,415

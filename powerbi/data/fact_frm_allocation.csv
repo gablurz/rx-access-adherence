@@ -1,0 +1,82 @@
+state_fips,state,frms,prescribers_covered,n_unweighted,plan,headcount
+01,AL,2,462,462,friction-aware,100
+04,AZ,2,471,471,friction-aware,100
+05,AR,1,230,230,friction-aware,100
+06,CA,9,2064,2064,friction-aware,100
+08,CO,1,235,235,friction-aware,100
+09,CT,1,238,238,friction-aware,100
+12,FL,7,1619,1619,friction-aware,100
+13,GA,3,690,690,friction-aware,100
+16,ID,1,171,171,friction-aware,100
+17,IL,3,710,710,friction-aware,100
+18,IN,2,464,464,friction-aware,100
+19,IA,1,238,238,friction-aware,100
+20,KS,1,235,235,friction-aware,100
+21,KY,2,460,460,friction-aware,100
+22,LA,2,460,460,friction-aware,100
+23,ME,1,168,168,friction-aware,100
+24,MD,1,233,233,friction-aware,100
+25,MA,3,700,700,friction-aware,100
+26,MI,4,932,932,friction-aware,100
+27,MN,2,476,476,friction-aware,100
+28,MS,1,231,231,friction-aware,100
+29,MO,2,471,471,friction-aware,100
+31,NE,1,237,237,friction-aware,100
+32,NV,1,236,236,friction-aware,100
+34,NJ,3,701,701,friction-aware,100
+35,NM,1,160,160,friction-aware,100
+36,NY,7,1601,1601,friction-aware,100
+37,NC,4,934,934,friction-aware,100
+39,OH,4,936,936,friction-aware,100
+40,OK,1,228,228,friction-aware,100
+41,OR,1,234,234,friction-aware,100
+42,PA,5,1179,1179,friction-aware,100
+45,SC,2,468,468,friction-aware,100
+47,TN,3,697,697,friction-aware,100
+48,TX,7,1611,1611,friction-aware,100
+49,UT,1,216,216,friction-aware,100
+51,VA,2,477,477,friction-aware,100
+53,WA,2,473,473,friction-aware,100
+54,WV,1,215,215,friction-aware,100
+55,WI,2,470,470,friction-aware,100
+01,AL,2,445,445,top-volume baseline,100
+04,AZ,2,461,461,top-volume baseline,100
+05,AR,1,229,229,top-volume baseline,100
+06,CA,11,2470,2470,top-volume baseline,100
+08,CO,1,231,231,top-volume baseline,100
+09,CT,1,233,233,top-volume baseline,100
+11,DC,1,180,180,top-volume baseline,100
+12,FL,8,1751,1751,top-volume baseline,100
+13,GA,4,896,896,top-volume baseline,100
+16,ID,1,183,183,top-volume baseline,100
+17,IL,3,704,704,top-volume baseline,100
+18,IN,2,463,463,top-volume baseline,100
+19,IA,1,237,237,top-volume baseline,100
+20,KS,1,234,234,top-volume baseline,100
+21,KY,2,457,457,top-volume baseline,100
+22,LA,2,443,443,top-volume baseline,100
+23,ME,1,192,192,top-volume baseline,100
+24,MD,2,461,461,top-volume baseline,100
+25,MA,3,698,698,top-volume baseline,100
+26,MI,3,686,686,top-volume baseline,100
+27,MN,1,233,233,top-volume baseline,100
+28,MS,1,225,225,top-volume baseline,100
+29,MO,2,464,464,top-volume baseline,100
+31,NE,1,238,238,top-volume baseline,100
+32,NV,1,229,229,top-volume baseline,100
+34,NJ,2,447,447,top-volume baseline,100
+35,NM,1,183,183,top-volume baseline,100
+36,NY,8,1774,1774,top-volume baseline,100
+37,NC,3,675,675,top-volume baseline,100
+39,OH,3,689,689,top-volume baseline,100
+40,OK,1,222,222,top-volume baseline,100
+41,OR,1,232,232,top-volume baseline,100
+42,PA,5,1157,1157,top-volume baseline,100
+45,SC,2,456,456,top-volume baseline,100
+47,TN,2,443,443,top-volume baseline,100
+48,TX,7,1566,1566,top-volume baseline,100
+49,UT,1,230,230,top-volume baseline,100
+51,VA,2,465,465,top-volume baseline,100
+53,WA,2,470,470,top-volume baseline,100
+54,WV,1,235,235,top-volume baseline,100
+55,WI,1,230,230,top-volume baseline,100
