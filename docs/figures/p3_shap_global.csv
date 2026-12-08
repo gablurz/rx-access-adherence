@@ -1,0 +1,51 @@
+label,feature,mean_abs_shap,direction,n_unweighted
+L1,drug_class,0.247432,highest: leukotriene modifiers; lowest: thyroid hormones,14553
+L1,fill_90d,0.229512,highest: 0; lowest: 1,14553
+L1,age,0.161684,higher value -> lower risk,14553
+L1,rounds_followed,0.153644,higher value -> lower risk,14553
+L1,region,0.108141,highest: south; lowest: midwest,14553
+L1,n_conditions,0.092371,higher value -> lower risk,14553
+L1,health,0.0351117,highest: excellent; lowest: fair,14553
+L1,log_cost_30d,0.0299608,higher value -> higher risk,14553
+L1,log_oop_30d,0.0272855,higher value -> higher risk,14553
+L1,sex,0.0238943,highest: female; lowest: male,14553
+L1,n_chronic_ingredients,0.0174597,higher value -> lower risk,14553
+L1,income,0.0173694,highest: low income; lowest: near poor,14553
+L1,oop_share,0.0130638,higher value -> higher risk,14553
+L1,payer_medicare,0.0103075,highest: 0; lowest: 1,14553
+L1,insurance,0.00604889,highest: any private; lowest: uninsured,14553
+L1,payer_private,0.00564689,highest: 1; lowest: 0,14553
+L1,route,0.00466013,highest: topical; lowest: oral solid,14553
+L1,days_imputed,0.00377993,higher value -> higher risk,14553
+L1,branded,0.00268901,highest: 0; lowest: 1,14553
+L1,payer_medicaid,0.00204256,highest: 1; lowest: 0,14553
+L2,drug_class,0.126501,highest: anticonvulsants; lowest: antidiabetic agents,20000
+L2,n_conditions,0.0727803,higher value -> lower risk,20000
+L2,payer_medicare,0.0709382,highest: 0; lowest: 1,20000
+L2,region,0.0681779,highest: south; lowest: northeast,20000
+L2,oop_share,0.0452068,higher value -> higher risk,20000
+L2,age,0.0248738,higher value -> lower risk,20000
+L2,income,0.0248676,highest: poor; lowest: low income,20000
+L2,health,0.0181159,highest: very good; lowest: poor,20000
+L2,route,0.0180434,highest: injectable; lowest: oral solid,20000
+L2,n_chronic_ingredients,0.0169968,higher value -> lower risk,20000
+L2,branded,0.015412,highest: 1; lowest: 0,20000
+L2,mail_order,0.00901457,highest: 1; lowest: 0,20000
+L2,insurance,0.00283961,highest: any private; lowest: public only,20000
+L2,payer_private,0.00249329,highest: 1; lowest: 0,20000
+L2,days_imputed,0.00225166,higher value -> higher risk,20000
+L2,sex,0.00129618,highest: female; lowest: male,20000
+L2,payer_medicaid,0.00128249,highest: 1; lowest: 0,20000
+L3,log_cost_30d,0.939935,higher value -> lower risk,20000
+L3,insurance,0.551926,highest: uninsured; lowest: public only,20000
+L3,drug_class,0.312442,highest: agents for pulmonary hypertension; lowest: antidiabetic agents,20000
+L3,income,0.217123,highest: high income; lowest: poor,20000
+L3,age,0.15991,higher value -> higher risk,20000
+L3,n_conditions,0.106971,higher value -> lower risk,20000
+L3,n_fills,0.061898,higher value -> lower risk,20000
+L3,route,0.0589598,highest: topical; lowest: other,20000
+L3,health,0.0541215,highest: excellent; lowest: poor,20000
+L3,mail_order,0.0499966,highest: 0; lowest: 1,20000
+L3,region,0.04164,highest: missing; lowest: northeast,20000
+L3,branded,0.0366947,highest: 0; lowest: 1,20000
+L3,sex,0.0295521,highest: male; lowest: female,20000

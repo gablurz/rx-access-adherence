@@ -18,12 +18,12 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 2 (pipeline) complete.** Bronze → silver → gold runs with `uv run saa transform all` (about 2 minutes after the one-time drug lookups). Drug mapping covers 99.8% of identifiable MEPS purchases and 99.7% of Part D claims; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
+> **Status: Phase 3 (person-level models) complete.** `uv run saa models run` trains and tests the non-persistence, adherence and cost-burden models in about 3 minutes; results are in [docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
 
 ## Quick start
 
 ```bash
-uv sync            # Python 3.11+
+uv sync --extra models --extra viz   # Python 3.11+
 uv run pytest
 uv run saa all     # full pipeline; works in PowerShell, bash and CI
 ```
@@ -46,7 +46,22 @@ A `Makefile` wraps the same commands for anyone with GNU make.
 - runs the SQL models in `sql/silver` and `sql/gold` (DuckDB) and the data-quality tests in `sql/tests`
 - writes [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md)
 
-The gold tables are `person_drug_episodes` and `person_drug_years` (MEPS; never exported), plus `plan_drug_access`, `formulary_quarter`, `prescriber_drug_volume` and `county_access_context` (CMS and area data). See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+The gold tables are `person_drug_episodes`, `person_drug_adherence` and `person_drug_years` (MEPS; never exported), plus `plan_drug_access`, `formulary_quarter`, `prescriber_drug_volume` and `county_access_context` (CMS and area data). See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+
+**Phase 3 models** (`uv run saa models run`), on MEPS panels 24–27, tested on panel 28:
+
+| Label | Population | Test AUROC (LightGBM) | Lift, top 10% |
+|---|---|---|---|
+| L1 non-persistence | 14.6k chronic new starts | 0.66 | 1.9× |
+| L2 low adherence | 21.9k continuing users, 2-year window | 0.57 | 1.2× |
+| L3 high OOP share (≥ 50%) | 225k chronic person-drug-years | 0.82 | 2.3× |
+
+Survival models, SHAP drivers and a cross-class comparison (pooled, per-class and hierarchical models) are in [docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md). Headlines:
+- **Persistence is hard to predict from survey data.** Who stops a new chronic drug depends mostly on the drug class, the fill length (90-day starts persist) and age. Discrimination is modest, but the top-risk decile still has nearly twice the base rate. That is enough to rank outreach, not to decide it.
+- **Age is the one universal driver.** Younger patients are less persistent in all 21 classes.
+- **Cost matters, but modestly and fairly evenly across classes.** Higher OOP per 30 days at start shortens time on therapy (Weibull time ratio 0.91 per SD). Classes don't differ significantly in cost sensitivity.
+- **Branded products are a universal adherence risk** among continuing users, in 20 of 21 classes.
+- **Cost burden is very predictable** from drug price, insurance and income. That suits copay-support targeting.
 
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
@@ -58,4 +73,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)

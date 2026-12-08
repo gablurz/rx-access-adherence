@@ -1,0 +1,302 @@
+label,drug_class,driver,coef,ci90_lo,ci90_hi,n_unweighted,events
+L1,angiotensin converting enzyme inhibitors,log_oop_30d,0.263191,-0.0111382,0.53752,544,159
+L1,angiotensin converting enzyme inhibitors,age_10y,-0.416775,-0.613057,-0.220494,544,159
+L1,angiotensin converting enzyme inhibitors,low_income,-0.129998,-0.562748,0.302752,544,159
+L1,angiotensin converting enzyme inhibitors,public_only,0.0814189,-0.318015,0.480853,544,159
+L1,angiotensin converting enzyme inhibitors,uninsured,-0.0685552,-0.875503,0.738392,544,159
+L1,angiotensin converting enzyme inhibitors,fair_poor_health,-0.206532,-0.598574,0.18551,544,159
+L1,angiotensin converting enzyme inhibitors,n_chronic_ingredients,-0.0937871,-0.324515,0.136941,544,159
+L1,angiotensin ii inhibitors,log_oop_30d,0.0210422,-0.248656,0.290741,515,100
+L1,angiotensin ii inhibitors,age_10y,-0.18843,-0.452849,0.0759897,515,100
+L1,angiotensin ii inhibitors,low_income,-0.0736437,-0.571554,0.424267,515,100
+L1,angiotensin ii inhibitors,public_only,0.208392,-0.235858,0.652642,515,100
+L1,angiotensin ii inhibitors,uninsured,1.67436,0.480448,2.86827,515,100
+L1,angiotensin ii inhibitors,fair_poor_health,0.292185,-0.138908,0.723278,515,100
+L1,angiotensin ii inhibitors,n_chronic_ingredients,-0.0214005,-0.246658,0.203857,515,100
+L1,"antiadrenergic agents, peripherally acting",log_oop_30d,0.238457,-0.0483114,0.525225,295,95
+L1,"antiadrenergic agents, peripherally acting",age_10y,-0.753816,-1.04343,-0.464202,295,95
+L1,"antiadrenergic agents, peripherally acting",low_income,0.485905,-0.144059,1.11587,295,95
+L1,"antiadrenergic agents, peripherally acting",public_only,-0.0893446,-0.564113,0.385424,295,95
+L1,"antiadrenergic agents, peripherally acting",fair_poor_health,-0.0142632,-0.524183,0.495657,295,95
+L1,"antiadrenergic agents, peripherally acting",n_chronic_ingredients,-0.169356,-0.409957,0.0712456,295,95
+L1,antiarrhythmic agents,log_oop_30d,0.0808386,-0.202009,0.363686,206,84
+L1,antiarrhythmic agents,age_10y,-0.527849,-0.79263,-0.263068,206,84
+L1,antiarrhythmic agents,low_income,-0.0818261,-0.736246,0.572594,206,84
+L1,antiarrhythmic agents,public_only,0.0833459,-0.514362,0.681054,206,84
+L1,antiarrhythmic agents,branded,1.09874,0.071302,2.12619,206,84
+L1,antiarrhythmic agents,fair_poor_health,-0.4746,-1.05969,0.110485,206,84
+L1,antiarrhythmic agents,n_chronic_ingredients,0.0884587,-0.154995,0.331912,206,84
+L1,anticoagulants,log_oop_30d,0.191108,0.0265894,0.355627,308,103
+L1,anticoagulants,age_10y,-0.617611,-0.923991,-0.31123,308,103
+L1,anticoagulants,low_income,0.0354286,-0.565398,0.636255,308,103
+L1,anticoagulants,public_only,-0.266807,-0.709187,0.175573,308,103
+L1,anticoagulants,branded,-0.923765,-1.62288,-0.22465,308,103
+L1,anticoagulants,fair_poor_health,0.0116304,-0.501605,0.524866,308,103
+L1,anticoagulants,n_chronic_ingredients,-0.145073,-0.347991,0.0578456,308,103
+L1,anticonvulsants,log_oop_30d,0.145783,-0.00723374,0.298799,766,314
+L1,anticonvulsants,age_10y,-0.223612,-0.353384,-0.0938398,766,314
+L1,anticonvulsants,low_income,0.0310159,-0.277879,0.339911,766,314
+L1,anticonvulsants,public_only,-0.221243,-0.508353,0.0658663,766,314
+L1,anticonvulsants,uninsured,-0.705871,-1.56539,0.153649,766,314
+L1,anticonvulsants,branded,0.612706,-0.0957526,1.32116,766,314
+L1,anticonvulsants,fair_poor_health,-0.444304,-0.71602,-0.172588,766,314
+L1,anticonvulsants,n_chronic_ingredients,-0.130945,-0.258622,-0.003267,766,314
+L1,antidepressants,log_oop_30d,0.108481,-0.0278104,0.244773,1275,461
+L1,antidepressants,age_10y,-0.218582,-0.30799,-0.129174,1275,461
+L1,antidepressants,low_income,-0.0378366,-0.282803,0.20713,1275,461
+L1,antidepressants,public_only,0.19489,-0.0396953,0.429475,1275,461
+L1,antidepressants,uninsured,-0.168273,-0.805812,0.469266,1275,461
+L1,antidepressants,branded,0.555943,-0.20508,1.31697,1275,461
+L1,antidepressants,fair_poor_health,-0.0602283,-0.287248,0.166792,1275,461
+L1,antidepressants,n_chronic_ingredients,-0.101549,-0.213952,0.0108543,1275,461
+L1,antidiabetic agents,log_oop_30d,0.172039,0.0865149,0.257563,1343,400
+L1,antidiabetic agents,age_10y,-0.260178,-0.386563,-0.133793,1343,400
+L1,antidiabetic agents,low_income,0.0955923,-0.150635,0.34182,1343,400
+L1,antidiabetic agents,public_only,0.0579547,-0.170182,0.286091,1343,400
+L1,antidiabetic agents,uninsured,0.092152,-0.366214,0.550518,1343,400
+L1,antidiabetic agents,branded,-0.253076,-0.471356,-0.0347964,1343,400
+L1,antidiabetic agents,fair_poor_health,-0.0934698,-0.297463,0.110523,1343,400
+L1,antidiabetic agents,n_chronic_ingredients,-0.00185709,-0.0845678,0.0808536,1343,400
+L1,antihyperlipidemic agents,log_oop_30d,-0.0339607,-0.166324,0.0984021,1541,319
+L1,antihyperlipidemic agents,age_10y,-0.399725,-0.553518,-0.245932,1541,319
+L1,antihyperlipidemic agents,low_income,-0.0254972,-0.293211,0.242216,1541,319
+L1,antihyperlipidemic agents,public_only,0.145791,-0.0974039,0.388985,1541,319
+L1,antihyperlipidemic agents,uninsured,0.360917,-0.298079,1.01991,1541,319
+L1,antihyperlipidemic agents,branded,0.572942,-0.126105,1.27199,1541,319
+L1,antihyperlipidemic agents,fair_poor_health,0.164904,-0.0753984,0.405206,1541,319
+L1,antihyperlipidemic agents,n_chronic_ingredients,-0.165858,-0.297016,-0.0347009,1541,319
+L1,antihypertensive combinations,log_oop_30d,0.0889086,-0.271625,0.449442,236,58
+L1,antihypertensive combinations,age_10y,-0.0829426,-0.43288,0.266994,236,58
+L1,antihypertensive combinations,low_income,-0.0601865,-0.786259,0.665886,236,58
+L1,antihypertensive combinations,public_only,-0.0591923,-0.675951,0.557566,236,58
+L1,antihypertensive combinations,uninsured,1.08344,-0.0648268,2.23172,236,58
+L1,antihypertensive combinations,fair_poor_health,0.274816,-0.311229,0.860861,236,58
+L1,antihypertensive combinations,n_chronic_ingredients,0.0238733,-0.334063,0.38181,236,58
+L1,beta-adrenergic blocking agents,log_oop_30d,0.0224374,-0.209953,0.254828,657,129
+L1,beta-adrenergic blocking agents,age_10y,-0.423374,-0.632158,-0.21459,657,129
+L1,beta-adrenergic blocking agents,low_income,-0.170053,-0.605073,0.264968,657,129
+L1,beta-adrenergic blocking agents,public_only,-0.0129975,-0.395925,0.36993,657,129
+L1,beta-adrenergic blocking agents,uninsured,0.0426077,-1.12944,1.21466,657,129
+L1,beta-adrenergic blocking agents,branded,-0.388429,-2.19678,1.41992,657,129
+L1,beta-adrenergic blocking agents,fair_poor_health,0.12287,-0.240088,0.485829,657,129
+L1,beta-adrenergic blocking agents,n_chronic_ingredients,0.0131073,-0.158416,0.184631,657,129
+L1,bronchodilators,log_oop_30d,0.0144499,-0.121813,0.150713,350,148
+L1,bronchodilators,age_10y,-0.204521,-0.430789,0.0217475,350,148
+L1,bronchodilators,low_income,0.0950402,-0.359164,0.549244,350,148
+L1,bronchodilators,public_only,-0.488222,-0.91833,-0.0581136,350,148
+L1,bronchodilators,branded,-0.692728,-1.1997,-0.185756,350,148
+L1,bronchodilators,fair_poor_health,0.0826896,-0.310486,0.475865,350,148
+L1,bronchodilators,n_chronic_ingredients,0.00398354,-0.149825,0.157792,350,148
+L1,calcium channel blocking agents,log_oop_30d,0.336491,0.0608465,0.612135,600,123
+L1,calcium channel blocking agents,age_10y,-0.318108,-0.540046,-0.0961706,600,123
+L1,calcium channel blocking agents,low_income,0.601985,0.171719,1.03225,600,123
+L1,calcium channel blocking agents,public_only,-0.169188,-0.577933,0.239557,600,123
+L1,calcium channel blocking agents,uninsured,-0.0573618,-1.08608,0.971353,600,123
+L1,calcium channel blocking agents,fair_poor_health,0.152242,-0.246132,0.550617,600,123
+L1,calcium channel blocking agents,n_chronic_ingredients,-0.0371243,-0.241674,0.167426,600,123
+L1,cns stimulants,log_oop_30d,-0.133807,-0.36694,0.0993257,238,83
+L1,cns stimulants,age_10y,0.269986,-0.00231798,0.542289,238,83
+L1,cns stimulants,low_income,0.072238,-0.58241,0.726886,238,83
+L1,cns stimulants,public_only,0.14037,-0.520537,0.801277,238,83
+L1,cns stimulants,branded,0.230729,-0.245223,0.706682,238,83
+L1,cns stimulants,fair_poor_health,0.970762,0.242239,1.69928,238,83
+L1,cns stimulants,n_chronic_ingredients,-0.607177,-1.02612,-0.188233,238,83
+L1,diuretics,log_oop_30d,0.205942,0.00772706,0.404158,762,241
+L1,diuretics,age_10y,-0.056706,-0.220741,0.107329,762,241
+L1,diuretics,low_income,-0.061498,-0.373982,0.250986,762,241
+L1,diuretics,public_only,0.178686,-0.117194,0.474566,762,241
+L1,diuretics,uninsured,-0.802913,-1.88236,0.276533,762,241
+L1,diuretics,fair_poor_health,0.0016307,-0.27599,0.279251,762,241
+L1,diuretics,n_chronic_ingredients,-0.0710685,-0.205801,0.0636639,762,241
+L1,leukotriene modifiers,log_oop_30d,0.0109228,-0.31422,0.336065,216,88
+L1,leukotriene modifiers,age_10y,-0.246792,-0.439069,-0.0545151,216,88
+L1,leukotriene modifiers,low_income,0.37505,-0.235139,0.98524,216,88
+L1,leukotriene modifiers,public_only,-0.15598,-0.728228,0.416268,216,88
+L1,leukotriene modifiers,fair_poor_health,-0.180009,-0.77022,0.410203,216,88
+L1,leukotriene modifiers,n_chronic_ingredients,-0.262561,-0.577432,0.0523091,216,88
+L1,ophthalmic preparations,log_oop_30d,-0.0807908,-0.336064,0.174483,236,92
+L1,ophthalmic preparations,age_10y,-0.694533,-1.02835,-0.360713,236,92
+L1,ophthalmic preparations,low_income,-0.203084,-0.763231,0.357063,236,92
+L1,ophthalmic preparations,public_only,0.135629,-0.3514,0.622658,236,92
+L1,ophthalmic preparations,branded,0.440888,-0.237167,1.11894,236,92
+L1,ophthalmic preparations,fair_poor_health,-0.0752578,-0.63565,0.485134,236,92
+L1,ophthalmic preparations,n_chronic_ingredients,0.0546433,-0.155274,0.264561,236,92
+L1,proton pump inhibitors,log_oop_30d,0.00789249,-0.155566,0.171351,868,338
+L1,proton pump inhibitors,age_10y,-0.623754,-0.764197,-0.483311,868,338
+L1,proton pump inhibitors,low_income,-0.21323,-0.535652,0.109192,868,338
+L1,proton pump inhibitors,public_only,-0.164964,-0.452069,0.122141,868,338
+L1,proton pump inhibitors,uninsured,-0.793769,-1.65599,0.0684473,868,338
+L1,proton pump inhibitors,branded,-0.10867,-0.962649,0.745309,868,338
+L1,proton pump inhibitors,fair_poor_health,-0.037676,-0.313355,0.238003,868,338
+L1,proton pump inhibitors,n_chronic_ingredients,0.0902409,-0.0362729,0.216755,868,338
+L1,sex hormones,log_oop_30d,-0.00462673,-0.160853,0.151599,453,233
+L1,sex hormones,age_10y,-0.343967,-0.535518,-0.152416,453,233
+L1,sex hormones,low_income,0.0730109,-0.409292,0.555314,453,233
+L1,sex hormones,public_only,0.434144,0.0226981,0.845589,453,233
+L1,sex hormones,uninsured,0.12788,-1.051,1.30676,453,233
+L1,sex hormones,branded,-0.0701845,-0.416838,0.276469,453,233
+L1,sex hormones,fair_poor_health,0.699836,0.223548,1.17612,453,233
+L1,sex hormones,n_chronic_ingredients,-0.205978,-0.477075,0.0651191,453,233
+L1,smoking cessation agents,log_oop_30d,-0.0704325,-0.369359,0.228494,200,66
+L1,smoking cessation agents,age_10y,-0.331501,-0.63303,-0.0299723,200,66
+L1,smoking cessation agents,low_income,0.0333317,-0.709971,0.776634,200,66
+L1,smoking cessation agents,public_only,-0.531915,-1.20431,0.140479,200,66
+L1,smoking cessation agents,branded,0.727597,-0.342271,1.79746,200,66
+L1,smoking cessation agents,fair_poor_health,-0.254196,-0.885485,0.377093,200,66
+L1,smoking cessation agents,n_chronic_ingredients,0.382726,0.0863287,0.679122,200,66
+L2,angiotensin converting enzyme inhibitors,oop_share,0.0453832,-0.0624436,0.15321,1252,460
+L2,angiotensin converting enzyme inhibitors,age_10y,-0.00156014,-0.128092,0.124972,1252,460
+L2,angiotensin converting enzyme inhibitors,low_income,0.180926,-0.0911364,0.452988,1252,460
+L2,angiotensin converting enzyme inhibitors,public_only,-0.276299,-0.511158,-0.0414412,1252,460
+L2,angiotensin converting enzyme inhibitors,uninsured,0.253809,-0.404561,0.912179,1252,460
+L2,angiotensin converting enzyme inhibitors,fair_poor_health,-0.160739,-0.425696,0.104218,1252,460
+L2,angiotensin converting enzyme inhibitors,n_chronic_ingredients,0.0700331,-0.0524653,0.192531,1252,460
+L2,angiotensin ii inhibitors,oop_share,0.0668345,-0.0540155,0.187684,997,365
+L2,angiotensin ii inhibitors,age_10y,-0.130122,-0.284495,0.0242512,997,365
+L2,angiotensin ii inhibitors,low_income,0.205799,-0.110677,0.522276,997,365
+L2,angiotensin ii inhibitors,public_only,-0.228276,-0.490946,0.0343934,997,365
+L2,angiotensin ii inhibitors,uninsured,0.75572,-0.305297,1.81674,997,365
+L2,angiotensin ii inhibitors,branded,0.663657,-0.704025,2.03134,997,365
+L2,angiotensin ii inhibitors,fair_poor_health,-0.0344085,-0.32544,0.256623,997,365
+L2,angiotensin ii inhibitors,n_chronic_ingredients,-0.0600045,-0.189444,0.0694353,997,365
+L2,"antiadrenergic agents, peripherally acting",oop_share,-0.139057,-0.327042,0.048928,369,133
+L2,"antiadrenergic agents, peripherally acting",age_10y,0.0833047,-0.215343,0.381953,369,133
+L2,"antiadrenergic agents, peripherally acting",low_income,-0.598808,-1.19267,-0.00494944,369,133
+L2,"antiadrenergic agents, peripherally acting",public_only,0.196717,-0.184188,0.577622,369,133
+L2,"antiadrenergic agents, peripherally acting",fair_poor_health,0.0827205,-0.377475,0.542916,369,133
+L2,"antiadrenergic agents, peripherally acting",n_chronic_ingredients,0.0619825,-0.1199,0.243865,369,133
+L2,antiarrhythmic agents,oop_share,0.193721,-0.0403023,0.427745,291,123
+L2,antiarrhythmic agents,age_10y,-0.093066,-0.321235,0.135103,291,123
+L2,antiarrhythmic agents,low_income,0.299845,-0.251628,0.851317,291,123
+L2,antiarrhythmic agents,public_only,0.199028,-0.244586,0.642642,291,123
+L2,antiarrhythmic agents,uninsured,0.0224006,-1.3973,1.4421,291,123
+L2,antiarrhythmic agents,branded,-0.0231497,-0.601519,0.55522,291,123
+L2,antiarrhythmic agents,fair_poor_health,0.421542,-0.0323013,0.875386,291,123
+L2,antiarrhythmic agents,n_chronic_ingredients,-0.087805,-0.327266,0.151656,291,123
+L2,anticoagulants,oop_share,0.286993,-0.0233381,0.597325,415,172
+L2,anticoagulants,age_10y,-0.222288,-0.451235,0.00665885,415,172
+L2,anticoagulants,low_income,-0.0315587,-0.497356,0.434239,415,172
+L2,anticoagulants,public_only,0.325821,-0.030882,0.682524,415,172
+L2,anticoagulants,branded,0.993236,0.494745,1.49173,415,172
+L2,anticoagulants,fair_poor_health,-0.397694,-0.791608,-0.00378093,415,172
+L2,anticoagulants,n_chronic_ingredients,0.111212,-0.0968009,0.319224,415,172
+L2,anticonvulsants,oop_share,-0.028973,-0.151122,0.0931762,940,513
+L2,anticonvulsants,age_10y,0.170831,0.0634866,0.278175,940,513
+L2,anticonvulsants,low_income,-0.213316,-0.471507,0.0448754,940,513
+L2,anticonvulsants,public_only,0.0400062,-0.208172,0.288184,940,513
+L2,anticonvulsants,uninsured,0.748051,-0.311596,1.8077,940,513
+L2,anticonvulsants,branded,0.144507,-0.344403,0.633417,940,513
+L2,anticonvulsants,fair_poor_health,-0.159507,-0.386802,0.0677877,940,513
+L2,anticonvulsants,n_chronic_ingredients,-0.0571349,-0.162387,0.0481175,940,513
+L2,antidepressants,oop_share,-0.00141442,-0.0855597,0.0827308,1756,758
+L2,antidepressants,age_10y,-0.0774306,-0.151247,-0.00361381,1756,758
+L2,antidepressants,low_income,0.0397166,-0.181339,0.260772,1756,758
+L2,antidepressants,public_only,-0.059729,-0.249344,0.129886,1756,758
+L2,antidepressants,uninsured,-0.0473327,-0.744582,0.649917,1756,758
+L2,antidepressants,branded,0.174169,-0.545582,0.89392,1756,758
+L2,antidepressants,fair_poor_health,0.00567453,-0.183083,0.194432,1756,758
+L2,antidepressants,n_chronic_ingredients,-0.0891532,-0.180028,0.0017212,1756,758
+L2,antidiabetic agents,oop_share,0.123107,0.034786,0.211427,1955,1033
+L2,antidiabetic agents,age_10y,-0.110446,-0.195309,-0.0255823,1955,1033
+L2,antidiabetic agents,low_income,0.0666062,-0.100401,0.233613,1955,1033
+L2,antidiabetic agents,public_only,-0.154283,-0.310977,0.00241164,1955,1033
+L2,antidiabetic agents,uninsured,-0.321757,-0.872326,0.228813,1955,1033
+L2,antidiabetic agents,branded,0.610271,0.456931,0.763611,1955,1033
+L2,antidiabetic agents,fair_poor_health,-0.264459,-0.414293,-0.114624,1955,1033
+L2,antidiabetic agents,n_chronic_ingredients,-0.111803,-0.184462,-0.0391445,1955,1033
+L2,antigout agents,oop_share,0.343622,0.0779643,0.609279,217,84
+L2,antigout agents,age_10y,-0.313282,-0.653735,0.0271714,217,84
+L2,antigout agents,low_income,0.000594861,-0.640303,0.641492,217,84
+L2,antigout agents,public_only,0.419312,-0.167161,1.00579,217,84
+L2,antigout agents,fair_poor_health,-0.223132,-0.832675,0.386411,217,84
+L2,antigout agents,n_chronic_ingredients,-0.0959279,-0.37733,0.185474,217,84
+L2,antihyperlipidemic agents,oop_share,0.0398451,-0.0273786,0.107069,2958,1096
+L2,antihyperlipidemic agents,age_10y,-0.17366,-0.262773,-0.0845482,2958,1096
+L2,antihyperlipidemic agents,low_income,0.00952186,-0.167224,0.186268,2958,1096
+L2,antihyperlipidemic agents,public_only,-0.210223,-0.353669,-0.066777,2958,1096
+L2,antihyperlipidemic agents,uninsured,0.522919,-0.229114,1.27495,2958,1096
+L2,antihyperlipidemic agents,branded,0.125901,-0.596812,0.848613,2958,1096
+L2,antihyperlipidemic agents,fair_poor_health,-0.0529336,-0.222038,0.11617,2958,1096
+L2,antihyperlipidemic agents,n_chronic_ingredients,-0.0118171,-0.0850031,0.061369,2958,1096
+L2,antihypertensive combinations,oop_share,0.0578992,-0.114396,0.230194,433,180
+L2,antihypertensive combinations,age_10y,-0.265027,-0.495196,-0.0348586,433,180
+L2,antihypertensive combinations,low_income,0.254792,-0.215471,0.725055,433,180
+L2,antihypertensive combinations,public_only,-0.078163,-0.486215,0.329889,433,180
+L2,antihypertensive combinations,uninsured,-0.369266,-1.94867,1.21014,433,180
+L2,antihypertensive combinations,branded,-0.0753309,-1.61385,1.46318,433,180
+L2,antihypertensive combinations,fair_poor_health,-0.615266,-1.09708,-0.133451,433,180
+L2,antihypertensive combinations,n_chronic_ingredients,0.121823,-0.101349,0.344995,433,180
+L2,beta-adrenergic blocking agents,oop_share,0.0593871,-0.0401953,0.15897,1451,552
+L2,beta-adrenergic blocking agents,age_10y,-0.179003,-0.297864,-0.0601425,1451,552
+L2,beta-adrenergic blocking agents,low_income,0.0851342,-0.15736,0.327628,1451,552
+L2,beta-adrenergic blocking agents,public_only,-0.0109915,-0.214013,0.19203,1451,552
+L2,beta-adrenergic blocking agents,uninsured,-0.778525,-2.13379,0.57674,1451,552
+L2,beta-adrenergic blocking agents,branded,0.700268,0.141562,1.25897,1451,552
+L2,beta-adrenergic blocking agents,fair_poor_health,0.127885,-0.0895667,0.345337,1451,552
+L2,beta-adrenergic blocking agents,n_chronic_ingredients,0.00138443,-0.0995958,0.102365,1451,552
+L2,bronchodilators,oop_share,0.383467,-0.177894,0.944827,292,169
+L2,bronchodilators,age_10y,-0.0175874,-0.238249,0.203074,292,169
+L2,bronchodilators,low_income,-0.120525,-0.57472,0.33367,292,169
+L2,bronchodilators,public_only,0.334923,-0.126597,0.796444,292,169
+L2,bronchodilators,branded,-1.15426,-2.03611,-0.272411,292,169
+L2,bronchodilators,fair_poor_health,-0.884014,-1.3097,-0.458324,292,169
+L2,bronchodilators,n_chronic_ingredients,-0.131881,-0.327754,0.0639926,292,169
+L2,calcium channel blocking agents,oop_share,-0.0527035,-0.165696,0.0602892,1082,401
+L2,calcium channel blocking agents,age_10y,-0.172808,-0.31165,-0.0339658,1082,401
+L2,calcium channel blocking agents,low_income,0.372861,0.105279,0.640443,1082,401
+L2,calcium channel blocking agents,public_only,-0.239898,-0.479991,0.00019486,1082,401
+L2,calcium channel blocking agents,uninsured,0.217378,-0.765133,1.19989,1082,401
+L2,calcium channel blocking agents,fair_poor_health,-0.0206069,-0.282776,0.241562,1082,401
+L2,calcium channel blocking agents,n_chronic_ingredients,0.0524104,-0.0678526,0.172673,1082,401
+L2,cns stimulants,oop_share,-0.110327,-0.365346,0.144692,333,153
+L2,cns stimulants,age_10y,0.00822961,-0.191642,0.208101,333,153
+L2,cns stimulants,low_income,0.384748,-0.183315,0.952811,333,153
+L2,cns stimulants,public_only,-0.606943,-1.10428,-0.109609,333,153
+L2,cns stimulants,uninsured,0.466794,-1.13387,2.06745,333,153
+L2,cns stimulants,branded,-0.300109,-0.732591,0.132374,333,153
+L2,cns stimulants,fair_poor_health,-0.24244,-0.811087,0.326208,333,153
+L2,cns stimulants,n_chronic_ingredients,0.0672858,-0.270972,0.405543,333,153
+L2,diuretics,oop_share,0.176965,0.0652519,0.288677,986,423
+L2,diuretics,age_10y,-0.00926511,-0.141186,0.122656,986,423
+L2,diuretics,low_income,0.151167,-0.139102,0.441435,986,423
+L2,diuretics,public_only,0.141599,-0.0962058,0.379403,986,423
+L2,diuretics,uninsured,0.322855,-0.554006,1.19972,986,423
+L2,diuretics,fair_poor_health,0.125622,-0.12354,0.374784,986,423
+L2,diuretics,n_chronic_ingredients,-0.0558238,-0.167557,0.0559093,986,423
+L2,leukotriene modifiers,oop_share,0.17434,-0.0444067,0.393087,298,124
+L2,leukotriene modifiers,age_10y,0.0232267,-0.145234,0.191687,298,124
+L2,leukotriene modifiers,low_income,0.485072,-0.0889675,1.05911,298,124
+L2,leukotriene modifiers,public_only,-0.188607,-0.682731,0.305517,298,124
+L2,leukotriene modifiers,fair_poor_health,-0.429153,-0.92758,0.0692732,298,124
+L2,leukotriene modifiers,n_chronic_ingredients,-0.114386,-0.339009,0.110238,298,124
+L2,proton pump inhibitors,oop_share,0.0971513,-0.021692,0.215995,972,414
+L2,proton pump inhibitors,age_10y,-0.0619026,-0.189104,0.0652991,972,414
+L2,proton pump inhibitors,low_income,-0.040472,-0.326847,0.245903,972,414
+L2,proton pump inhibitors,public_only,-0.137262,-0.388198,0.113674,972,414
+L2,proton pump inhibitors,uninsured,-1.44803,-3.3202,0.424148,972,414
+L2,proton pump inhibitors,branded,0.421648,-0.180582,1.02388,972,414
+L2,proton pump inhibitors,fair_poor_health,-0.0686041,-0.33032,0.193112,972,414
+L2,proton pump inhibitors,n_chronic_ingredients,-0.119149,-0.237258,-0.00103989,972,414
+L2,sex hormones,oop_share,-0.183317,-0.429771,0.0631357,357,159
+L2,sex hormones,age_10y,0.131545,-0.0729298,0.336019,357,159
+L2,sex hormones,low_income,-0.261813,-0.939187,0.415562,357,159
+L2,sex hormones,public_only,0.140512,-0.368862,0.649886,357,159
+L2,sex hormones,uninsured,1.09641,-0.188815,2.38163,357,159
+L2,sex hormones,branded,0.123786,-0.338641,0.586213,357,159
+L2,sex hormones,fair_poor_health,0.230519,-0.472141,0.933178,357,159
+L2,sex hormones,n_chronic_ingredients,0.123903,-0.166179,0.413986,357,159
+L2,smoking cessation agents,oop_share,0.000723151,-0.221346,0.222793,273,119
+L2,smoking cessation agents,age_10y,0.295313,0.0591971,0.531428,273,119
+L2,smoking cessation agents,low_income,0.247301,-0.4368,0.931403,273,119
+L2,smoking cessation agents,public_only,-0.515465,-1.07904,0.0481046,273,119
+L2,smoking cessation agents,branded,1.07634,0.0952559,2.05742,273,119
+L2,smoking cessation agents,fair_poor_health,0.348023,-0.179427,0.875474,273,119
+L2,smoking cessation agents,n_chronic_ingredients,-0.129567,-0.397946,0.138812,273,119
+L2,thyroid hormones,oop_share,0.0564566,-0.0526053,0.165519,1366,501
+L2,thyroid hormones,age_10y,-0.021583,-0.124848,0.0816823,1366,501
+L2,thyroid hormones,low_income,0.221031,-0.0605051,0.502567,1366,501
+L2,thyroid hormones,public_only,-0.145167,-0.384876,0.0945423,1366,501
+L2,thyroid hormones,uninsured,-1.55284,-2.80624,-0.299451,1366,501
+L2,thyroid hormones,branded,0.322769,0.115417,0.530122,1366,501
+L2,thyroid hormones,fair_poor_health,0.0745845,-0.194473,0.343642,1366,501
+L2,thyroid hormones,n_chronic_ingredients,-0.0679377,-0.178604,0.0427287,1366,501

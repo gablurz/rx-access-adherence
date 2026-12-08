@@ -1,8 +1,8 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–2 complete.** Last updated 2026-12-02.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–3 complete.** Last updated 2026-12-08.
 
-All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phase 1 changed.
+All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
 ---
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Phase 1 findings that change the plan
+## 11. Findings that change the plan (Phases 1–3)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -366,3 +366,11 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | Fuzzy RxNav name matches are unreliable for MEPS fallback names (they're class names) and occasionally wrong for CMS names | Wrong ingredients would enter Track B volumes | MEPS names use exact matches only; CMS fuzzy matches need ≥ 50% word overlap or a shared 4-letter stem, otherwise rejected and listed for review; reviewed fixes in `name_overrides.csv` (Phase 2) |
 | Chronic-flag rules disagree for 22 common ingredients (e.g. bupropion is often coded as smoking cessation) | Wrong eligibility for persistence models | Hand-reviewed decisions in `chronic_ingredient_overrides.csv`, shown in MAPPING_COVERAGE.md (Phase 2) |
 | Unweighted, pooled: 14.6k chronic new-start episodes with follow-up (30% non-persistent, about half of those switch); 52% of chronic person-drug-years have DSR < 0.8 | DSR looks low against claims-based PDC norms | Expected for a round-level, household-reported proxy (mid-year stops count as low adherence); Phase 3 checks it against prevalent-user and imputation sensitivity runs before modelling |
+| Annual DSR: 2–3 fills of 90 days give 0.49–0.74, and anyone who starts or stops mid-year scores low (52% "low adherence"; 88–90% of 2–3-fill person-years) | The annual measure mixes non-persistence with under-filling | **L2 revised (Phase 3):** adherence among *continuing users* only (in scope all 5 rounds, fills in round 1 and round 5, ≥ 3 fills) over the ~24-month panel window, so 90-day-fill timing averages out. New gold table `person_drug_adherence` (21.9k rows, 39.7% low). The annual DSR stays in `person_drug_years` for description. Panel 24's rounds were stretched by COVID (25–27-month window) |
+| OOP or cost *per 30 days* divides by days supplied, which is also the DSR numerator | Under-reported days make a person look both costly and non-adherent. The first L2 run showed a "universal" OOP effect that was partly mechanical | L2 uses OOP *share* (paid ÷ total, independent of days) as its cost feature and driver. Guarded by a unit test. L1 keeps OOP/30d at the index fill (its label is refill presence, not days) |
+| Race/ethnicity was among the strongest L1/L2 coefficients | An outreach model shouldn't score people by race | Race/ethnicity is not a model input; it's kept in the frames for subgroup audits (Phase 6) |
+| L1 drivers include `fill_90d` (90-day index fill) and `rounds_followed` | Partly structural: a 90-day start needs fewer refills in the window, and a later start has less follow-up | Both kept and named as structural in MODEL_RESULTS; survival models handle follow-up properly |
+| Interval censoring (round-level stop time) | lifelines' Cox doesn't support interval censoring | Weibull AFT fit with interval censoring, plus a discrete-time pooled logistic hazard (person-clustered SEs). KM curves use the interval midpoint, as point estimates; design-based CIs come in 3b |
+| bambi/PyMC is heavy on Windows | Slow install and sampling for the hierarchical model | statsmodels `BinomialBayesMixedGLM` (variational Bayes; the plan's named fallback). "Class-specific" requires both a significant interaction LRT (BH q < 0.10) and a random-slope SD ≥ 0.10, because the VB slope-SD prior alone can't separate a real spread from the prior |
+| Survival "stopped" (no purchase after the last-fill round) is broader than L1 (no refill at all) | 55% vs 30% event rate | Reported as a separate "time to last fill" view, not as L1 |
+| L2 discrimination is weak (test AUROC 0.57) | Survey covariates explain little of who under-fills | Reported as is. L2 is used for drivers (branded products, low income), not for targeting |

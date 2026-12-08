@@ -1,0 +1,4 @@
+label,target,description,n_unweighted,persons,event_rate,train_rows,test_rows,classes_reported
+L1,non_persistent,Non-persistence: no refill after the start round (chronic new starts),14553,8228,0.295747,10954,3599,21
+L2,low_adherence,Low adherence: days supplied < 80% of a ~2-year window (continuing users),21937,9291,0.397228,17014,4923,21
+L3,high_oop_share,Cost burden: the person paid >= 50% of the drug's total cost in the year,224642,37546,0.354279,175629,49013,43

@@ -1,0 +1,256 @@
+label,drug_class,rank,feature,mean_abs_shap,direction,n_unweighted
+L1,angiotensin converting enzyme inhibitors,1,fill_90d,0.183308,highest: 0; lowest: 1,544
+L1,angiotensin converting enzyme inhibitors,2,rounds_followed,0.153697,higher value -> lower risk,544
+L1,angiotensin converting enzyme inhibitors,3,age,0.137363,higher value -> lower risk,544
+L1,angiotensin ii inhibitors,1,fill_90d,0.189695,highest: 0; lowest: 1,515
+L1,angiotensin ii inhibitors,2,rounds_followed,0.16938,higher value -> lower risk,515
+L1,angiotensin ii inhibitors,3,age,0.123226,higher value -> lower risk,515
+L1,"antiadrenergic agents, peripherally acting",1,fill_90d,0.285316,highest: 0; lowest: 1,295
+L1,"antiadrenergic agents, peripherally acting",2,age,0.177381,higher value -> lower risk,295
+L1,"antiadrenergic agents, peripherally acting",3,rounds_followed,0.131591,higher value -> lower risk,295
+L1,antiarrhythmic agents,1,fill_90d,0.266825,highest: 0; lowest: 1,206
+L1,antiarrhythmic agents,2,age,0.215036,higher value -> lower risk,206
+L1,antiarrhythmic agents,3,rounds_followed,0.155199,higher value -> lower risk,206
+L1,anticoagulants,1,fill_90d,0.255479,highest: 0; lowest: 1,308
+L1,anticoagulants,2,age,0.17467,higher value -> lower risk,308
+L1,anticoagulants,3,rounds_followed,0.141306,higher value -> lower risk,308
+L1,anticonvulsants,1,fill_90d,0.341454,highest: 0; lowest: 1,766
+L1,anticonvulsants,2,age,0.184944,higher value -> lower risk,766
+L1,anticonvulsants,3,rounds_followed,0.152139,higher value -> lower risk,766
+L1,antidepressants,1,fill_90d,0.288823,highest: 0; lowest: 1,1275
+L1,antidepressants,2,age,0.204734,higher value -> lower risk,1275
+L1,antidepressants,3,rounds_followed,0.152879,higher value -> lower risk,1275
+L1,antidiabetic agents,1,fill_90d,0.213162,highest: 0; lowest: 1,1343
+L1,antidiabetic agents,2,region,0.13697,highest: south; lowest: midwest,1343
+L1,antidiabetic agents,3,rounds_followed,0.133207,higher value -> lower risk,1343
+L1,antihyperlipidemic agents,1,fill_90d,0.176608,highest: 0; lowest: 1,1541
+L1,antihyperlipidemic agents,2,rounds_followed,0.145023,higher value -> lower risk,1541
+L1,antihyperlipidemic agents,3,region,0.134929,highest: south; lowest: midwest,1541
+L1,antihypertensive combinations,1,fill_90d,0.188246,highest: 0; lowest: 1,236
+L1,antihypertensive combinations,2,rounds_followed,0.159572,higher value -> lower risk,236
+L1,antihypertensive combinations,3,age,0.129039,higher value -> lower risk,236
+L1,beta-adrenergic blocking agents,1,fill_90d,0.194844,highest: 0; lowest: 1,657
+L1,beta-adrenergic blocking agents,2,rounds_followed,0.140371,higher value -> lower risk,657
+L1,beta-adrenergic blocking agents,3,region,0.133572,highest: south; lowest: midwest,657
+L1,bronchodilators,1,fill_90d,0.236015,highest: 0; lowest: 1,350
+L1,bronchodilators,2,age,0.14707,higher value -> lower risk,350
+L1,bronchodilators,3,rounds_followed,0.145858,higher value -> lower risk,350
+L1,calcium channel blocking agents,1,fill_90d,0.208712,highest: 0; lowest: 1,600
+L1,calcium channel blocking agents,2,rounds_followed,0.160443,higher value -> lower risk,600
+L1,calcium channel blocking agents,3,region,0.136516,highest: south; lowest: midwest,600
+L1,cns stimulants,1,age,0.33439,higher value -> lower risk,238
+L1,cns stimulants,2,fill_90d,0.224619,highest: 0; lowest: 1,238
+L1,cns stimulants,3,rounds_followed,0.15305,higher value -> lower risk,238
+L1,diuretics,1,fill_90d,0.219949,highest: 0; lowest: 1,762
+L1,diuretics,2,rounds_followed,0.195189,higher value -> lower risk,762
+L1,diuretics,3,age,0.115667,higher value -> lower risk,762
+L1,leukotriene modifiers,1,age,0.247925,higher value -> lower risk,216
+L1,leukotriene modifiers,2,fill_90d,0.236466,highest: 0; lowest: 1,216
+L1,leukotriene modifiers,3,rounds_followed,0.148592,higher value -> lower risk,216
+L1,ophthalmic preparations,1,fill_90d,0.280562,highest: 0; lowest: 1,236
+L1,ophthalmic preparations,2,age,0.168291,higher value -> lower risk,236
+L1,ophthalmic preparations,3,rounds_followed,0.164639,higher value -> lower risk,236
+L1,proton pump inhibitors,1,fill_90d,0.26859,highest: 0; lowest: 1,868
+L1,proton pump inhibitors,2,age,0.189484,higher value -> lower risk,868
+L1,proton pump inhibitors,3,rounds_followed,0.175748,higher value -> lower risk,868
+L1,sex hormones,1,age,0.349073,higher value -> lower risk,453
+L1,sex hormones,2,fill_90d,0.187177,highest: 0; lowest: 1,453
+L1,sex hormones,3,rounds_followed,0.114991,higher value -> lower risk,453
+L1,smoking cessation agents,1,fill_90d,0.21699,highest: 0; lowest: 1,200
+L1,smoking cessation agents,2,age,0.199,higher value -> lower risk,200
+L1,smoking cessation agents,3,rounds_followed,0.160081,higher value -> lower risk,200
+L1,thyroid hormones,1,fill_90d,0.19178,highest: 0; lowest: 1,336
+L1,thyroid hormones,2,rounds_followed,0.148384,higher value -> lower risk,336
+L1,thyroid hormones,3,age,0.147582,higher value -> lower risk,336
+L2,angiotensin converting enzyme inhibitors,1,payer_medicare,0.0758337,highest: 0; lowest: 1,1136
+L2,angiotensin converting enzyme inhibitors,2,region,0.0747398,highest: south; lowest: northeast,1136
+L2,angiotensin converting enzyme inhibitors,3,n_conditions,0.0647141,higher value -> lower risk,1136
+L2,angiotensin ii inhibitors,1,region,0.084262,highest: south; lowest: northeast,904
+L2,angiotensin ii inhibitors,2,payer_medicare,0.0742398,highest: 0; lowest: 1,904
+L2,angiotensin ii inhibitors,3,n_conditions,0.0651051,higher value -> lower risk,904
+L2,"antiadrenergic agents, peripherally acting",1,payer_medicare,0.0697489,highest: 0; lowest: 1,329
+L2,"antiadrenergic agents, peripherally acting",2,n_conditions,0.064218,higher value -> lower risk,329
+L2,"antiadrenergic agents, peripherally acting",3,region,0.0632868,highest: south; lowest: northeast,329
+L2,antiarrhythmic agents,1,region,0.0695409,highest: south; lowest: northeast,258
+L2,antiarrhythmic agents,2,n_conditions,0.0637686,higher value -> lower risk,258
+L2,antiarrhythmic agents,3,payer_medicare,0.0606978,highest: 0; lowest: 1,258
+L2,anticoagulants,1,payer_medicare,0.0685624,highest: 0; lowest: 1,379
+L2,anticoagulants,2,n_conditions,0.0649987,higher value -> lower risk,379
+L2,anticoagulants,3,oop_share,0.0628241,higher value -> higher risk,379
+L2,anticonvulsants,1,n_conditions,0.0927424,higher value -> lower risk,874
+L2,anticonvulsants,2,oop_share,0.0603565,higher value -> higher risk,874
+L2,anticonvulsants,3,region,0.0492133,highest: south; lowest: northeast,874
+L2,antidepressants,1,n_conditions,0.0762361,higher value -> lower risk,1619
+L2,antidepressants,2,payer_medicare,0.0746289,highest: 0; lowest: 1,1619
+L2,antidepressants,3,region,0.0714456,highest: south; lowest: northeast,1619
+L2,antidiabetic agents,1,n_conditions,0.0768519,higher value -> lower risk,1846
+L2,antidiabetic agents,2,payer_medicare,0.0766168,highest: 0; lowest: 1,1846
+L2,antidiabetic agents,3,region,0.0680876,highest: south; lowest: northeast,1846
+L2,antigout agents,1,payer_medicare,0.073087,highest: 0; lowest: 1,200
+L2,antigout agents,2,region,0.0696843,highest: south; lowest: northeast,200
+L2,antigout agents,3,n_conditions,0.0619294,higher value -> lower risk,200
+L2,antihyperlipidemic agents,1,payer_medicare,0.0903866,highest: 0; lowest: 1,2715
+L2,antihyperlipidemic agents,2,region,0.0706009,highest: south; lowest: northeast,2715
+L2,antihyperlipidemic agents,3,n_conditions,0.066029,higher value -> lower risk,2715
+L2,antihypertensive combinations,1,payer_medicare,0.0703235,highest: 0; lowest: 1,394
+L2,antihypertensive combinations,2,region,0.068955,highest: south; lowest: northeast,394
+L2,antihypertensive combinations,3,n_conditions,0.0630354,higher value -> lower risk,394
+L2,beta-adrenergic blocking agents,1,region,0.0809458,highest: south; lowest: northeast,1324
+L2,beta-adrenergic blocking agents,2,payer_medicare,0.0684137,highest: 0; lowest: 1,1324
+L2,beta-adrenergic blocking agents,3,n_conditions,0.0634172,higher value -> lower risk,1324
+L2,bronchodilators,1,n_conditions,0.120826,higher value -> lower risk,276
+L2,bronchodilators,2,route,0.089254,highest: inhaled; lowest: inhaled,276
+L2,bronchodilators,3,oop_share,0.0860284,higher value -> higher risk,276
+L2,calcium channel blocking agents,1,region,0.0823694,highest: south; lowest: northeast,984
+L2,calcium channel blocking agents,2,payer_medicare,0.0730694,highest: 0; lowest: 1,984
+L2,calcium channel blocking agents,3,n_conditions,0.0687163,higher value -> lower risk,984
+L2,cns stimulants,1,region,0.0828389,highest: south; lowest: northeast,307
+L2,cns stimulants,2,n_conditions,0.0735925,higher value -> lower risk,307
+L2,cns stimulants,3,oop_share,0.068734,higher value -> higher risk,307
+L2,diuretics,1,region,0.0794863,highest: south; lowest: northeast,897
+L2,diuretics,2,n_conditions,0.0744147,higher value -> lower risk,897
+L2,diuretics,3,payer_medicare,0.061503,highest: 0; lowest: 1,897
+L2,leukotriene modifiers,1,n_conditions,0.0877952,higher value -> lower risk,268
+L2,leukotriene modifiers,2,payer_medicare,0.0686993,highest: 0; lowest: 1,268
+L2,leukotriene modifiers,3,region,0.0631116,highest: south; lowest: northeast,268
+L2,proton pump inhibitors,1,n_conditions,0.0821414,higher value -> lower risk,897
+L2,proton pump inhibitors,2,payer_medicare,0.0598939,highest: 0; lowest: 1,897
+L2,proton pump inhibitors,3,oop_share,0.0570177,higher value -> higher risk,897
+L2,sex hormones,1,n_conditions,0.0771434,higher value -> lower risk,326
+L2,sex hormones,2,oop_share,0.0673638,higher value -> higher risk,326
+L2,sex hormones,3,region,0.0530733,highest: south; lowest: northeast,326
+L2,smoking cessation agents,1,region,0.065161,highest: south; lowest: northeast,244
+L2,smoking cessation agents,2,n_conditions,0.0628653,higher value -> lower risk,244
+L2,smoking cessation agents,3,payer_medicare,0.0624068,highest: 0; lowest: 1,244
+L2,thyroid hormones,1,payer_medicare,0.0749122,highest: 0; lowest: 1,1246
+L2,thyroid hormones,2,n_conditions,0.0687262,higher value -> lower risk,1246
+L2,thyroid hormones,3,region,0.0678416,highest: south; lowest: northeast,1246
+L3,5-alpha-reductase inhibitors,1,log_cost_30d,0.641325,higher value -> lower risk,117
+L3,5-alpha-reductase inhibitors,2,insurance,0.492379,highest: any private; lowest: public only,117
+L3,5-alpha-reductase inhibitors,3,income,0.240986,highest: high income; lowest: poor,117
+L3,5-aminosalicylates,1,log_cost_30d,1.99556,higher value -> lower risk,20
+L3,5-aminosalicylates,2,insurance,0.465323,highest: any private; lowest: public only,20
+L3,5-aminosalicylates,3,income,0.174355,highest: high income; lowest: near poor,20
+L3,agents for pulmonary hypertension,1,log_cost_30d,0.984323,higher value -> lower risk,43
+L3,agents for pulmonary hypertension,2,insurance,0.48033,highest: uninsured; lowest: public only,43
+L3,agents for pulmonary hypertension,3,income,0.252564,highest: high income; lowest: poor,43
+L3,angiotensin converting enzyme inhibitors,1,log_cost_30d,0.806186,higher value -> lower risk,938
+L3,angiotensin converting enzyme inhibitors,2,insurance,0.611147,highest: uninsured; lowest: public only,938
+L3,angiotensin converting enzyme inhibitors,3,income,0.185428,highest: high income; lowest: poor,938
+L3,angiotensin ii inhibitors,1,log_cost_30d,0.714412,higher value -> lower risk,776
+L3,angiotensin ii inhibitors,2,insurance,0.592943,highest: uninsured; lowest: public only,776
+L3,angiotensin ii inhibitors,3,income,0.203835,highest: high income; lowest: poor,776
+L3,angiotensin receptor blockers and neprilysin inhibitors,1,log_cost_30d,3.15252,higher value -> lower risk,39
+L3,angiotensin receptor blockers and neprilysin inhibitors,2,insurance,0.312212,highest: any private; lowest: public only,39
+L3,angiotensin receptor blockers and neprilysin inhibitors,3,income,0.144905,highest: high income; lowest: poor,39
+L3,"antiadrenergic agents, centrally acting",1,log_cost_30d,0.764142,higher value -> lower risk,93
+L3,"antiadrenergic agents, centrally acting",2,insurance,0.647611,highest: uninsured; lowest: public only,93
+L3,"antiadrenergic agents, centrally acting",3,age,0.382765,higher value -> higher risk,93
+L3,"antiadrenergic agents, peripherally acting",1,log_cost_30d,1.06805,higher value -> lower risk,340
+L3,"antiadrenergic agents, peripherally acting",2,insurance,0.453212,highest: uninsured; lowest: public only,340
+L3,"antiadrenergic agents, peripherally acting",3,income,0.232567,highest: high income; lowest: poor,340
+L3,antianginal agents,1,log_cost_30d,0.658034,higher value -> lower risk,83
+L3,antianginal agents,2,insurance,0.488306,highest: uninsured; lowest: public only,83
+L3,antianginal agents,3,income,0.278756,highest: high income; lowest: poor,83
+L3,antiarrhythmic agents,1,log_cost_30d,0.697887,higher value -> lower risk,280
+L3,antiarrhythmic agents,2,insurance,0.443159,highest: uninsured; lowest: public only,280
+L3,antiarrhythmic agents,3,income,0.218056,highest: high income; lowest: poor,280
+L3,anticoagulants,1,log_cost_30d,2.13531,higher value -> lower risk,385
+L3,anticoagulants,2,insurance,0.365104,highest: uninsured; lowest: public only,385
+L3,anticoagulants,3,income,0.188178,highest: high income; lowest: poor,385
+L3,anticonvulsants,1,log_cost_30d,0.774467,higher value -> lower risk,963
+L3,anticonvulsants,2,insurance,0.579651,highest: uninsured; lowest: public only,963
+L3,anticonvulsants,3,income,0.261037,highest: high income; lowest: poor,963
+L3,antidepressants,1,insurance,0.671318,highest: uninsured; lowest: public only,1666
+L3,antidepressants,2,log_cost_30d,0.646519,higher value -> lower risk,1666
+L3,antidepressants,3,income,0.228418,highest: high income; lowest: poor,1666
+L3,antidiabetic agents,1,log_cost_30d,1.78462,higher value -> lower risk,1982
+L3,antidiabetic agents,2,insurance,0.502838,highest: uninsured; lowest: public only,1982
+L3,antidiabetic agents,3,income,0.190956,highest: high income; lowest: poor,1982
+L3,antigout agents,1,log_cost_30d,0.764087,higher value -> lower risk,148
+L3,antigout agents,2,insurance,0.586226,highest: any private; lowest: public only,148
+L3,antigout agents,3,income,0.231626,highest: high income; lowest: poor,148
+L3,antihyperlipidemic agents,1,log_cost_30d,0.667664,higher value -> lower risk,2322
+L3,antihyperlipidemic agents,2,insurance,0.476274,highest: uninsured; lowest: public only,2322
+L3,antihyperlipidemic agents,3,income,0.189937,highest: high income; lowest: poor,2322
+L3,antihypertensive combinations,1,log_cost_30d,0.729702,higher value -> lower risk,355
+L3,antihypertensive combinations,2,insurance,0.627713,highest: uninsured; lowest: public only,355
+L3,antihypertensive combinations,3,income,0.213392,highest: high income; lowest: poor,355
+L3,antimalarial agents,1,log_cost_30d,0.774907,higher value -> lower risk,60
+L3,antimalarial agents,2,insurance,0.539525,highest: any private; lowest: public only,60
+L3,antimalarial agents,3,income,0.29382,highest: high income; lowest: poor,60
+L3,antimetabolites,1,log_cost_30d,0.705057,higher value -> lower risk,39
+L3,antimetabolites,2,insurance,0.604808,highest: uninsured; lowest: public only,39
+L3,antimetabolites,3,route,0.52869,highest: injectable; lowest: injectable,39
+L3,antineoplastic hormones,1,log_cost_30d,0.996202,higher value -> lower risk,50
+L3,antineoplastic hormones,2,insurance,0.435405,highest: any private; lowest: public only,50
+L3,antineoplastic hormones,3,income,0.241295,highest: high income; lowest: poor,50
+L3,antiparkinson agents,1,log_cost_30d,0.658215,higher value -> lower risk,80
+L3,antiparkinson agents,2,insurance,0.558237,highest: uninsured; lowest: public only,80
+L3,antiparkinson agents,3,income,0.244844,highest: high income; lowest: poor,80
+L3,antiplatelet agents,1,log_cost_30d,0.836376,higher value -> lower risk,201
+L3,antiplatelet agents,2,insurance,0.466419,highest: uninsured; lowest: public only,201
+L3,antiplatelet agents,3,income,0.238332,highest: high income; lowest: poor,201
+L3,antipsychotics,1,log_cost_30d,0.85396,higher value -> lower risk,184
+L3,antipsychotics,2,insurance,0.682363,highest: uninsured; lowest: public only,184
+L3,antipsychotics,3,income,0.300789,highest: high income; lowest: poor,184
+L3,antirheumatics,1,log_cost_30d,2.98667,higher value -> lower risk,24
+L3,antirheumatics,2,insurance,0.347869,highest: any private; lowest: public only,24
+L3,antirheumatics,3,route,0.221898,highest: injectable; lowest: oral solid,24
+L3,"anxiolytics, sedatives, and hypnotics",1,insurance,0.768519,highest: uninsured; lowest: public only,97
+L3,"anxiolytics, sedatives, and hypnotics",2,log_cost_30d,0.739674,higher value -> lower risk,97
+L3,"anxiolytics, sedatives, and hypnotics",3,income,0.296696,highest: high income; lowest: poor,97
+L3,beta-adrenergic blocking agents,1,log_cost_30d,0.670326,higher value -> lower risk,1084
+L3,beta-adrenergic blocking agents,2,insurance,0.554392,highest: uninsured; lowest: public only,1084
+L3,beta-adrenergic blocking agents,3,income,0.221459,highest: high income; lowest: poor,1084
+L3,bone resorption inhibitors,1,insurance,0.64468,highest: uninsured; lowest: public only,85
+L3,bone resorption inhibitors,2,log_cost_30d,0.599791,higher value -> lower risk,85
+L3,bone resorption inhibitors,3,income,0.264407,highest: high income; lowest: poor,85
+L3,bronchodilators,1,log_cost_30d,2.35209,higher value -> lower risk,434
+L3,bronchodilators,2,insurance,0.358325,highest: uninsured; lowest: public only,434
+L3,bronchodilators,3,income,0.214741,highest: high income; lowest: poor,434
+L3,calcium channel blocking agents,1,log_cost_30d,0.711951,higher value -> lower risk,889
+L3,calcium channel blocking agents,2,insurance,0.581384,highest: uninsured; lowest: public only,889
+L3,calcium channel blocking agents,3,income,0.181606,highest: high income; lowest: poor,889
+L3,cholinesterase inhibitors,1,log_cost_30d,0.720963,higher value -> lower risk,67
+L3,cholinesterase inhibitors,2,insurance,0.485894,highest: any private; lowest: public only,67
+L3,cholinesterase inhibitors,3,income,0.279358,highest: high income; lowest: poor,67
+L3,cns stimulants,1,log_cost_30d,1.52123,higher value -> lower risk,294
+L3,cns stimulants,2,insurance,0.668177,highest: uninsured; lowest: public only,294
+L3,cns stimulants,3,age,0.583981,higher value -> higher risk,294
+L3,diuretics,1,log_cost_30d,0.684148,higher value -> lower risk,952
+L3,diuretics,2,insurance,0.570438,highest: uninsured; lowest: public only,952
+L3,diuretics,3,income,0.208646,highest: high income; lowest: poor,952
+L3,functional bowel disorder agents,1,log_cost_30d,2.63618,higher value -> lower risk,22
+L3,functional bowel disorder agents,2,insurance,0.491025,highest: uninsured; lowest: public only,22
+L3,functional bowel disorder agents,3,income,0.239553,highest: high income; lowest: poor,22
+L3,leukotriene modifiers,1,log_cost_30d,0.915473,higher value -> lower risk,278
+L3,leukotriene modifiers,2,insurance,0.689204,highest: uninsured; lowest: public only,278
+L3,leukotriene modifiers,3,income,0.263883,highest: high income; lowest: poor,278
+L3,miscellaneous central nervous system agents,1,log_cost_30d,0.694514,higher value -> lower risk,29
+L3,miscellaneous central nervous system agents,2,insurance,0.351973,highest: any private; lowest: public only,29
+L3,miscellaneous central nervous system agents,3,income,0.251777,highest: high income; lowest: poor,29
+L3,muscle relaxants,1,log_cost_30d,0.754776,higher value -> lower risk,71
+L3,muscle relaxants,2,insurance,0.629224,highest: uninsured; lowest: public only,71
+L3,muscle relaxants,3,income,0.322661,highest: high income; lowest: poor,71
+L3,ophthalmic preparations,1,log_cost_30d,0.969442,higher value -> lower risk,262
+L3,ophthalmic preparations,2,insurance,0.5107,highest: uninsured; lowest: public only,262
+L3,ophthalmic preparations,3,income,0.271318,highest: high income; lowest: poor,262
+L3,proton pump inhibitors,1,log_cost_30d,0.747735,higher value -> lower risk,996
+L3,proton pump inhibitors,2,insurance,0.603103,highest: uninsured; lowest: public only,996
+L3,proton pump inhibitors,3,income,0.261878,highest: high income; lowest: poor,996
+L3,sex hormones,1,route,0.797054,highest: topical; lowest: other,464
+L3,sex hormones,2,log_cost_30d,0.731317,higher value -> lower risk,464
+L3,sex hormones,3,insurance,0.396613,highest: uninsured; lowest: public only,464
+L3,smoking cessation agents,1,log_cost_30d,0.671856,higher value -> lower risk,270
+L3,smoking cessation agents,2,insurance,0.617742,highest: uninsured; lowest: public only,270
+L3,smoking cessation agents,3,income,0.25737,highest: high income; lowest: poor,270
+L3,thyroid hormones,1,insurance,0.643272,highest: uninsured; lowest: public only,859
+L3,thyroid hormones,2,log_cost_30d,0.522812,higher value -> lower risk,859
+L3,thyroid hormones,3,income,0.236734,highest: high income; lowest: poor,859
+L3,urinary antispasmodics,1,log_cost_30d,1.38269,higher value -> lower risk,136
+L3,urinary antispasmodics,2,insurance,0.391881,highest: uninsured; lowest: public only,136
+L3,urinary antispasmodics,3,income,0.227283,highest: high income; lowest: poor,136
+L3,vasodilators,1,log_cost_30d,0.644296,higher value -> lower risk,72
+L3,vasodilators,2,insurance,0.51913,highest: uninsured; lowest: public only,72
+L3,vasodilators,3,income,0.308669,highest: high income; lowest: poor,72

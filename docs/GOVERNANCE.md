@@ -35,7 +35,9 @@ Quoted from the documentation of MEPS HC-254A (2024 Prescribed Medicines), secti
 - `data/` (or the `SAA_DATA_DIR` set in `.env`) is gitignored. Raw data is only downloaded by `saa ingest`.
 - Only **aggregated** tables leave the data directory. Each exported cell needs **≥ 11 unweighted MEPS persons**, and published survey-weighted estimates follow AHRQ reliability rules (unweighted n ≥ 100, relative standard error ≤ 30%).
 - Generated docs (`meps_variable_check.md`, `DATA_SOURCES.md`) hold file-level metadata only: variable names, row counts, reserved-code rates.
-- Notebook outputs are stripped before commit (Phase 2 adds the pre-commit hook).
+- **Export gate (Phase 3):** every table written outside the data directory goes through `saa.governance.write_csv`. That function refuses files without an `n_unweighted` column, any row under 11, and any person-identifier column. `uv run saa models check-exports` and the pytest `test_committed_exports_pass_gate` re-check every CSV in `docs/figures/` and `powerbi/data/`. Charts are drawn only from these gated tables; no per-person points such as SHAP beeswarms are plotted.
+- Trained models stay in `data/models/` (they were fit on MEPS persons) and are not committed.
+- Notebook outputs are stripped before commit (the pre-commit hook is still to come).
 - CMS prescriber data is public by NPI. Targeting outputs are still shown as a method demonstration, and the README doesn't single out named clinicians.
 
 ## Other sources' terms

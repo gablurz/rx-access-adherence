@@ -1,0 +1,190 @@
+group_by,group,month,still_filling,n_at_risk_unweighted,n_unweighted
+insurance,any private,3,0.788123,5949,7440
+insurance,any private,6,0.622088,4729,7440
+insurance,any private,9,0.562564,4276,7440
+insurance,any private,12,0.490689,3544,7440
+insurance,any private,15,0.451943,2777,7440
+insurance,any private,18,0.418713,1676,7440
+insurance,any private,21,0.415191,1006,7440
+insurance,public only,3,0.830526,5669,6791
+insurance,public only,6,0.668445,4620,6791
+insurance,public only,9,0.613482,4236,6791
+insurance,public only,12,0.527601,3522,6791
+insurance,public only,15,0.480621,2751,6791
+insurance,public only,18,0.421579,1710,6791
+insurance,public only,21,0.417917,1070,6791
+oop_band,$0,3,0.810044,4034,4938
+oop_band,$0,6,0.648636,3253,4938
+oop_band,$0,9,0.594619,2981,4938
+oop_band,$0,12,0.514109,2452,4938
+oop_band,$0,15,0.463774,1898,4938
+oop_band,$0,18,0.413041,1149,4938
+oop_band,$0,21,0.410677,725,4938
+oop_band,$0-10,3,0.815135,6125,7403
+oop_band,$0-10,6,0.651694,4972,7403
+oop_band,$0-10,9,0.591934,4513,7403
+oop_band,$0-10,12,0.512143,3784,7403
+oop_band,$0-10,15,0.475297,3024,7403
+oop_band,$0-10,18,0.431375,1855,7403
+oop_band,$0-10,21,0.426883,1145,7403
+oop_band,$10-40,3,0.759365,1230,1587
+oop_band,$10-40,6,0.586179,945,1587
+oop_band,$10-40,9,0.521535,854,1587
+oop_band,$10-40,12,0.455542,692,1587
+oop_band,$10-40,15,0.415567,506,1587
+oop_band,$10-40,18,0.383694,316,1587
+oop_band,$10-40,21,0.381375,166,1587
+oop_band,$40+,3,0.758593,473,625
+oop_band,$40+,6,0.571688,362,625
+oop_band,$40+,9,0.528119,326,625
+oop_band,$40+,12,0.463001,260,625
+oop_band,$40+,15,0.427174,196,625
+oop_band,$40+,18,0.407475,120,625
+oop_band,$40+,21,0.404522,70,625
+drug_class,angiotensin converting enzyme inhibitors,3,0.806207,452,545
+drug_class,angiotensin converting enzyme inhibitors,6,0.655575,367,545
+drug_class,angiotensin converting enzyme inhibitors,9,0.634343,352,545
+drug_class,angiotensin converting enzyme inhibitors,12,0.563329,299,545
+drug_class,angiotensin converting enzyme inhibitors,15,0.513248,254,545
+drug_class,angiotensin converting enzyme inhibitors,18,0.471601,172,545
+drug_class,angiotensin converting enzyme inhibitors,21,0.467308,109,545
+drug_class,angiotensin ii inhibitors,3,0.888008,465,520
+drug_class,angiotensin ii inhibitors,6,0.75674,395,520
+drug_class,angiotensin ii inhibitors,9,0.70733,368,520
+drug_class,angiotensin ii inhibitors,12,0.6155,317,520
+drug_class,angiotensin ii inhibitors,15,0.553033,240,520
+drug_class,angiotensin ii inhibitors,18,0.499614,157,520
+drug_class,angiotensin ii inhibitors,21,0.496209,98,520
+drug_class,"antiadrenergic agents, peripherally acting",3,0.781308,239,299
+drug_class,"antiadrenergic agents, peripherally acting",6,0.612009,192,299
+drug_class,"antiadrenergic agents, peripherally acting",9,0.577779,179,299
+drug_class,"antiadrenergic agents, peripherally acting",12,0.511208,153,299
+drug_class,"antiadrenergic agents, peripherally acting",15,0.443821,116,299
+drug_class,"antiadrenergic agents, peripherally acting",18,0.402627,66,299
+drug_class,"antiadrenergic agents, peripherally acting",21,0.395438,40,299
+drug_class,antiarrhythmic agents,3,0.72363,158,211
+drug_class,antiarrhythmic agents,6,0.505336,110,211
+drug_class,antiarrhythmic agents,9,0.490327,104,211
+drug_class,antiarrhythmic agents,12,0.435179,87,211
+drug_class,antiarrhythmic agents,15,0.427049,70,211
+drug_class,antiarrhythmic agents,18,0.405714,44,211
+drug_class,antiarrhythmic agents,21,0.405714,24,211
+drug_class,anticoagulants,3,0.774902,243,318
+drug_class,anticoagulants,6,0.60697,198,318
+drug_class,anticoagulants,9,0.563558,178,318
+drug_class,anticoagulants,12,0.492322,147,318
+drug_class,anticoagulants,15,0.468752,113,318
+drug_class,anticoagulants,18,0.43742,73,318
+drug_class,anticoagulants,21,0.43742,36,318
+drug_class,anticonvulsants,3,0.7148,592,808
+drug_class,anticonvulsants,6,0.53272,438,808
+drug_class,anticonvulsants,9,0.463921,386,808
+drug_class,anticonvulsants,12,0.403386,307,808
+drug_class,anticonvulsants,15,0.353767,235,808
+drug_class,anticonvulsants,18,0.322146,136,808
+drug_class,anticonvulsants,21,0.322146,79,808
+drug_class,antidepressants,3,0.761014,1081,1397
+drug_class,antidepressants,6,0.577064,854,1397
+drug_class,antidepressants,9,0.512189,759,1397
+drug_class,antidepressants,12,0.433049,607,1397
+drug_class,antidepressants,15,0.401916,471,1397
+drug_class,antidepressants,18,0.355752,249,1397
+drug_class,antidepressants,21,0.354059,141,1397
+drug_class,antidiabetic agents,3,0.859744,1437,1692
+drug_class,antidiabetic agents,6,0.730895,1209,1692
+drug_class,antidiabetic agents,9,0.672483,1108,1692
+drug_class,antidiabetic agents,12,0.582172,908,1692
+drug_class,antidiabetic agents,15,0.535416,685,1692
+drug_class,antidiabetic agents,18,0.499312,412,1692
+drug_class,antidiabetic agents,21,0.497794,239,1692
+drug_class,antihyperlipidemic agents,3,0.893735,1461,1623
+drug_class,antihyperlipidemic agents,6,0.759622,1245,1623
+drug_class,antihyperlipidemic agents,9,0.707515,1156,1623
+drug_class,antihyperlipidemic agents,12,0.620651,975,1623
+drug_class,antihyperlipidemic agents,15,0.576803,781,1623
+drug_class,antihyperlipidemic agents,18,0.529331,502,1623
+drug_class,antihyperlipidemic agents,21,0.519886,316,1623
+drug_class,antihypertensive combinations,3,0.863078,207,239
+drug_class,antihypertensive combinations,6,0.72775,173,239
+drug_class,antihypertensive combinations,9,0.633752,154,239
+drug_class,antihypertensive combinations,12,0.544726,131,239
+drug_class,antihypertensive combinations,15,0.507457,107,239
+drug_class,antihypertensive combinations,18,0.477256,74,239
+drug_class,antihypertensive combinations,21,0.477256,50,239
+drug_class,beta-adrenergic blocking agents,3,0.896692,597,666
+drug_class,beta-adrenergic blocking agents,6,0.780437,514,666
+drug_class,beta-adrenergic blocking agents,9,0.718292,475,666
+drug_class,beta-adrenergic blocking agents,12,0.642378,404,666
+drug_class,beta-adrenergic blocking agents,15,0.609591,326,666
+drug_class,beta-adrenergic blocking agents,18,0.544946,206,666
+drug_class,beta-adrenergic blocking agents,21,0.533514,137,666
+drug_class,bronchodilators,3,0.708846,295,383
+drug_class,bronchodilators,6,0.512723,208,383
+drug_class,bronchodilators,9,0.457076,188,383
+drug_class,bronchodilators,12,0.382698,154,383
+drug_class,bronchodilators,15,0.341706,109,383
+drug_class,bronchodilators,18,0.300131,70,383
+drug_class,bronchodilators,21,0.300131,39,383
+drug_class,calcium channel blocking agents,3,0.881883,534,601
+drug_class,calcium channel blocking agents,6,0.740472,451,601
+drug_class,calcium channel blocking agents,9,0.694393,417,601
+drug_class,calcium channel blocking agents,12,0.621494,336,601
+drug_class,calcium channel blocking agents,15,0.574053,273,601
+drug_class,calcium channel blocking agents,18,0.50356,163,601
+drug_class,calcium channel blocking agents,21,0.50356,108,601
+drug_class,cns stimulants,3,0.772149,201,253
+drug_class,cns stimulants,6,0.564952,151,253
+drug_class,cns stimulants,9,0.496137,136,253
+drug_class,cns stimulants,12,0.475517,115,253
+drug_class,cns stimulants,15,0.428373,82,253
+drug_class,cns stimulants,18,0.389493,43,253
+drug_class,cns stimulants,21,0.389493,23,253
+drug_class,diuretics,3,0.842316,682,815
+drug_class,diuretics,6,0.671157,541,815
+drug_class,diuretics,9,0.604044,484,815
+drug_class,diuretics,12,0.50411,398,815
+drug_class,diuretics,15,0.471215,309,815
+drug_class,diuretics,18,0.429487,196,815
+drug_class,diuretics,21,0.425512,127,815
+drug_class,leukotriene modifiers,3,0.764168,157,216
+drug_class,leukotriene modifiers,6,0.567708,122,216
+drug_class,leukotriene modifiers,9,0.485281,101,216
+drug_class,leukotriene modifiers,12,0.382584,83,216
+drug_class,leukotriene modifiers,15,0.339818,62,216
+drug_class,leukotriene modifiers,18,0.288,37,216
+drug_class,leukotriene modifiers,21,0.288,25,216
+drug_class,ophthalmic preparations,3,0.747922,214,276
+drug_class,ophthalmic preparations,6,0.620434,173,276
+drug_class,ophthalmic preparations,9,0.565146,158,276
+drug_class,ophthalmic preparations,12,0.52633,144,276
+drug_class,ophthalmic preparations,15,0.476952,111,276
+drug_class,ophthalmic preparations,18,0.45393,64,276
+drug_class,ophthalmic preparations,21,0.45393,29,276
+drug_class,proton pump inhibitors,3,0.736115,665,887
+drug_class,proton pump inhibitors,6,0.557944,510,887
+drug_class,proton pump inhibitors,9,0.481224,449,887
+drug_class,proton pump inhibitors,12,0.3987,366,887
+drug_class,proton pump inhibitors,15,0.364077,295,887
+drug_class,proton pump inhibitors,18,0.321891,177,887
+drug_class,proton pump inhibitors,21,0.317536,111,887
+drug_class,sex hormones,3,0.701132,334,484
+drug_class,sex hormones,6,0.444571,221,484
+drug_class,sex hormones,9,0.347234,173,484
+drug_class,sex hormones,12,0.29784,142,484
+drug_class,sex hormones,15,0.264481,102,484
+drug_class,sex hormones,18,0.235392,48,484
+drug_class,sex hormones,21,0.235392,25,484
+drug_class,smoking cessation agents,3,0.735812,149,200
+drug_class,smoking cessation agents,6,0.54315,116,200
+drug_class,smoking cessation agents,9,0.501459,105,200
+drug_class,smoking cessation agents,12,0.414193,81,200
+drug_class,smoking cessation agents,15,0.369267,65,200
+drug_class,smoking cessation agents,18,0.299701,33,200
+drug_class,smoking cessation agents,21,0.299701,17,200
+drug_class,thyroid hormones,3,0.933222,316,340
+drug_class,thyroid hormones,6,0.829187,286,340
+drug_class,thyroid hormones,9,0.797346,275,340
+drug_class,thyroid hormones,12,0.707021,239,340
+drug_class,thyroid hormones,15,0.663332,202,340
+drug_class,thyroid hormones,18,0.583314,142,340
+drug_class,thyroid hormones,21,0.580062,95,340

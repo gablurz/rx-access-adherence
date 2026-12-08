@@ -14,6 +14,7 @@ The pipeline layers are raw → bronze → silver → gold. The SQL behind each 
 | Table | Grain (unique key) | Track | Exportable |
 |---|---|---|---|
 | `person_drug_episodes` | MEPS panel × person × ingredient | A | **No** (person-level) |
+| `person_drug_adherence` | MEPS panel × person × ingredient (continuing users) | A | **No** (person-level) |
 | `person_drug_years` | MEPS data year × person × ingredient | A | **No** (person-level) |
 | `plan_drug_access` | SPUF release quarter × formulary × ingredient | B | Yes |
 | `formulary_quarter` | SPUF release quarter × formulary | B | Yes |
@@ -41,7 +42,21 @@ Each row is one person's use of one ingredient within one MEPS panel (rounds 1�
 | `age_baseline` … `health_baseline` | Round 1 / year 1 characteristics from the longitudinal file |
 | `longwt`, `varstr`, `varpsu`, `stra9624`, `psu9624` | 2-year weight, panel design variables, and pooled-variance strata/PSU |
 
-### `person_drug_years` (L2 adherence proxy, L3 cost burden)
+### `person_drug_adherence` (L2 adherence, primary since Phase 3)
+
+Continuing users of a chronic ingredient. The person was in scope for all 5 rounds, bought the ingredient in round 1 **and** round 5, made ≥ 3 fills, and has no missing days supplied. The window runs from round 1 start to round 5 end (about 24 months; 25–27 for panel 24).
+
+| Column | Meaning |
+|---|---|
+| `panel`, `dupersid`, `ingredient_key` | Key |
+| `n_fills`, `days_supplied`, `days_at_risk`, `any_days_imputed`, `any_ahrq_imputed_payment` | Fills over the window, and data-quality flags |
+| `dsr`, `low_adherence` | min(1, days supplied ÷ days in window); `low_adherence` = DSR < 0.8. An MPR-style proxy, not PDC |
+| `oop`, `total_paid`, `oop_share`, `oop_per_30d`, `cost_per_30d` | Panel totals. The per-30-day measures divide by days supplied, so they are **not** used as L2 features (PLAN §11) |
+| `any_branded`, `any_mail_order`, `any_medicare_paid`, `any_medicaid_paid`, `any_private_paid` | Product and payer flags |
+| `n_chronic_ingredients` | Chronic ingredients the person filled in the panel (polypharmacy) |
+| `age_baseline` … `health_baseline`, `longwt`, `varstr`, `varpsu`, `stra9624`, `psu9624` | Baseline characteristics and design variables, as in `person_drug_episodes` |
+
+### `person_drug_years` (annual adherence, descriptive; L3 cost burden)
 
 | Column | Meaning |
 |---|---|
