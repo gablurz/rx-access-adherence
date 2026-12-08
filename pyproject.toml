@@ -35,7 +35,13 @@ viz = ["matplotlib>=3.9", "umap-learn>=0.5", "streamlit>=1.39", "plotly>=5.24"]
 saa = "saa.cli:app"
 
 [dependency-groups]
-dev = ["ruff>=0.7", "pytest>=8.3", "mypy>=1.13"]
+dev = [
+    "ruff>=0.7",
+    "pytest>=8.3",
+    "mypy>=1.13",
+    "sqlglot>=30.39.0",
+    "pyyaml>=6.0.4",
+]
 
 [build-system]
 requires = ["hatchling"]
