@@ -232,6 +232,25 @@ def classes_run() -> None:
     typer.echo(f"wrote {report.REPORT}")
 
 
+causal_app = typer.Typer(help="Phase 4: causal estimates (affordability DML, PA access panel).")
+app.add_typer(causal_app, name="causal")
+
+
+@causal_app.command("run")
+def causal_run() -> None:
+    """Estimate OOP and PA effects with sensitivity checks; write docs/CAUSAL_RESULTS.md."""
+    from saa.causal import report
+
+    res = report.run()
+    s = res["summary"].iloc[0]
+    typer.echo(f"OOP: {s['pp_per_10']:+.2f} persistence points per +$10 "
+               f"({s['pp_ci_lo']:+.2f} to {s['pp_ci_hi']:+.2f})")  # fmt: skip
+    tw = res["twfe"].query("variant == 'primary' and term == 'pa_share'")
+    typer.echo(tw[["outcome", "pct_per_10pp_coef", "pct_per_10pp_ci_lo",
+                   "pct_per_10pp_ci_hi"]].round(2).to_string(index=False))  # fmt: skip
+    typer.echo(f"wrote {report.REPORT}")
+
+
 PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
@@ -244,6 +263,7 @@ def run_all() -> None:
     transform_all()
     models_run(label=None)
     classes_run()
+    causal_run()
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 
