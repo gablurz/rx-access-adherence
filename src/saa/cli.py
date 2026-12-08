@@ -304,6 +304,19 @@ def powerbi_export() -> None:
         typer.echo(f"{name:28s} {len(df):>8,d} rows")
 
 
+platforms_app = typer.Typer(help="Phase 8: Databricks / Snowflake deployment artifacts.")
+app.add_typer(platforms_app, name="platforms")
+
+
+@platforms_app.command("snowflake")
+def platforms_snowflake() -> None:
+    """Generate snowflake/02-04 DDL + load scripts and transpiled gold models."""
+    from saa.platforms import snowflake
+
+    for p in snowflake.write():
+        typer.echo(f"wrote {p.relative_to(config.REPO_ROOT).as_posix()}")
+
+
 PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
