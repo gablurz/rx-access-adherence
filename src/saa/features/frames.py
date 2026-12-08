@@ -257,7 +257,7 @@ def prepare(raw: pd.DataFrame, label: str, min_class_persons: int | None = None)
                          "start_month",
                          "last_fill_round_start_month", "last_fill_round_end_month",
                          "followup_end_month", "first_round", "last_round",
-                         "last_inscope_round", "index_oop_per_30d", "dsr")
+                         "last_inscope_round", "index_oop_per_30d", "dsr", "index_data_year")
              if c in df]  # fmt: skip
     return df[[c for c in df.columns if c in keep_cols or c in extra]].reset_index(drop=True)
 
