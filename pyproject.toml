@@ -28,7 +28,7 @@ models = [
     "mlflow>=2.16",
 ]
 causal = ["econml>=0.15"]
-optimize = ["pulp>=2.9"]
+optimize = ["pulp>=2.9", "highspy>=1.7"]
 viz = ["matplotlib>=3.9", "umap-learn>=0.5", "streamlit>=1.39", "plotly>=5.24"]
 
 [project.scripts]
