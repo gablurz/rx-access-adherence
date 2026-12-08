@@ -133,6 +133,24 @@ Built by `uv run saa causal run` (`src/saa/causal/`). The affordability files co
 
 The access panel itself (ingredient × state × year) is rebuilt in memory on every run and not stored.
 
+## Phase 5 prioritization exports
+
+Built by `uv run saa prioritize run` (`src/saa/optimize/`), from CMS data only. AFS = Σ weight × z-score of each component, with means and SDs from contract year 2024 (0 = the average formulary-drug pair in 2024; units = SD). *Barrier* = share of enrollees whose formulary requires PA or step therapy on every version of the drug. Patient counts are Part D beneficiary-drug pairs from 2024 prescriber data (suppressed counts under 11 taken as 5).
+
+| File | Grain | Contents |
+|---|---|---|
+| `docs/figures/p5_afs_weights.csv` | component | Reference mean and SD, PC1 loading, PCA and equal weights, PC1 variance share |
+| `docs/figures/p5_afs_class_year.csv` | drug class × contract year | Claims-weighted AFS (PCA and equal weight), barrier share, specialty claims share, number of ingredients |
+| `docs/figures/p5_afs_specialty_top.csv` | ingredient | The 25 highest-AFS specialty drugs (specialty tier for ≥ 50% of enrollees in 2024) |
+| `docs/figures/p5_afs_by_svi_decile.csv` | contract year × SVI decile | Enrollment-weighted county AFS (all drugs, specialty drugs) and specialty barrier share |
+| `docs/figures/p5_early_warning_ingredients.csv`, `_specialty.csv`, `_classes.csv`, `_states.csv` | ingredient / class / state | 2024 patients, barrier share in 2024 and 2026, patients newly facing and no longer facing a restriction, net change |
+| `docs/figures/p5_flagged_prescribers_by_specialty.csv` | prescriber specialty | Prescribers with ≥ 50 specialty claims, number flagged (top 10% by patients facing a barrier), patients. Counts only, no NPIs |
+| `docs/figures/p5_frm_scenarios.csv` | plan × headcount | Optimizer status, FRMs and visits used, prescribers and patients covered, barrier share, patients helped at 5/10/20% uplift, gain over the top-volume baseline, greedy lower bound |
+| `docs/figures/p5_frm_allocation_by_state.csv` | plan × state (100 FRMs) | FRMs and prescribers covered per state; states with < 11 covered prescribers folded into 'other states' |
+| `powerbi/data/afs_county.csv` | contract year (2024, 2026) × county | Part D enrollment, number of formularies, AFS (all, specialty), specialty barrier share, SVI, whole-county HPSA |
+
+Kept in the data directory only (`prioritize/`): ingredient × year and state × ingredient AFS tables, and the prescriber-level scores (by NPI).
+
 ## Silver tables (selected)
 
 | Table | Grain | Notes |

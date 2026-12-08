@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–4 complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–5 complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–4)
+## 11. Findings that change the plan (Phases 1–5)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -389,3 +389,8 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | Within-cell PA share barely moves (SD 0.06), and only ~100 ingredients have a clean ≥ 15-point jump | Low power for the PA design | Report TWFE plus a stacked event study and state what can and can't be ruled out. Primary panel uses all mapped ingredients; chronic-only is a sensitivity |
 | Plans added PA to GLP-1 agonists in 2024 as demand surged, and claims rise before PA is added in general | Reverse causality biases PA estimates toward zero | GLP-1 exclusion as a pre-specified sensitivity; event-study leads reported; the TWFE estimate is read as conservative |
 | Some ATC-fallback class labels are wrong (e.g. a biologic labelled 'antiadrenergic') | Class × year effects and event labels would use bad classes | Class labels only when `class_source` is meps, component or atc4; others are 'unclassified' |
+| The SPUF "any version" PA flag (`pa_any`) marks a generic as restricted when only one niche product is (e.g. duloxetine via Drizalma, trazodone ER) | Common generics looked like new PA targets in the early warning | Phase 5 uses `pa_all` / `st_all` / `ql_all` (every version restricted). Phases 3b and 4 still use `pa_any`; a rerun with `pa_all` is an open sensitivity check |
+| Step therapy is rare (0.7% of formulary-drug rows) and pharmacy-network breadth barely varies by drug | Neither loads on the first principal component of friction | PCA weights give them zero (negative loadings clipped); the equal-weight AFS keeps them |
+| Specialty AFS varies little across counties (SD 0.04) because national PDPs and large MA sponsors use one formulary everywhere | A geographic friction map says little | Phase 5 reports friction by drug and class; county values go to Power BI only for context |
+| Contract year 2019 has no CPSC enrollment | No enrollment-weighted AFS for 2019 | AFS covers contract years 2020–2026; 2024 is the reference year (the latest with prescriber data) |
+| PuLP 4 bundles no solver and dropped `LpVariable.dicts` / `LpStatus` | The CBC-based recipe fails | Variables created through `prob.add_variable`; HiGHS via `highspy` (the `optimize` extra). A unit test checks the MIP against brute force on small cases. The 0.01% optimality gap means patient totals can move by a few hundred between runs |

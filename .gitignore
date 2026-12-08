@@ -16,6 +16,7 @@ data/**
 # small-cell check (see docs/GOVERNANCE.md). Everything else in powerbi/data is ignored.
 powerbi/data/*
 !powerbi/data/.gitkeep
+!powerbi/data/afs_county.csv
 
 # --- Python
 __pycache__/

@@ -18,12 +18,12 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 4 (causal estimates) complete.** `uv run saa models run` trains and tests the person-level models ([docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md)), `uv run saa classes run` builds the drug-class profiles ([docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md)), and `uv run saa causal run` estimates the effects of out-of-pocket cost and prior authorization (about 2 minutes; [docs/CAUSAL_RESULTS.md](docs/CAUSAL_RESULTS.md)). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
+> **Status: Phase 5 (prioritization) complete.** `uv run saa models run` trains and tests the person-level models ([docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md)), `uv run saa classes run` builds the drug-class profiles ([docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md)), and `uv run saa causal run` estimates the effects of out-of-pocket cost and prior authorization (about 2 minutes; [docs/CAUSAL_RESULTS.md](docs/CAUSAL_RESULTS.md)), and `uv run saa prioritize run` scores access friction and plans field reimbursement manager (FRM) coverage (about 3 minutes; [docs/PRIORITIZATION.md](docs/PRIORITIZATION.md)). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
 
 ## Quick start
 
 ```bash
-uv sync --extra models --extra viz --extra causal   # Python 3.11+
+uv sync --extra models --extra viz --extra causal --extra optimize   # Python 3.11+
 uv run pytest
 uv run saa all     # full pipeline; works in PowerShell, bash and CI
 ```
@@ -77,6 +77,12 @@ Survival models, SHAP drivers and a cross-class comparison (pooled, per-class an
 - **Prior authorization goes with modestly fewer claims.** +10 points of enrollees facing PA means −1.6% claims (CI −3.9% to +0.7%). Excluding GLP-1 agonists, it is −2.2% (−3.8% to −0.6%), mostly through fewer prescribers.
 - **Plans add PA to drugs whose use is already rising.** Claims run 7–9% above controls two years before PA is added; the 2024 GLP-1 wave is the clearest case. That biases naive estimates toward zero.
 
+**Phase 5 prioritization** (`uv run saa prioritize run`). CMS data only. An Access Friction Score (AFS) per formulary × drug × year combines PA, step therapy, quantity limits, tier, cost share and pharmacy network, with PCA weights and an equal-weight version alongside. Contract-year 2026 formularies applied to 2024 prescribing give an early warning, and a mixed-integer program (PuLP + HiGHS) places FRMs. Results are in [docs/PRIORITIZATION.md](docs/PRIORITIZATION.md). Headlines:
+- **Friction is about the drug and the plan, not the place.** County-level specialty AFS barely varies (SD 0.04 vs about 1 across drugs) and is almost unrelated to SVI (Spearman +0.11).
+- **Restrictions are rising for 4.2 million patient-drug pairs from 2024 to 2026.** The increases concentrate in Beers-list drugs for older adults (alprazolam 1% → 33% of enrollees facing PA), the GLP-1 agonists (to 100%) and the RSV vaccine. 1.8 million pairs lose a restriction.
+- **Friction-aware FRM targeting beats top-volume targeting under the same headcount.** At 100 FRMs it reaches 13% more specialty patients facing PA or step therapy (808k vs 716k), +32% at 25 FRMs and +21% at 50. The gain disappears at 200 FRMs, when both plans cover nearly every high-friction prescriber. Capacity and uplift are stated assumptions.
+- **Phase 5 counts PA only when every version of a drug is restricted.** The "any version" flag used in Phases 3b and 4 makes generics such as duloxetine look restricted when only a niche product is.
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
@@ -87,4 +93,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [PRIORITIZATION](docs/PRIORITIZATION.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
