@@ -217,6 +217,21 @@ def models_check_exports() -> None:
     typer.echo("all exports pass")
 
 
+classes_app = typer.Typer(help="Phase 3b: drug-class profiles, correlations, archetypes.")
+app.add_typer(classes_app, name="classes")
+
+
+@classes_app.command("run")
+def classes_run() -> None:
+    """Build class profiles and class-level analyses; write docs/CLASS_PROFILES.md."""
+    from saa.classes import report
+
+    res = report.run()
+    cols = ["hypothesis", "variant", "estimate", "ci_lo", "ci_hi", "verdict"]
+    typer.echo(res["hyp"][cols].round(3).to_string(index=False))
+    typer.echo(f"wrote {report.REPORT}")
+
+
 PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
@@ -228,6 +243,7 @@ def run_all() -> None:
     ingest_all()
     transform_all()
     models_run(label=None)
+    classes_run()
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 
