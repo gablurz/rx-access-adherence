@@ -251,6 +251,22 @@ def causal_run() -> None:
     typer.echo(f"wrote {report.REPORT}")
 
 
+prioritize_app = typer.Typer(help="Phase 5: Access Friction Score, early warning, FRM deployment.")
+app.add_typer(prioritize_app, name="prioritize")
+
+
+@prioritize_app.command("run")
+def prioritize_run() -> None:
+    """Score friction, flag rising restrictions, optimize FRM coverage; write PRIORITIZATION.md."""
+    from saa.optimize import report
+
+    res = report.run()
+    sc = res["scenarios"]
+    typer.echo(sc[["plan", "headcount", "barrier_patients_covered", "gain_vs_baseline_pct"]]
+               .round(1).to_string(index=False))  # fmt: skip
+    typer.echo(f"wrote {report.REPORT}")
+
+
 PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
@@ -264,6 +280,7 @@ def run_all() -> None:
     models_run(label=None)
     classes_run()
     causal_run()
+    prioritize_run()
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 
