@@ -55,7 +55,7 @@ Logistic regression is within 0.01 AUROC for L1 and L2 and 0.04 below LightGBM f
 Full tables are in MONITORING.md section 1. On the L1 test panel:
 
 - **Ranking quality is similar across groups.** Group AUROCs run from 0.62 to 0.71, and every group's interval overlaps the overall one.
-- **Calibration is shifted for everyone in the same direction** (observed / expected 1.05–1.28 across groups with n ≥ 100). That is the panel drift below, not a group effect.
+- **Calibration is shifted for everyone in the same direction** (observed / expected 1.05–1.28 across groups with n ≥ 100), mostly the panel drift below. Hispanic patients (1.28) and the 'other' group (1.26) sit about 13% above even the shifted overall rate, so calibration by group must be rechecked after the overall recalibration.
 - **Who a list reaches depends strongly on age.** With one cut-off at the top 20% of risk, the list catches 71% of non-persistent 18–44-year-olds but 16% of those 65+, because younger starters really are at higher risk. The gap by insurance is 16 points (public-only lower) and by race/ethnicity up to 39 points (the 'other' group, n = 100, is lowest; Black patients 27% vs White 33%).
 - **Mitigation:** taking the top 20% within each age group cuts the TPR gap from 55 to 5 points and catches 31% instead of 33% of all events. Programs serving mostly Medicare-age patients should set capacity by age band or payer rather than use one global cut-off.
 - **L3:** the list catches 11% of high-burden public-only patients vs 53% of privately insured ones. This mostly reflects real need, but an assistance program should check that low-income Medicare patients are not crowded out.
@@ -69,7 +69,13 @@ These are unweighted numbers on one test panel, with wide intervals for small gr
 - **L3 drifts slowly downward** (observed / expected 0.92 in panel 29), possibly as the Part D redesign lowers what Medicare patients pay (panel 29 covers 2024, the first year without catastrophic-phase coinsurance). Watch it as 2025–2026 data arrive.
 - **Formulary design** (CMS, used by the Phase 5 Access Friction Score) changes at each contract year. Estimated OOP per 30 days has shifted enough since 2024 (PSI 0.12) that the friction score is due for re-basing.
 
-Triggers and actions are listed in MONITORING.md: score PSI > 0.10, any feature PSI > 0.25, observed / expected outside 0.85–1.15, subgroup observed / expected outside 0.80–1.25, subgroup TPR gap > 20 points at the operating cut-off, AUROC below the training CV interval. **On the current run three triggers fire:** L1 calibration, the L1 age TPR gap, and the friction-score re-base.
+Triggers and actions are listed in MONITORING.md: score PSI > 0.10, any feature PSI > 0.25, observed / expected outside 0.90–1.10, subgroup observed / expected outside 0.80–1.25, subgroup TPR gap > 20 points at the operating cut-off, AUROC below the training CV interval. **On the current run these fire:**
+
+- L1 calibration overall (1.13), and for Hispanic patients (1.28) and the 'other' race/ethnicity group (1.26).
+- TPR gaps above 20 points for all three models by age (65+ lowest), for L1 by race/ethnicity, for L2 by region, and for L3 by income and insurance. The L3 gaps mostly reflect real differences in need (see above).
+- The friction-score re-base (estimated-OOP PSI 0.12 vs 2024).
+
+The full list is generated in MONITORING.md.
 
 ## Limitations
 

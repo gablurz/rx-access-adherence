@@ -22,7 +22,7 @@ import pandas as pd  # noqa: E402
 from saa import config, governance  # noqa: E402
 from saa.features import frames  # noqa: E402
 from saa.models.report import GRID, INK, INK2, SERIES, _md, _save, _style  # noqa: E402
-from saa.monitoring import drift, fairness, tracking  # noqa: E402
+from saa.monitoring import drift, fairness, tracking, triggers  # noqa: E402
 from saa.monitoring import formulary_drift as fd  # noqa: E402
 
 log = logging.getLogger(__name__)
@@ -208,6 +208,7 @@ def write_report(o: dict[str, Any], logged: bool) -> Path:
         "group")["tpr"]  # fmt: skip
     cal_l3 = cal[cal["label"] == "L3"].set_index("panel")["obs_exp"]
     trend = o["trend"]
+    fired = triggers.fired(mon.set_index("label"), audit, o["gaps"], fq_afs["psi_vs_afs_ref"])
     t0, t1 = trend.iloc[0], trend.iloc[-1]
 
     parts = [
@@ -313,20 +314,10 @@ def write_report(o: dict[str, Any], logged: bool) -> Path:
          "sqlite:///<SAA_DATA_DIR>/mlflow/mlflow.db`."
          if logged else "MLflow logging was skipped for this run (`--no-mlflow`)."), "",
         "## Monitoring triggers", "",
-        "| Check | Trigger | Action |",
-        "|---|---|---|",
-        "| Risk-score PSI (new cohort vs training) | > 0.10 | Investigate inputs |",
-        "| Any input feature PSI | > 0.25 | Review the feature pipeline; retrain if real |",
-        "| Observed / expected, overall | outside 0.85-1.15 | Recalibrate (intercept), then retrain |",  # noqa: E501
-        "| Test AUROC | below the training CV lower bound | Retrain or retire |",
-        "| Subgroup observed / expected | outside 0.80-1.25 for a group with n >= 100 | Recalibrate by group or add the cause as a feature |",  # noqa: E501
-        "| Subgroup TPR gap at the operating cut-off | > 20 points | Use group capacity / quotas; document the choice |",  # noqa: E501
-        "| Formulary PSI vs the AFS reference year | > 0.10 | Re-base the Access Friction Score |",
-        "",
-        f"On this run: L1's observed / expected of {mon.set_index('label').loc['L1', 'test_obs_exp']:.2f} "  # noqa: E501
-        "trips the recalibration trigger, the L1 age TPR gap trips the capacity trigger, and "
-        "the OOP shift since 2024 trips the friction-score re-base trigger. "
-        "All three are noted in the model card.", "",
+        *triggers.TABLE, "",
+        "The AUROC trigger is checked by hand against MODEL_RESULTS.md. Triggers that fire on "
+        "this run:", "",
+        *[f"- {t}" for t in fired], "",
     ]  # fmt: skip
     REPORT.write_text("\n".join(parts), encoding="utf-8")
     return REPORT

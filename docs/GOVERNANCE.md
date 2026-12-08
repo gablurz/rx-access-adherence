@@ -38,6 +38,7 @@ Quoted from the documentation of MEPS HC-254A (2024 Prescribed Medicines), secti
 - **Export gate (Phase 3):** every table written outside the data directory goes through `saa.governance.write_csv`. That function refuses files without an `n_unweighted` column, any row under 11, and any person-identifier column. `uv run saa models check-exports` and the pytest `test_committed_exports_pass_gate` re-check every CSV in `docs/figures/` and `powerbi/data/`. Charts are drawn only from these gated tables; no per-person points such as SHAP beeswarms are plotted.
 - **Class-level linkage (Phase 3b):** MEPS class estimates (`saa.classes.meps_profile`) and Part D class aggregates (`saa.classes.cms_profile`) are computed in separate modules. A unit test scans both: the CMS module may not reference MEPS tables or person IDs, and the MEPS module may not reference CMS tables. The two meet only as one row per drug class. Published MEPS cells follow the AHRQ reliability rule; less reliable cells (n ≥ 100, RSE > 30%) are used only as inputs to class-level correlations and are blank in published tables.
 - **Phase 4:** the affordability model (`saa.causal.affordability`) reads only MEPS frames, and the PA panel (`saa.causal.access_panel`) only CMS tables. A unit test scans both modules for cross-references. Phase 4 exports are effect estimates, not person- or prescriber-level rows. Event lists name drugs, never prescribers.
+- **Phase 7:** `powerbi/data` and the Streamlit app hold only gated aggregates; pytest re-checks every CSV there. MEPS and CMS tables are separate files that share only the drug-class key. The app reads nothing from the data directory.
 - **Phase 5:** the `saa.optimize` modules read only CMS tables; a unit test scans them for MEPS tables, person IDs and feature frames. Prescriber-level scores and the optimizer's prescriber selections stay in the data directory. Exports are counts by specialty or state (states with fewer than 11 covered prescribers are folded together), so no NPI or clinician name is committed.
 - Trained models stay in `data/models/` (they were fit on MEPS persons) and are not committed.
 - Notebook outputs are stripped before commit (the pre-commit hook is still to come).
@@ -75,7 +76,13 @@ How a patient-services team would run these models. The repo implements the chec
 
 ### Current status (2026-12-08)
 
-Three monitoring triggers fire (MONITORING.md): L1 calibration (observed / expected 1.13), the L1 age gap in reach (TPR 16% for 65+ vs 71% for 18–44), and the Access Friction Score re-base (estimated-OOP PSI 0.12 vs 2024). None of the models would go live before L1 is recalibrated and capacity is set by age.
+Several monitoring triggers fire (full list in MONITORING.md):
+
+- L1 calibration: observed / expected 1.13 overall and about 1.27 for Hispanic patients and the 'other' group.
+- Reach gaps of more than 20 points by age for all three models: TPR 16% for 65+ vs 71% for 18–44 on L1.
+- The Access Friction Score re-base: estimated-OOP PSI 0.12 vs 2024.
+
+None of the models would go live before L1 is recalibrated (overall, then checked by group) and capacity is set by age.
 
 ### Data handling for models
 

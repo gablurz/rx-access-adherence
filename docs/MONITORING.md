@@ -208,10 +208,22 @@ Each model is logged to a local MLflow store (SQLite, in the data directory): pa
 |---|---|---|
 | Risk-score PSI (new cohort vs training) | > 0.10 | Investigate inputs |
 | Any input feature PSI | > 0.25 | Review the feature pipeline; retrain if real |
-| Observed / expected, overall | outside 0.85-1.15 | Recalibrate (intercept), then retrain |
+| Observed / expected, overall | outside 0.90-1.10 | Recalibrate (intercept), then retrain |
 | Test AUROC | below the training CV lower bound | Retrain or retire |
 | Subgroup observed / expected | outside 0.80-1.25 for a group with n >= 100 | Recalibrate by group or add the cause as a feature |
 | Subgroup TPR gap at the operating cut-off | > 20 points | Use group capacity / quotas; document the choice |
 | Formulary PSI vs the AFS reference year | > 0.10 | Re-base the Access Friction Score |
 
-On this run: L1's observed / expected of 1.13 trips the recalibration trigger, the L1 age TPR gap trips the capacity trigger, and the OOP shift since 2024 trips the friction-score re-base trigger. All three are noted in the model card.
+The AUROC trigger is checked by hand against MODEL_RESULTS.md. Triggers that fire on this run:
+
+- L1: observed / expected 1.13 (recalibrate)
+- L1: observed / expected 1.28 for race = hispanic (n = 512)
+- L1: observed / expected 1.26 for race = other (n = 100)
+- L1: TPR gap of 55 points by age band (lowest: 65+)
+- L1: TPR gap of 39 points by race (lowest: other)
+- L2: TPR gap of 32 points by age band (lowest: 65+)
+- L2: TPR gap of 21 points by region (lowest: northeast)
+- L3: TPR gap of 36 points by age band (lowest: 65+)
+- L3: TPR gap of 29 points by income (lowest: poor)
+- L3: TPR gap of 86 points by insurance (lowest: public only)
+- Formulary: est_oop_30d PSI 0.12 vs contract year 2024 (re-base the AFS)
