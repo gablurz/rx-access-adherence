@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–5 complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–6 complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–5)
+## 11. Findings that change the plan (Phases 1–6)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -394,3 +394,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | Specialty AFS varies little across counties (SD 0.04) because national PDPs and large MA sponsors use one formulary everywhere | A geographic friction map says little | Phase 5 reports friction by drug and class; county values go to Power BI only for context |
 | Contract year 2019 has no CPSC enrollment | No enrollment-weighted AFS for 2019 | AFS covers contract years 2020–2026; 2024 is the reference year (the latest with prescriber data) |
 | PuLP 4 bundles no solver and dropped `LpVariable.dicts` / `LpStatus` | The CBC-based recipe fails | Variables created through `prob.add_variable`; HiGHS via `highspy` (the `optimize` extra). A unit test checks the MIP against brute force on small cases. The 0.01% optimality gap means patient totals can move by a few hundred between runs |
+| L1 under-predicts non-persistence in the test panel (observed / expected 1.13) while input PSI stays below 0.05 | Concept drift that input monitoring can't see | Monitoring tracks observed / expected by panel and by group, not only PSI; L1 recalibration is a precondition for use (MODEL_CARD) |
+| A single top-20% cut-off on L1 catches 71% of non-persistent 18–44-year-olds and 16% of those 65+ | Outreach would skip the Medicare-age core of most hub populations | Within-group capacity reported as the mitigation (TPR gap 55 → 5 points for 2 points fewer events caught); made a governance rule |
+| MLflow 3 serializes sklearn models with skops and rejects `numpy.dtype` as untrusted | Logging the logistic pipeline failed | `skops_trusted_types=["numpy.dtype"]`; tracking uses a SQLite store in the data directory |
+| Estimated OOP per 30 days has a PSI of 0.12 vs contract year 2024 by 2026 | The Phase 5 AFS (z-scored on 2024) is drifting | Re-base trigger in MONITORING.md; re-basing left for when 2025 prescriber data arrive |

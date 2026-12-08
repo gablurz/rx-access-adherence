@@ -18,7 +18,17 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 5 (prioritization) complete.** `uv run saa models run` trains and tests the person-level models ([docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md)), `uv run saa classes run` builds the drug-class profiles ([docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md)), and `uv run saa causal run` estimates the effects of out-of-pocket cost and prior authorization (about 2 minutes; [docs/CAUSAL_RESULTS.md](docs/CAUSAL_RESULTS.md)), and `uv run saa prioritize run` scores access friction and plans field reimbursement manager (FRM) coverage (about 3 minutes; [docs/PRIORITIZATION.md](docs/PRIORITIZATION.md)). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
+> **Status: Phase 6 (monitoring and governance) complete.** The pipeline (Phase 2) runs with `uv run saa transform all`. Each analysis phase has one command:
+>
+> | Command | Does | Report |
+> |---|---|---|
+> | `uv run saa models run` | Trains and tests the person-level models | [MODEL_RESULTS](docs/MODEL_RESULTS.md) |
+> | `uv run saa classes run` | Builds the drug-class profiles | [CLASS_PROFILES](docs/CLASS_PROFILES.md) |
+> | `uv run saa causal run` | Estimates the effects of out-of-pocket cost and prior authorization (about 2 min) | [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) |
+> | `uv run saa prioritize run` | Scores access friction and plans field reimbursement manager (FRM) coverage (about 3 min) | [PRIORITIZATION](docs/PRIORITIZATION.md) |
+> | `uv run saa monitor run` | Audits the models by subgroup, checks drift, logs to a local MLflow registry (about 1 min) | [MONITORING](docs/MONITORING.md), [MODEL_CARD](docs/MODEL_CARD.md) |
+>
+> See also [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md), [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) and [PLAN](docs/PLAN.md).
 
 ## Quick start
 
@@ -83,6 +93,11 @@ Survival models, SHAP drivers and a cross-class comparison (pooled, per-class an
 - **Friction-aware FRM targeting beats top-volume targeting under the same headcount.** At 100 FRMs it reaches 13% more specialty patients facing PA or step therapy (808k vs 716k), +32% at 25 FRMs and +21% at 50. The gain disappears at 200 FRMs, when both plans cover nearly every high-friction prescriber. Capacity and uplift are stated assumptions.
 - **Phase 5 counts PA only when every version of a drug is restricted.** The "any version" flag used in Phases 3b and 4 makes generics such as duloxetine look restricted when only a niche product is.
 
+**Phase 6 monitoring and governance** (`uv run saa monitor run`). A subgroup audit of each model on the test panel, PSI drift across MEPS panels and SPUF quarters, and MLflow tracking (local SQLite store and registry, kept in the data directory). Results are in [docs/MONITORING.md](docs/MONITORING.md); the [model card](docs/MODEL_CARD.md) and [governance rules](docs/GOVERNANCE.md) are complete. Headlines:
+- **The L1 model ranks equally well across groups** (AUROC 0.62–0.71, all intervals overlapping), **but one risk cut-off reaches groups very unevenly.** A top-20% outreach list catches 71% of non-persistent 18–44-year-olds and 16% of those 65+. Setting capacity by age band cuts that gap from 55 to 5 points and catches 31% instead of 33% of events.
+- **Inputs don't drift; outcomes do.** No feature has a PSI above 0.05 between training and test panels, yet L1 under-predicts non-persistence in the test panel by 13%. Input monitoring alone would miss this; L1 needs recalibration before any use.
+- **Formulary restrictions creep up every contract year:** PA on every version from 22.8% to 28.1% of enrollee-drug pairs (2019Q4 to 2026Q3), quantity limits from 28.6% to 39.2%. Estimated OOP has shifted enough since 2024 (PSI 0.12) that the Phase 5 friction score is due for re-basing.
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
@@ -93,4 +108,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [PRIORITIZATION](docs/PRIORITIZATION.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [PRIORITIZATION](docs/PRIORITIZATION.md) · [MONITORING](docs/MONITORING.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)

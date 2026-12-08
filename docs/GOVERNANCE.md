@@ -1,6 +1,6 @@
 # Governance
 
-Phase 6 expands this for model governance in a patient-services setting. This version covers data use.
+Data use (MEPS DUA and repo data rules) and model governance for a patient-services setting. The model card is [MODEL_CARD.md](MODEL_CARD.md); monitoring results are in [MONITORING.md](MONITORING.md).
 
 ## MEPS data use agreement (verbatim)
 
@@ -49,6 +49,36 @@ Quoted from the documentation of MEPS HC-254A (2024 Prescribed Medicines), secti
 - **CDC/ATSDR SVI** and **HRSA** data: public.
 - **NLM RxNorm/RxNav:** API use without a UMLS license. Phase 2 uses only no-license content.
 
-## Model use (Phase 6 expands)
+## Model governance
 
-Models prioritize *who to offer help to first*. They are never used to deny or restrict access to support.
+How a patient-services team would run these models. The repo implements the checks; the roles are what a real program would add.
+
+### Use rules
+
+- **Prioritize, never deny.** Scores order outreach (calls, adherence support, benefits checks). They are never used to refuse, delay or reduce copay assistance, free drug, hub services or any benefit. A low score means "not first in the queue".
+- **Human in the loop.** A case manager or FRM decides what to do with each flagged patient or prescriber; nothing is automated end to end.
+- **No protected attributes as inputs.** Race/ethnicity is excluded and audited (MODEL_CARD.md). Adding any input that proxies for it needs a fairness review first.
+- **Capacity by group where reach is uneven.** If one global cut-off leaves a group's TPR more than 20 points below the best-served group (currently age 65+ for L1), set capacity or quotas by that group and record the choice.
+- **Explainable contact.** Staff can say why a patient was contacted, using drivers from MODEL_RESULTS.md, not a raw score. Patients can opt out.
+- **Prescriber targeting is a method demonstration.** Prescriber scores (Phase 5) stay in the data directory; exports are counts by specialty or state, and no clinician is named.
+
+### Lifecycle
+
+| Stage | Control in this repo | What a real program adds |
+|---|---|---|
+| Build | Grouped CV, temporal holdout, sensitivity runs (`saa models run`) | Training on the program's own hub / SP data |
+| Validate | Test-panel metrics, calibration, subgroup audit (`saa monitor run`) | Independent review by someone who didn't build the model |
+| Register | Local MLflow registry (`saa-L1/L2/L3-lightgbm`) with parameters, metrics, audit tables and tags for intended use | Shared registry with approval stages and sign-off |
+| Monitor | PSI on inputs and score, observed / expected by panel and by group, formulary drift (MONITORING.md triggers) | Monthly outcome feeds, alerting, dashboards |
+| Change | Any retrain reruns the audit; the model card is updated with the new numbers | Change-control ticket and approval |
+| Retire | Retire if AUROC falls below the training CV interval and recalibration doesn't fix it | Documented decommissioning |
+
+### Current status (2026-12-08)
+
+Three monitoring triggers fire (MONITORING.md): L1 calibration (observed / expected 1.13), the L1 age gap in reach (TPR 16% for 65+ vs 71% for 18–44), and the Access Friction Score re-base (estimated-OOP PSI 0.12 vs 2024). None of the models would go live before L1 is recalibrated and capacity is set by age.
+
+### Data handling for models
+
+- Trained models, the MLflow store (SQLite and artifacts) and prescriber-level scores stay in the data directory. They were fit on MEPS persons or are keyed by NPI, so they are never committed or pushed to a shared server.
+- The Phase 6 modules keep the DUA split: `saa.monitoring.fairness` and `saa.monitoring.drift` read only MEPS frames; `saa.monitoring.formulary_drift` reads only CMS tables. A unit test checks this.
+- Subgroup metrics are exported only for groups with ≥ 11 rows, and AUROC only for groups with ≥ 100 rows and ≥ 20 events and non-events.

@@ -151,6 +151,20 @@ Built by `uv run saa prioritize run` (`src/saa/optimize/`), from CMS data only. 
 
 Kept in the data directory only (`prioritize/`): ingredient × year and state × ingredient AFS tables, and the prescriber-level scores (by NPI).
 
+## Phase 6 monitoring exports
+
+Built by `uv run saa monitor run` (`src/saa/monitoring/`). Model metrics come from MEPS alone and are unweighted, on the test panel; formulary drift comes from CMS alone. PSI bands: < 0.10 stable, 0.10–0.25 moderate, > 0.25 major.
+
+| File (`docs/figures/`) | Grain | Contents |
+|---|---|---|
+| `p6_fairness_subgroups.csv` | label × dimension × group | n, events, base rate, mean risk, observed / expected, AUROC with person-bootstrap CI (n ≥ 100 only), flagged share, TPR, FPR, PPV and reach vs need at a top-20% cut-off |
+| `p6_fairness_gaps.csv` | label × dimension | Largest between-group gap in AUROC, observed / expected, TPR and reach vs need (groups with n ≥ 100), and the lowest group |
+| `p6_fairness_quota.csv` | label × dimension × rule | Global cut-off vs within-group top 20%: events caught and TPR range |
+| `p6_drift_meps_panels.csv` | label × panel × feature | PSI of each model input and the risk score vs the pooled training panels |
+| `p6_calibration_by_panel.csv` | label × panel | Observed and predicted event rate and their ratio |
+| `p6_drift_formulary.csv` | SPUF release quarter × feature | Enrollment-weighted PSI vs 2019Q4, vs the previous quarter and vs 2024Q3 (the AFS reference) |
+| `p6_formulary_trend.csv` | SPUF release quarter | Enrollment-weighted share of enrollee-drug pairs with PA / ST / QL on every version and with lowest tier ≥ 4 |
+
 ## Silver tables (selected)
 
 | Table | Grain | Notes |
