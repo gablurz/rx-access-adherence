@@ -67,5 +67,6 @@ strict = true
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["pyarrow", "pyarrow.*", "pyreadstat", "inflate64", "pandas", "pandas.*"]
+module = ["pyarrow", "pyarrow.*", "pyreadstat", "inflate64", "pandas", "pandas.*", "sklearn.*",
+          "statsmodels.*", "scipy.*", "lifelines.*", "joblib"]
 ignore_missing_imports = true

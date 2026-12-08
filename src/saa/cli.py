@@ -186,7 +186,38 @@ def transform_all(offline: bool = False) -> None:
 
 
 # --------------------------------------------------------------------------- pipeline
-PIPELINE_STAGES: tuple[str, ...] = ("features", "models", "report")
+models_app = typer.Typer(help="Phase 3: person-level models, survival, cross-class comparison.")
+app.add_typer(models_app, name="models")
+
+
+@models_app.command("run")
+def models_run(
+    label: Annotated[list[str] | None, typer.Option("--label", "-l", help="L1, L2, L3")] = None,
+    n_boot: int = 200,
+) -> None:
+    """Train and evaluate the models; write gated aggregates and docs/MODEL_RESULTS.md."""
+    from saa.models import report
+
+    res = report.run(label or report.LABELS, n_boot=n_boot)
+    cols = ["label", "model", "split", "n", "auroc", "auprc", "cal_slope", "lift_top10"]
+    typer.echo(res["metrics"][cols].round(3).to_string(index=False))
+    typer.echo(f"wrote {report.REPORT}")
+
+
+@models_app.command("check-exports")
+def models_check_exports() -> None:
+    """Re-check every exported CSV against the small-cell / no-identifier rule."""
+    from saa import governance
+
+    bad = governance.check_exports()
+    for f, probs in bad.items():
+        typer.echo(f"FAIL {f}: {'; '.join(probs)}")
+    if bad:
+        raise typer.Exit(1)
+    typer.echo("all exports pass")
+
+
+PIPELINE_STAGES: tuple[str, ...] = ("report",)
 
 
 @app.command(name="all")
@@ -196,6 +227,7 @@ def run_all() -> None:
     typer.echo(f"data dir: {config.DATA_DIR}")
     ingest_all()
     transform_all()
+    models_run(label=None)
     for stage in PIPELINE_STAGES:
         typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
 
