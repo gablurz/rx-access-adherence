@@ -18,12 +18,12 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 3b (drug-class profiles) complete.** `uv run saa models run` trains and tests the person-level models (about 3 minutes; [docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md)), and `uv run saa classes run` builds the drug-class profiles, correlations and archetypes (about 1 minute; [docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md)). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
+> **Status: Phase 4 (causal estimates) complete.** `uv run saa models run` trains and tests the person-level models ([docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md)), `uv run saa classes run` builds the drug-class profiles ([docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md)), and `uv run saa causal run` estimates the effects of out-of-pocket cost and prior authorization (about 2 minutes; [docs/CAUSAL_RESULTS.md](docs/CAUSAL_RESULTS.md)). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
 
 ## Quick start
 
 ```bash
-uv sync --extra models --extra viz   # Python 3.11+
+uv sync --extra models --extra viz --extra causal   # Python 3.11+
 uv run pytest
 uv run saa all     # full pipeline; works in PowerShell, bash and CI
 ```
@@ -70,6 +70,13 @@ Survival models, SHAP drivers and a cross-class comparison (pooled, per-class an
 - **Two archetypes, not many.** Generic maintenance classes form one group. Branded, high-tier classes (anticoagulants, antidiabetics, antipsychotics, bronchodilators, CNS stimulants, sex hormones) form the other. The grouping is the same with or without counting switches as persistence.
 - **Low adherence follows the person.** A person who under-fills one drug tends to under-fill the others (within-person correlation 0.42). That argues for person-level, not drug-level, adherence support, though a household reporting habit could produce the same pattern.
 
+**Phase 4 causal estimates** (`uv run saa causal run`). Two analyses that never share data. Affordability uses double machine learning on MEPS new starts, with drug price, payer and fill length held fixed. Access uses a Part D panel of drug × state × year, 2019–2024, analysed with fixed effects and an event study. Results are in [docs/CAUSAL_RESULTS.md](docs/CAUSAL_RESULTS.md). These are estimates under stated assumptions, with sensitivity bounds. Headlines:
+- **OOP cost has a small average effect on persistence once drug price is held fixed.** +$10 per 30 days costs +0.7 persistence points (CI −0.7 to +2.1). About two-thirds of the Phase 3 association came from price, payer and fill length, not from what the patient pays. Placebos are null.
+- **Copay support pays off where patients actually pay a lot.** Capping OOP at $10 per 30 days would keep about 42 more anticoagulant starters per 1,000 on therapy (CI 10–73), because 64% of them pay more than $10. In most generic classes few patients pay that much, so a cap changes little.
+- **Classes don't differ detectably in cost sensitivity.** Neither the class-equality test nor the causal-forest calibration finds heterogeneity beyond noise.
+- **Prior authorization goes with modestly fewer claims.** +10 points of enrollees facing PA means −1.6% claims (CI −3.9% to +0.7%). Excluding GLP-1 agonists, it is −2.2% (−3.8% to −0.6%), mostly through fewer prescribers.
+- **Plans add PA to drugs whose use is already rising.** Claims run 7–9% above controls two years before PA is added; the 2024 GLP-1 wave is the clearest case. That biases naive estimates toward zero.
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
@@ -80,4 +87,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [CAUSAL_RESULTS](docs/CAUSAL_RESULTS.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)

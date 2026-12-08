@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–3b complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–4 complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–3b)
+## 11. Findings that change the plan (Phases 1–4)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -382,3 +382,10 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | SPUF PA flags include Part B-vs-D determination PAs (e.g. nebulizer solutions) | Class PA shares overstate clinical PA for some classes (bronchodilators) | Noted in CLASS_PROFILES; H2 also reported for PA and ST separately and with unweighted CMS metrics |
 | H3's symptomatic/asymptomatic class grouping was written after Phase 3 class slopes were visible | Risk of fitting the grouping to the result | Grouping set on clinical grounds only, stored in `src/saa/reference/class_symptom.csv` with that note; H3 was not supported |
 | Only some CCSR category names could be verified in AHRQ's DXCCSR guide | Unverified names would be guesses | `src/saa/reference/ccsr_names.csv` holds only names confirmed in the guide; other categories show as bare codes |
+| Holding drug cost per 30 days, fill length and payer fixed removes about two-thirds of the Phase 3 OOP–persistence association | The H1 estimate mixed benefit-design OOP with drug price and payer mix | Phase 4's DML treatment is benefit-design OOP given price (the variation copay support changes). Report shows both, with the Phase 3 control set as a bridge row |
+| EconML 0.17's `CausalForestDML` crashed intermittently (access violation) with parallel tree building on Windows | Forest unusable with defaults | Forest runs with `n_jobs=1` and sklearn nuisances. DML point estimates and SEs use our own cross-fitting (LightGBM, folds grouped by person) and a person-clustered final stage, because EconML's SEs aren't clustered |
+| Forest heterogeneity in-sample looked strong (calibration slope ≫ 1) | In-sample CATEs overfit | Calibration uses 2-fold out-of-fold forest effects: slope ≈ 0, so no heterogeneity beyond noise. 'Who gains from copay support' is driven by how much patients pay, not by different slopes |
+| SPUF formulary IDs change every contract year, and there's no CPSC file before February 2020 | Can't carry 2020 enrollment weights back to 2019 by formulary | Contract year 2019 borrows February 2020 enrollment by contract-plan (plan IDs persist) |
+| Within-cell PA share barely moves (SD 0.06), and only ~100 ingredients have a clean ≥ 15-point jump | Low power for the PA design | Report TWFE plus a stacked event study and state what can and can't be ruled out. Primary panel uses all mapped ingredients; chronic-only is a sensitivity |
+| Plans added PA to GLP-1 agonists in 2024 as demand surged, and claims rise before PA is added in general | Reverse causality biases PA estimates toward zero | GLP-1 exclusion as a pre-specified sensitivity; event-study leads reported; the TWFE estimate is read as conservative |
+| Some ATC-fallback class labels are wrong (e.g. a biologic labelled 'antiadrenergic') | Class × year effects and event labels would use bad classes | Class labels only when `class_source` is meps, component or atc4; others are 'unclassified' |

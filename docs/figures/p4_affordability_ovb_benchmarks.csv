@@ -1,0 +1,4 @@
+benchmark,cy2,cd2,theta_without,bias_bound_1x,n_unweighted
+"income, insurance and payer",0,0.375407,0.009009,0,8228
+"health, conditions and polypharmacy",0.00227336,0,0.00593998,0,8228
+drug cost and brand,0,0.225482,0.00519,0,8228

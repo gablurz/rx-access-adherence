@@ -115,6 +115,24 @@ Built by `uv run saa classes run` (`src/saa/classes/`). MEPS and CMS aggregates 
 | `p3b_within_person_{summary,pairs}.csv` | summary / class pair | Exchangeable correlation; phi for common class pairs |
 | `p3b_sensitivity_2020.csv` | metric | Rank agreement of class estimates with and without 2020 |
 
+## Phase 4 causal exports
+
+Built by `uv run saa causal run` (`src/saa/causal/`). The affordability files come from MEPS alone; the access files from CMS alone.
+
+| File (`docs/figures/`) | Grain | Contents |
+|---|---|---|
+| `p4_affordability_summary.csv` | one row | DML average effect (theta per log unit, persistence points per +$10), robustness values, forest summary and calibration test, class-equality test |
+| `p4_affordability_by_group.csv` | dimension (class / insurance / income / age band) × group | Group effect, points per +$10, median OOP, share above $10, copay-cap scenario (kept per 1,000) with interval, BH q |
+| `p4_affordability_sensitivity.csv` | variant | Excluding 2020, no imputed days, positivity trims, Phase 3 control set, survey-weighted, two placebos |
+| `p4_affordability_ovb.csv`, `p4_affordability_ovb_benchmarks.csv` | confounder strength / benchmark | Omitted-variable bias bounds and bias-adjusted CIs; benchmark strengths (cy2, cd2) |
+| `p4_affordability_forest_by_class.csv` | class | Mean and SD of causal-forest effects next to the DML class effect |
+| `p4_access_twfe.csv` | variant × outcome × term | PA / ST share coefficients, % change per +10 points, CIs (clustered by ingredient) |
+| `p4_access_event_study.csv` | direction × sample × outcome × event year | Stacked event-study coefficients |
+| `p4_access_events.csv` | ingredient | National PA share before and after each event; `n_unweighted` = the ingredient's panel claims |
+| `p4_access_panel_info.csv` | one row | Panel size and within-cell variation in PA share |
+
+The access panel itself (ingredient × state × year) is rebuilt in memory on every run and not stored.
+
 ## Silver tables (selected)
 
 | Table | Grain | Notes |

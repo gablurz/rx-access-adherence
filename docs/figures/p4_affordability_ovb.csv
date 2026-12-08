@@ -1,0 +1,8 @@
+confounder_strength,bias_pp,pp_ci_lo_adj,pp_ci_hi_adj,n_unweighted
+cy2 = cd2 = 1%,0.793309,-1.46409,2.91148,8228
+cy2 = cd2 = 2%,1.59469,-2.26547,3.71287,8228
+cy2 = cd2 = 5%,4.04919,-4.71997,6.16736,8228
+cy2 = cd2 = 10%,8.3203,-8.99108,10.4385,8228
+"as strong as income, insurance and payer",0,-0.670782,2.11817,8228
+"as strong as health, conditions and polypharmacy",0,-0.670782,2.11817,8228
+as strong as drug cost and brand,0,-0.670782,2.11817,8228

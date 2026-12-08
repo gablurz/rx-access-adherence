@@ -1,0 +1,105 @@
+ingredient_key,event_year,pa_before,pa_after,ingredient_name,drug_class,glp1,direction,n_clean_controls,n_states,n_unweighted
+10395,2021,0.000619829,0.187301,tetracycline,tetracyclines,False,gain,757,25,19404
+1043,2021,0.728463,0.926402,apomorphine,agents for pulmonary hypertension,False,gain,757,16,9236
+11124,2021,0.0591587,0.294656,vancomycin,dermatological agents,False,gain,757,50,1088359
+1303098,2021,0,0.318438,aclidinium,bronchodilators,False,gain,757,8,12128
+1310520,2023,0.39426,0.741527,teriflunomide,antirheumatics,False,gain,757,50,362355
+134748,2022,0,0.183597,rasagiline,,False,gain,757,51,764988
+1364449,2022,0.377666,0.562535,crofelemer,antidiarrheals,False,gain,757,5,7990
+1368451,2024,0.333462,0.637811,glycerol phenylbutyrate,nutraceutical products,False,gain,757,13,2742
+1545063,2020,0.486199,0.946013,tafamidis,,False,gain,757,34,221018
+1546438,2020,0,0.231346,glycopyrronium,,False,gain,757,51,765214
+155046,2024,0.00461709,0.207208,pentosan polysulfate,antacids,False,gain,757,48,186294
+1551291,2024,0.050193,0.81463,dulaglutide,antidiabetic agents,True,gain,757,51,20300856
+16818,2021,0.38852,0.573266,acitretin,,False,gain,757,50,138419
+1739745,2020,0.586346,0.804907,brivaracetam,anticonvulsants,False,gain,757,51,452332
+1745099,2021,0.683437,0.930008,ixekizumab,,False,gain,757,34,162975
+1865953,2023,0.369002,0.554986,crisaborole,ophthalmic preparations,False,gain,757,16,18008
+1872441,2022,0.631962,0.934256,telotristat ethyl,,False,gain,757,15,4109
+1886+4025,2022,0,0.352181,caffeine / ergotamine,,False,gain,757,17,17025
+1988648,2022,0.196612,0.714122,letermovir,,False,gain,757,16,17352
+1989100,2020,0.724753,0.957749,benralizumab,,False,gain,757,25,64375
+1991302,2024,0.0756812,0.813216,semaglutide,antidiabetic agents,True,gain,757,51,24747963
+20220,2023,0.669567,0.943023,carbinoxamine,antihistamines,False,gain,757,16,9475
+2045726,2021,0.307166,0.595728,avatrombopag,,False,gain,757,1,1674
+2059269,2021,0.0178421,0.227991,omadacycline,tetracyclines,False,gain,757,2,1956
+214817,2024,0.150679,0.367148,sacrosidase,,False,gain,757,19,10034
+2356,2022,0.0191648,0.180069,chlordiazepoxide,anticonvulsants,False,gain,757,48,314755
+2709,2021,0.0525021,0.239371,colistin,miscellaneous antibiotics,False,gain,757,17,7707
+274783+1440051,2024,0.000801832,0.234728,insulin glargine / lixisenatide,antidiabetic agents,True,gain,757,49,724241
+29365,2021,0.306899,0.499384,calcipotriene,dermatological agents,False,gain,757,50,459448
+29899,2023,0.67342,0.88879,methylnaltrexone,,False,gain,757,42,164499
+321952,2022,0.134674,0.480273,pimecrolimus,ophthalmic preparations,False,gain,757,42,102001
+3247,2022,0.0489859,0.206016,desipramine,antidepressants,False,gain,757,48,153697
+3322,2022,0.446435,0.689399,diazepam,anticonvulsants,False,gain,757,51,14290982
+3361,2022,0.0415664,0.200042,dicyclomine,functional bowel disorder agents,False,gain,757,51,9543719
+3521,2021,0.276361,0.427751,dipyridamole,antiplatelet agents,False,gain,757,35,30815
+352372,2021,0.00995156,0.173067,dexmethylphenidate,cns stimulants,False,gain,757,50,165696
+3541,2021,0.241821,0.469857,disopyramide,,False,gain,757,30,25083
+358257,2021,0.603308,0.908754,tolvaptan,,False,gain,757,31,29746
+3743,2021,0,0.163796,econazole,dermatological agents,False,gain,757,47,486519
+38404,2023,0.222681,0.597996,topiramate,anticonvulsants,False,gain,757,51,15630853
+39998,2023,0.0676311,0.465904,zonisamide,anticonvulsants,False,gain,757,51,1814216
+41126,2023,0.00539489,0.336233,fluticasone,nasal preparations,False,gain,757,51,70484161
+42588,2021,0.474989,0.976148,chenodeoxycholate,beta-adrenergic blocking agents,False,gain,757,8,1020
+475968,2024,0.0668576,0.594144,liraglutide,antidiabetic agents,True,gain,757,51,3863854
+484348,2024,0.0221916,0.178353,omega-3 acid ethyl esters (usp),nutraceutical products,False,gain,757,51,3076656
+5489,2021,0.57922,0.892933,hydrocodone,analgesics,False,gain,757,47,259329
+59078,2024,0.237017,0.406622,metaxalone,muscle relaxants,False,gain,757,29,90675
+60548,2024,0.0313177,0.805164,exenatide,antidiabetic agents,True,gain,757,51,1158798
+6135,2021,0.307182,0.492469,ketoconazole,dermatological agents,False,gain,757,51,15676927
+6218,2022,0.000410563,0.158826,lactulose,laxatives,False,gain,757,51,7247411
+6375,2023,0.648246,0.900381,levodopa,,False,gain,757,28,25970
+641,2024,0.149773,0.308676,amikacin,dermatological agents,False,gain,757,40,69853
+6676,2022,0.00154531,0.159565,meclizine,antiemetic/antivertigo agents,False,gain,757,51,10917567
+6765,2024,0.161828,0.424731,tiopronin,antacids,False,gain,757,24,9641
+6901,2021,0.0529239,0.210263,methylphenidate,cns stimulants,False,gain,757,51,3214612
+725,2020,0.614295,1,amphetamine,cns stimulants,False,gain,757,2,960
+725+3288,2021,0.0481684,0.206571,amphetamine / dextroamphetamine,cns stimulants,False,gain,757,51,10108465
+73178,2020,0.256555,0.516804,iloperidone,antipsychotics,False,gain,757,48,220145
+7646+36676,2024,0.00702466,0.201872,omeprazole / sodium bicarbonate,proton pump inhibitors,False,gain,757,35,394463
+7781,2022,0.0889061,0.269909,oxazepam,anticonvulsants,False,gain,757,45,134155
+7814,2023,0.0940183,0.269312,oxymorphone,analgesics,False,gain,757,45,323509
+8886,2022,0.0578811,0.215202,protriptyline,antidepressants,False,gain,757,27,15134
+91311,2022,0.000396506,0.172564,diflorasone,dermatological agents,False,gain,757,11,93670
+10689,2024,0.224435,0.0674529,tramadol,analgesics,False,loss,757,51,72402226
+115238,2024,0.688734,0.424733,becaplermin,vasopressors,False,loss,757,1,1410
+1191+1886+19860,2020,0.345861,0.133409,aspirin / butalbital / caffeine,analgesics,False,loss,757,48,108043
+1292422,2021,0.252221,0,varicella-zoster virus vaccine live (oka-merck) strain,,False,loss,757,7,5502
+139953,2024,0.6026,0.441376,pramlintide,antidiabetic agents,False,loss,757,11,3208
+1433212,2024,0.563985,0.408309,levomilnacipran,antidepressants,False,loss,757,49,176923
+1539239,2024,0.864226,0,dalbavancin,,False,loss,757,2,3459
+1543173,2024,0.766356,0.614331,tavaborole,antifungals,False,loss,757,1,39241
+161+1886+19860,2020,0.352227,0.151631,acetaminophen / butalbital / caffeine,analgesics,False,loss,757,51,2874381
+161+1886+2670+19860,2021,0.528654,0.181149,acetaminophen / butalbital / caffeine / codeine,analgesics,False,loss,757,49,126275
+1667655,2022,0.583067,0.361724,cariprazine,antipsychotics,False,loss,757,51,2390195
+22396,2023,0.519068,0.366675,deflazacort,adrenal cortical steroids,False,loss,757,8,2651
+3288,2020,0.175191,0.0146564,dextroamphetamine,cns stimulants,False,loss,757,51,268414
+3353,2024,0.286786,0.0567622,dichlorphenamide,ophthalmic preparations,False,loss,757,4,913
+3355,2023,0.679392,0.510393,diclofenac,analgesics,False,loss,757,51,43645339
+3407,2021,0.3686,0.0640307,digoxin,antiarrhythmic agents,False,loss,757,51,8618995
+3423,2021,0.360862,0.202587,hydromorphone,analgesics,False,loss,757,51,3773173
+39993,2020,0.55659,0.37592,zolpidem,"anxiolytics, sedatives, and hypnotics",False,loss,757,51,41717561
+4083+7514,2020,0.398964,0.218785,estradiol / norethindrone,sex hormones,False,loss,757,44,107869
+4099+6691,2020,0.379028,0.201489,"estrogens, conjugated (usp) / medroxyprogesterone",antineoplastic hormones,False,loss,757,51,216165
+42372,2020,0.224765,0.0569866,mupirocin,dermatological agents,False,loss,757,51,13767209
+461016,2020,0.460933,0.275915,eszopiclone,"anxiolytics, sedatives, and hypnotics",False,loss,757,51,2301769
+4815,2021,0.355354,0.116354,glyburide,antidiabetic agents,False,loss,757,50,486456
+4815+6809,2021,0.364739,0.130616,glyburide / metformin,antidiabetic agents,False,loss,757,35,100321
+5781,2020,0.277979,0.0961585,indomethacin,analgesics,False,loss,757,51,325051
+59943,2024,0.198049,0.0358803,imiquimod,dermatological agents,False,loss,757,51,611411
+6064,2024,0.557191,0.400833,isotretinoin,miscellaneous antineoplastics,False,loss,757,16,4842
+6691,2021,0.254002,0.0341897,medroxyprogesterone,antineoplastic hormones,False,loss,757,51,1188534
+6703,2021,0.502475,0.347983,megestrol,sex hormones,False,loss,757,51,1502914
+69634,2024,0.640329,0.41737,sargramostim,,False,loss,757,3,1189
+69749+1656328,2021,0.210215,0.0519754,sacubitril / valsartan,angiotensin receptor blockers and neprilysin inhibitors,False,loss,757,51,12096019
+700810,2020,0.371024,0.205927,lisdexamfetamine,cns stimulants,False,loss,757,51,1162677
+704+8076,2021,0.57498,0.296491,amitriptyline / perphenazine,antidepressants,False,loss,757,18,5498
+720825,2020,0.189931,0.00274032,silodosin,"antiadrenergic agents, peripherally acting",False,loss,757,50,905857
+72937,2020,0.308999,0.133843,tolcapone,,False,loss,757,2,337
+7454,2020,0.309635,0.0674153,nitrofurantoin,urinary anti-infectives,False,loss,757,51,16159468
+74667,2020,0.335781,0.160476,zaleplon,"anxiolytics, sedatives, and hypnotics",False,loss,757,50,507831
+7646,2022,0.158035,0.00640084,omeprazole,proton pump inhibitors,False,loss,757,51,161577641
+7715,2020,0.326343,0.143128,orphenadrine,,False,loss,757,44,80726
+784649,2023,0.498036,0.256635,asenapine,antipsychotics,False,loss,757,50,356881
+787390,2021,0.570385,0.0798888,tapentadol,analgesics,False,loss,757,51,538797
