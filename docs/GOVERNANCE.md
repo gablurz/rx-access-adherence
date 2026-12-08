@@ -50,6 +50,15 @@ Quoted from the documentation of MEPS HC-254A (2024 Prescribed Medicines), secti
 - **CDC/ATSDR SVI** and **HRSA** data: public.
 - **NLM RxNorm/RxNav:** API use without a UMLS license. Phase 2 uses only no-license content.
 
+## Shared platforms (Phase 8)
+
+The Databricks and Snowflake deployments (docs/PLATFORMS.md) follow the same rules:
+
+- MEPS person-level tables are never written to shared storage. On Databricks they exist only on the job cluster's local disk during a run; `publish_delta.py` refuses any person-level table name. Snowflake never receives them.
+- Shared platforms get the gated aggregates already committed in `powerbi/data`, plus CMS gold tables. CMS prescriber rows (public by NPI) sit in a separate schema for engineers, not in the analyst-facing mart.
+- Models fit on MEPS persons are not registered in a shared workspace registry (the job runs `monitor run --no-mlflow`).
+- Production runs use a service principal, not a person's credentials.
+
 ## Model governance
 
 How a patient-services team would run these models. The repo implements the checks; the roles are what a real program would add.

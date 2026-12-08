@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–7 complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–8 complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–7)
+## 11. Findings that change the plan (Phases 1–8)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -400,3 +400,6 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | The Phase 6 overall calibration trigger (0.85–1.15) did not fire on L1's 1.13, although the report said it did; the hand-written trigger summary also missed subgroup triggers | The monitoring summary was wrong | Phase 7: trigger set to ±10% (0.90–1.10, a common tolerance; tightened after seeing the data, so stated here) and the list of firing triggers is computed (`saa.monitoring.triggers`), not written by hand |
 | SVI 2022 uses Connecticut's 9 planning regions; CPSC enrollment still uses its 8 old counties | CT drops out of the county AFS × SVI table (3,122 counties) and had a blank state label in Phase 5 state tables | State labels come from a fixed FIPS map (`config.STATE_POSTAL`); county-level CT values stay missing (no 1:1 crosswalk) |
 | Estimated OOP per 30 days has a PSI of 0.12 vs contract year 2024 by 2026 | The Phase 5 AFS (z-scored on 2024) is drifting | Re-base trigger in MONITORING.md; re-basing left for when 2025 prescriber data arrive |
+| No Databricks workspace or Snowflake account is available | Phase 8 can't be tested live | Bundle and DDL validated offline (`tests/test_platforms.py`: structure, CLI-command check, sqlglot parse and transpile, views run in DuckDB against the marts); PLATFORMS.md says so |
+| DuckDB needs a real file system, and MEPS person-level files must not reach shared storage | A Spark-native rewrite or a Unity Catalog volume as the data directory would not fit | Databricks job runs the CLI on a single-node cluster with the data directory on local disk; only CMS gold and the gated marts are published |
+| The foreign-key check found two drug classes in `dim_ingredient` / `fact_class_year` with no `dim_class` row (gated on 2024 claims; one class had none) | Power BI would show them under a blank class | `dim_class` gated on formulary listings (as `dim_ingredient` is); class-keyed copies filtered to `dim_class` (7 `fact_class_year` rows for decongestants dropped) |

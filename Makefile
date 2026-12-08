@@ -1,9 +1,9 @@
 # Optional convenience wrapper. The primary runner is the CLI: `uv run saa all`
 # (works in PowerShell without make).
-.PHONY: help setup lint format test ingest transform features models report all clean-data
+.PHONY: help setup lint format test ingest transform models report snowflake all clean-data
 
 help:
-	@echo "setup | lint | format | test | ingest | transform | features | models | report | all"
+	@echo "setup | lint | format | test | ingest | transform | models | report | snowflake | all"
 
 setup:
 	uv sync
@@ -20,24 +20,27 @@ format:
 test:
 	uv run pytest
 
-# Targets below are wired up in Phases 1-7 (see docs/PLAN.md).
 ingest:
-	@echo "Phase 1: not implemented yet"
+	uv run saa ingest all
 
 transform:
-	@echo "Phase 2: not implemented yet"
-
-features:
-	@echo "Phase 3: not implemented yet"
+	uv run saa transform all
 
 models:
-	@echo "Phase 3-5: not implemented yet"
+	uv run saa models run
+	uv run saa classes run
+	uv run saa causal run
+	uv run saa prioritize run
+	uv run saa monitor run
 
 report:
-	@echo "Phase 7: not implemented yet"
+	uv run saa powerbi export
+
+snowflake:
+	uv run saa platforms snowflake
 
 all:
 	uv run saa all
 
 clean-data:
-	rm -rf data/bronze/* data/silver/* data/gold/* data/saa.duckdb
+	@echo "Data lives in SAA_DATA_DIR (see .env); delete it by hand."
