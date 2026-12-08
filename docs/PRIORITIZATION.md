@@ -124,24 +124,24 @@ A mixed-integer program (PuLP + HiGHS) places FRMs in states and picks the presc
 
 ![FRM optimizer](figures/p5_frm_optimizer.png)
 
-**At 100 FRMs the friction-aware plan reaches 808,403 patients facing a barrier vs 716,493 for top-volume targeting (+13%)**, while covering 16% fewer specialty patients in total: it skips high-volume prescribers whose specialty drugs carry no PA or step therapy, where an FRM has little to do. At a 10% uplift that is 9,191 more patients helped (on 2024 annual volume) with the same headcount.
+**At 100 FRMs the friction-aware plan reaches 808,434 patients facing a barrier vs 716,316 for top-volume targeting (+13%)**, while covering 15% fewer specialty patients in total: it skips high-volume prescribers whose specialty drugs carry no PA or step therapy, where an FRM has little to do. At a 10% uplift that is 9,212 more patients helped (on 2024 annual volume) with the same headcount.
 
 | plan | headcount | prescribers_covered | specialty_patients_covered | barrier_patients_covered | barrier_share_covered | helped_at_5pct | helped_at_10pct | helped_at_20pct | gain_vs_baseline_pct |
 |---|---|---|---|---|---|---|---|---|---|
-| friction-aware | 25 | 5,425 | 358,515 | 336,114 | 94% | 16,806 | 33,611 | 67,223 | +31.8 |
-| top-volume baseline | 25 | 5,059 | 406,838 | 254,932 | 63% | 12,747 | 25,493 | 50,986 |  |
-| friction-aware | 50 | 11,318 | 592,759 | 550,233 | 93% | 27,512 | 55,023 | 110,047 | +21.8 |
-| top-volume baseline | 50 | 10,790 | 687,792 | 451,611 | 66% | 22,581 | 45,161 | 90,322 |  |
-| friction-aware | 100 | 22,972 | 876,669 | 808,403 | 92% | 40,420 | 80,840 | 161,681 | +12.8 |
-| top-volume baseline | 100 | 22,517 | 1,037,632 | 716,493 | 69% | 35,825 | 71,649 | 143,299 |  |
+| friction-aware | 25 | 5,426 | 358,488 | 336,114 | 94% | 16,806 | 33,611 | 67,223 | +31.7 |
+| top-volume baseline | 25 | 5,060 | 406,838 | 255,119 | 63% | 12,756 | 25,512 | 51,024 |  |
+| friction-aware | 50 | 11,318 | 592,749 | 550,233 | 93% | 27,512 | 55,023 | 110,047 | +21.8 |
+| top-volume baseline | 50 | 10,790 | 687,792 | 451,679 | 66% | 22,584 | 45,168 | 90,336 |  |
+| friction-aware | 100 | 23,031 | 877,609 | 808,434 | 92% | 40,422 | 80,843 | 161,687 | +12.9 |
+| top-volume baseline | 100 | 22,517 | 1,037,632 | 716,316 | 69% | 35,816 | 71,632 | 143,263 |  |
 | friction-aware | 200 | 39,512 | 1,157,838 | 990,336 | 86% | 49,517 | 99,034 | 198,067 | +0.7 |
-| top-volume baseline | 200 | 44,289 | 1,379,303 | 983,695 | 71% | 49,185 | 98,369 | 196,739 |  |
+| top-volume baseline | 200 | 44,289 | 1,379,303 | 983,672 | 71% | 49,184 | 98,367 | 196,734 |  |
 
 FRMs by state at 100 (states with fewer than 11 covered prescribers are folded into 'other states'):
 
 | state | friction-aware | top-volume baseline |
 |---|---|---|
-| CA | 8 | 11 |
+| CA | 9 | 11 |
 | FL | 7 | 8 |
 | TX | 7 | 7 |
 | NY | 7 | 8 |

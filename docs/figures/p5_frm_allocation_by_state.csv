@@ -2,9 +2,9 @@ state_fips,state,frms,prescribers_covered,n_unweighted,plan,headcount
 01,AL,2,462,462,friction-aware,100
 04,AZ,2,471,471,friction-aware,100
 05,AR,1,230,230,friction-aware,100
-06,CA,8,1826,1826,friction-aware,100
+06,CA,9,2064,2064,friction-aware,100
 08,CO,1,235,235,friction-aware,100
-09,,1,238,238,friction-aware,100
+09,CT,1,238,238,friction-aware,100
 12,FL,7,1619,1619,friction-aware,100
 13,GA,3,690,690,friction-aware,100
 16,ID,1,171,171,friction-aware,100
@@ -23,7 +23,6 @@ state_fips,state,frms,prescribers_covered,n_unweighted,plan,headcount
 29,MO,2,471,471,friction-aware,100
 31,NE,1,237,237,friction-aware,100
 32,NV,1,236,236,friction-aware,100
-33,NH,1,179,179,friction-aware,100
 34,NJ,3,701,701,friction-aware,100
 35,NM,1,160,160,friction-aware,100
 36,NY,7,1601,1601,friction-aware,100
@@ -45,7 +44,7 @@ state_fips,state,frms,prescribers_covered,n_unweighted,plan,headcount
 05,AR,1,229,229,top-volume baseline,100
 06,CA,11,2470,2470,top-volume baseline,100
 08,CO,1,231,231,top-volume baseline,100
-09,,1,233,233,top-volume baseline,100
+09,CT,1,233,233,top-volume baseline,100
 11,DC,1,180,180,top-volume baseline,100
 12,FL,8,1751,1751,top-volume baseline,100
 13,GA,4,896,896,top-volume baseline,100

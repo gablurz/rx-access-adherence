@@ -172,7 +172,7 @@ def run() -> dict[str, Any]:
     cls = ew.summarize(nf.dropna(subset=["drug_class"]), "drug_class").head(25)
     out["ew_classes"] = _write(cls, "p5_early_warning_classes.csv")
     st = ew.summarize(nf, "state_fips")
-    names = county.assign(sf=county["fips"].str[:2]).drop_duplicates("sf").set_index("sf")["state"]
+    names = pd.Series(config.STATE_POSTAL)
     st.insert(1, "state", st["state_fips"].map(names))
     out["ew_states"] = _write(st, "p5_early_warning_states.csv")
     out["ew_totals"] = {"newly": float(nf["newly_facing"].sum()),
