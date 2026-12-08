@@ -1,0 +1,5 @@
+metric,spearman_with_vs_without_2020,max_abs_change,n_classes,n_unweighted
+persistence,0.967692,0.0596511,25,100
+low_adherence,0.878458,0.064488,23,100
+oop_per_30d,0.991543,40.7124,43,100
+brand_share,0.998034,0.0585446,43,100

@@ -1,0 +1,26 @@
+drug_class,cluster,archetype,n_unweighted
+angiotensin converting enzyme inhibitors,1,"slightly lower brand use, slightly higher OOP share",159
+angiotensin ii inhibitors,1,"slightly lower brand use, slightly higher OOP share",100
+"antiadrenergic agents, peripherally acting",1,"slightly lower brand use, slightly higher OOP share",299
+antiarrhythmic agents,1,"slightly lower brand use, slightly higher OOP share",211
+anticoagulants,2,"high brand use, low OOP share, high OOP/30d, high tier",103
+anticonvulsants,1,"slightly lower brand use, slightly higher OOP share",314
+antidepressants,1,"slightly lower brand use, slightly higher OOP share",461
+antidiabetic agents,2,"high brand use, low OOP share, high OOP/30d, high tier",400
+antigout agents,1,"slightly lower brand use, slightly higher OOP share",109
+antihyperlipidemic agents,1,"slightly lower brand use, slightly higher OOP share",319
+antihypertensive combinations,1,"slightly lower brand use, slightly higher OOP share",239
+antiplatelet agents,1,"slightly lower brand use, slightly higher OOP share",179
+antipsychotics,2,"high brand use, low OOP share, high OOP/30d, high tier",173
+"anxiolytics, sedatives, and hypnotics",1,"slightly lower brand use, slightly higher OOP share",116
+beta-adrenergic blocking agents,1,"slightly lower brand use, slightly higher OOP share",129
+bronchodilators,2,"high brand use, low OOP share, high OOP/30d, high tier",148
+calcium channel blocking agents,1,"slightly lower brand use, slightly higher OOP share",123
+cns stimulants,2,"high brand use, low OOP share, high OOP/30d, high tier",253
+diuretics,1,"slightly lower brand use, slightly higher OOP share",241
+leukotriene modifiers,1,"slightly lower brand use, slightly higher OOP share",216
+ophthalmic preparations,1,"slightly lower brand use, slightly higher OOP share",220
+proton pump inhibitors,1,"slightly lower brand use, slightly higher OOP share",338
+sex hormones,2,"high brand use, low OOP share, high OOP/30d, high tier",233
+smoking cessation agents,1,"slightly lower brand use, slightly higher OOP share",200
+thyroid hormones,1,"slightly lower brand use, slightly higher OOP share",340

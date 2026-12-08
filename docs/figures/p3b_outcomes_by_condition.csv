@@ -1,0 +1,88 @@
+ccsr,estimate,se,n_unweighted,n_persons,rse,reliable,metric,condition
+CIR007,0.789193,0.0110994,2615,1954,0.0140643,True,persistence,
+END010,0.816015,0.0133656,1336,1250,0.0163791,True,persistence,
+FAC025,0.70555,0.0624293,114,107,0.0884832,True,persistence,
+END002,0.795815,0.0126104,1765,1211,0.0158459,True,persistence,Diabetes mellitus without complication
+MBD005,0.623935,0.027009,525,471,0.0432882,True,persistence,Anxiety and fear-related disorders
+RSP009,0.65937,0.0360937,394,316,0.0547397,True,persistence,
+EYE003,0.776242,0.0329104,160,130,0.0423971,True,persistence,
+END001,0.868729,0.0228371,322,316,0.0262879,True,persistence,
+MBD014,0.664387,0.0365955,246,220,0.0550817,True,persistence,
+MUS010,0.474656,0.0539192,154,148,0.113596,True,persistence,
+DIG004,0.699835,0.0251976,465,453,0.0360051,True,persistence,
+MBD002,0.699533,0.0241402,734,640,0.034509,True,persistence,
+GEN012,0.826459,0.0421468,113,103,0.0509968,True,persistence,
+NVS016,0.621701,0.0394182,226,216,0.0634038,True,persistence,Sleep wake disorders
+CIR011,0.860165,0.0280385,189,139,0.0325967,True,persistence,
+CIR009,0.799826,0.0475026,109,71,0.0593912,True,persistence,
+SYM017,0.654003,0.0493541,104,95,0.0754647,True,persistence,
+CIR017,0.76332,0.0363994,189,154,0.0476857,True,persistence,
+SYM016,0.758191,0.0383628,174,163,0.0505978,True,persistence,Other general signs and symptoms
+FAC013,0.563295,0.0552168,131,123,0.0980246,True,persistence,
+CIR007,0.0172685,0.00247587,2615,1954,0.143375,True,switched_within,
+END010,0.0437659,0.00921369,1336,1250,0.210522,True,switched_within,
+FAC025,,0.0138468,114,107,0.608212,False,switched_within,
+END002,0.0996151,0.00860504,1765,1211,0.0863829,True,switched_within,Diabetes mellitus without complication
+MBD005,0.0945276,0.0156516,525,471,0.165577,True,switched_within,Anxiety and fear-related disorders
+RSP009,0.147626,0.0270763,394,316,0.183411,True,switched_within,
+EYE003,0.12247,0.0250598,160,130,0.204619,True,switched_within,
+END001,,0.0027149,322,316,0.999673,False,switched_within,
+MBD014,0.0911671,0.0262869,246,220,0.288337,True,switched_within,
+MUS010,,0.0273928,154,148,0.30441,False,switched_within,
+DIG004,0.0388482,0.0102908,465,453,0.264897,True,switched_within,
+MBD002,0.0846474,0.0176829,734,640,0.208901,True,switched_within,
+GEN012,,0.0251645,113,103,0.770114,False,switched_within,
+NVS016,0.0670086,0.0189963,226,216,0.28349,True,switched_within,Sleep wake disorders
+CIR011,,0.0166713,189,139,0.443902,False,switched_within,
+CIR009,,0.0229916,109,71,0.477979,False,switched_within,
+SYM017,,0.0400686,104,95,0.391917,False,switched_within,
+CIR017,,0.0114565,189,154,0.50991,False,switched_within,
+SYM016,,0.0165946,174,163,0.399908,False,switched_within,Other general signs and symptoms
+FAC013,0.200896,0.0505711,131,123,0.251727,True,switched_within,
+CIR007,0.101865,0.00817708,2615,1954,0.080274,True,switched_across,
+END010,0.0144532,0.00387981,1336,1250,0.26844,True,switched_across,
+FAC025,,0.0571837,114,107,0.826049,False,switched_across,
+END002,0.0419576,0.00773844,1765,1211,0.184435,True,switched_across,Diabetes mellitus without complication
+MBD005,0.110898,0.0185276,525,471,0.167068,True,switched_across,Anxiety and fear-related disorders
+RSP009,0.0973654,0.0199349,394,316,0.204743,True,switched_across,
+EYE003,,0.0159386,160,130,0.700648,False,switched_across,
+END001,,0.00274138,322,316,0.818638,False,switched_across,
+MBD014,,0.0168453,246,220,0.316931,False,switched_across,
+MUS010,0.21433,0.0385693,154,148,0.179953,True,switched_across,
+DIG004,0.0382515,0.0100504,465,453,0.262746,True,switched_across,
+MBD002,0.061449,0.0109397,734,640,0.178029,True,switched_across,
+GEN012,,0.0258629,113,103,0.330746,False,switched_across,
+NVS016,,0.0175436,226,216,0.36849,False,switched_across,Sleep wake disorders
+CIR011,0.0783529,0.0198738,189,139,0.253645,True,switched_across,
+CIR009,,0.0386073,109,71,0.319559,False,switched_across,
+SYM017,,0.0138047,104,95,0.708541,False,switched_across,
+CIR017,0.0768859,0.0214396,189,154,0.278849,True,switched_across,
+SYM016,,0.0177126,174,163,0.414164,False,switched_across,Other general signs and symptoms
+FAC013,,0.00826539,131,123,1.00243,False,switched_across,
+CIR007,0.0916738,0.00751726,2615,1954,0.0820001,True,discontinued,
+END010,0.125766,0.0113781,1336,1250,0.0904703,True,discontinued,
+FAC025,0.202458,0.0461031,114,107,0.227716,True,discontinued,
+END002,0.062612,0.00725589,1765,1211,0.115887,True,discontinued,Diabetes mellitus without complication
+MBD005,0.170639,0.0194939,525,471,0.114241,True,discontinued,Anxiety and fear-related disorders
+RSP009,0.0956384,0.0212668,394,316,0.222366,True,discontinued,
+EYE003,,0.0239037,160,130,0.304355,False,discontinued,
+END001,0.125206,0.0222017,322,316,0.177321,True,discontinued,
+MBD014,0.191295,0.0295762,246,220,0.15461,True,discontinued,
+MUS010,0.221027,0.0460159,154,148,0.208191,True,discontinued,
+DIG004,0.223066,0.0224823,465,453,0.100788,True,discontinued,
+MBD002,0.15437,0.0170415,734,640,0.110394,True,discontinued,
+GEN012,,0.0286994,113,103,0.457954,False,discontinued,
+NVS016,0.263681,0.0355959,226,216,0.134996,True,discontinued,Sleep wake disorders
+CIR011,,0.00997607,189,139,0.416952,False,discontinued,
+CIR009,,0.0150085,109,71,0.480148,False,discontinued,
+SYM017,0.224276,0.0462268,104,95,0.206115,True,discontinued,
+CIR017,0.137327,0.0342146,189,154,0.249147,True,discontinued,
+SYM016,0.157546,0.0350019,174,163,0.22217,True,discontinued,Other general signs and symptoms
+FAC013,0.227563,0.0413338,131,123,0.181637,True,discontinued,
+CIR007,0.081916,0.0111099,557,478,0.135626,True,switch_share,
+END002,0.487868,0.0346059,375,312,0.070933,True,switch_share,Diabetes mellitus without complication
+END010,0.237877,0.0437425,241,231,0.183887,True,switch_share,
+MBD002,0.28172,0.0505779,204,187,0.179533,True,switch_share,
+RSP009,0.433392,0.0611229,127,120,0.141034,True,switch_share,
+DIG004,0.129422,0.0321206,136,136,0.248184,True,switch_share,
+MBD005,0.25136,0.0383814,188,178,0.152695,True,switch_share,Anxiety and fear-related disorders

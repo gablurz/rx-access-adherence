@@ -1,0 +1,13 @@
+class_a,class_b,phi,ci_lo,ci_hi,p_low_b_if_low_a,p_low_b_if_not_low_a,n_unweighted
+antidiabetic agents,antihyperlipidemic agents,0.337432,0.274048,0.397896,0.547337,0.22,788
+antihyperlipidemic agents,beta-adrenergic blocking agents,0.494938,0.436683,0.549059,0.665289,0.171806,696
+angiotensin converting enzyme inhibitors,antihyperlipidemic agents,0.535457,0.475278,0.590649,0.696078,0.160622,590
+antidepressants,antihyperlipidemic agents,0.448322,0.37554,0.515609,0.585492,0.15534,502
+antihyperlipidemic agents,calcium channel blocking agents,0.519498,0.452132,0.58097,0.69697,0.172205,496
+angiotensin ii inhibitors,antihyperlipidemic agents,0.503112,0.430787,0.569015,0.673469,0.167763,451
+antihyperlipidemic agents,proton pump inhibitors,0.498112,0.425338,0.564486,0.746575,0.22623,451
+antihyperlipidemic agents,thyroid hormones,0.608114,0.544724,0.664594,0.711656,0.116981,428
+antihyperlipidemic agents,diuretics,0.438526,0.355444,0.514733,0.711111,0.255725,397
+angiotensin converting enzyme inhibitors,antidiabetic agents,0.307276,0.209182,0.399247,0.612403,0.298643,350
+antidiabetic agents,beta-adrenergic blocking agents,0.453512,0.363622,0.535033,0.615385,0.174603,332
+anticonvulsants,antihyperlipidemic agents,0.334807,0.234072,0.428429,0.45614,0.145695,322

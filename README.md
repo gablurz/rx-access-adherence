@@ -18,7 +18,7 @@ That patient-level data is not public. This project rebuilds the same analyses f
 | **A: adherence and persistence** | AHRQ MEPS Household Component (2019–2024) | person × drug | Longitudinal claims / SP dispense data (IQVIA LAAD, Komodo) |
 | **B: market access** | CMS Part D formulary files, Part D Prescribers, CDC SVI | plan × drug, prescriber × drug, county | Formulary data (MMIT/Fingertip), hub benefit-verification and PA outcomes, payer mix |
 
-> **Status: Phase 3 (person-level models) complete.** `uv run saa models run` trains and tests the non-persistence, adherence and cost-burden models in about 3 minutes; results are in [docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
+> **Status: Phase 3b (drug-class profiles) complete.** `uv run saa models run` trains and tests the person-level models (about 3 minutes; [docs/MODEL_RESULTS.md](docs/MODEL_RESULTS.md)), and `uv run saa classes run` builds the drug-class profiles, correlations and archetypes (about 1 minute; [docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md)). The pipeline (Phase 2) runs with `uv run saa transform all`; see [docs/MAPPING_COVERAGE.md](docs/MAPPING_COVERAGE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) and [docs/PLAN.md](docs/PLAN.md).
 
 ## Quick start
 
@@ -63,6 +63,13 @@ Survival models, SHAP drivers and a cross-class comparison (pooled, per-class an
 - **Branded products are a universal adherence risk** among continuing users, in 20 of 21 classes.
 - **Cost burden is very predictable** from drug price, insurance and income. That suits copay-support targeting.
 
+**Phase 3b drug-class profiles** (`uv run saa classes run`): 43 classes, each profiled from MEPS (survey-weighted, AHRQ reliability rule) and from Part D formularies (2019–2024, enrollment-weighted). The two sources meet only as class-level aggregates. Results are in [docs/CLASS_PROFILES.md](docs/CLASS_PROFILES.md). These are comparisons *across classes* (ecological), not statements about individual patients. Headlines:
+- **Prior authorization goes with lower persistence.** Among Medicare-covered users, classes that more Part D formularies put under PA have lower persistence, even after allowing for OOP cost and brand use (partial Spearman −0.66, 19 classes). The result holds without enrollment weighting and without 2020. Step therapy shows no such link.
+- **Cost raises drop-off within a class.** Each +1 SD in log OOP per 30 days raises the odds of non-persistence by 9% (OR 1.09, 1.04–1.15). Per extra $10, the loss is largest in cheap generic classes (anticonvulsants, ACE inhibitors, diuretics: about 3–4 points), but the class ranking is uncertain.
+- **Much apparent drop-off is a switch.** Within-class switches are 49% of non-persistence in antidiabetics and 57% in bronchodilators. Discontinuation outreach should exclude them.
+- **Two archetypes, not many.** Generic maintenance classes form one group. Branded, high-tier classes (anticoagulants, antidiabetics, antipsychotics, bronchodilators, CNS stimulants, sex hormones) form the other. The grouping is the same with or without counting switches as persistence.
+- **Low adherence follows the person.** A person who under-fills one drug tends to under-fill the others (within-person correlation 0.42). That argues for person-level, not drug-level, adherence support, though a household reporting habit could produce the same pattern.
+
 Scope: pharmacy-benefit (self-administered) drugs only. Physician-administered Part B drugs are out of scope for now.
 
 ## Data use
@@ -73,4 +80,4 @@ MEPS public-use files are covered by AHRQ's data use terms. This repo never trie
 
 - [PLAN](docs/PLAN.md): datasets, linkage, taxonomy, labels, models, risks
 - [DOMAIN_PRIMER](docs/DOMAIN_PRIMER.md): hub, SP, BV, PA, step therapy, PDC, persistence, copay accumulators, FRM
-- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)
+- [DATA_SOURCES](docs/DATA_SOURCES.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) · [MAPPING_COVERAGE](docs/MAPPING_COVERAGE.md) · [MODEL_RESULTS](docs/MODEL_RESULTS.md) · [CLASS_PROFILES](docs/CLASS_PROFILES.md) · [MODEL_CARD](docs/MODEL_CARD.md) · [GOVERNANCE](docs/GOVERNANCE.md)

@@ -20,7 +20,7 @@ The pipeline layers are raw → bronze → silver → gold. The SQL behind each 
 | `formulary_quarter` | SPUF release quarter × formulary | B | Yes |
 | `prescriber_drug_volume` | year × NPI × ingredient | B | Yes (public CMS data; README doesn't name clinicians) |
 | `county_access_context` | county FIPS × SPUF release quarter | B | Yes |
-| `class_profile` (Phase 3b) | drug class (× payer / period) | A + B aggregates | Yes, after the small-cell check |
+| `class_profile` (Phase 3b; exported as `docs/figures/p3b_class_profile_meps.csv` and `p3b_class_access_cms.csv`, not a DuckDB table) | drug class × population × period × metric (MEPS); drug class × metric × weighting (CMS) | A + B aggregates, built separately | Yes, through the export gate |
 
 ### `person_drug_episodes` (L1 persistence, L1b switching)
 
@@ -98,6 +98,22 @@ County × quarter:
 - **Primary-care shortage areas:** `n_primary_care_hpsa`, `max_hpsa_score`, `geographic_hpsa`, `whole_county_hpsa`.
 
 This table is **never joined to MEPS persons**.
+
+## Phase 3b class-level exports
+
+Built by `uv run saa classes run` (`src/saa/classes/`). MEPS and CMS aggregates are computed in separate modules and meet only at the class level.
+
+| File (`docs/figures/`) | Grain | Contents |
+|---|---|---|
+| `p3b_class_profile_meps.csv` | population (all / medicare) × period (2019–2024 / excl. 2020) × class × metric | Survey-weighted estimate, SE, RSE, `n_unweighted`, `n_persons`, `reliable` (n ≥ 100 and RSE ≤ 30%). Metrics: persistence, switched_within, switched_across, discontinued, switch_share, median_months_on_drug, low_adherence, dsr, OOP per fill / per 30d, OOP share, high OOP share, brand share, mail order, payer mix |
+| `p3b_class_access_cms.csv` | class × metric × weighting (enrollment / unweighted) | Part D PA, ST, QL, mean tier, specialty-tier share, estimated OOP/30d, coverage; claims-weighted over the class's ingredients, contract years 2019–2024 |
+| `p3b_outcomes_by_condition.csv` | CCSR category | Persistent / switched / discontinued shares of new starts |
+| `p3b_correlations_{medicare,all}.csv` | metric pair | Spearman rho, bootstrap 95% CI, p, BH q, number of classes |
+| `p3b_cost_sensitivity.csv` | class | Δ persistence per +$10 OOP/30d with 90% interval, rank median and interval, P(top 5) |
+| `p3b_clusters.csv` | class | Cluster and archetype descriptor |
+| `p3b_hypotheses.csv` | hypothesis × variant | H1–H4 estimates and verdicts |
+| `p3b_within_person_{summary,pairs}.csv` | summary / class pair | Exchangeable correlation; phi for common class pairs |
+| `p3b_sensitivity_2020.csv` | metric | Rank agreement of class estimates with and without 2020 |
 
 ## Silver tables (selected)
 

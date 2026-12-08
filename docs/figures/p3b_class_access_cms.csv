@@ -1,0 +1,603 @@
+drug_class,metric,weighting,estimate,n_ingredients,n_unweighted,claims
+5-alpha-reductase inhibitors,cms_pa,enrollment,0,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_pa,unweighted,0,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_st,enrollment,7.02191e-05,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_st,unweighted,0.000301177,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_ql,enrollment,0.446849,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_ql,unweighted,0.311038,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_tier,enrollment,1.57442,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_tier,unweighted,1.32214,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_specialty,enrollment,0,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_specialty,unweighted,0,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_est_oop_30d,enrollment,5.53589,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_est_oop_30d,unweighted,3.72093,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_coverage,enrollment,0.995283,2,20028,4.02053e+07
+5-alpha-reductase inhibitors,cms_coverage,unweighted,0.986902,2,20028,4.02053e+07
+5-aminosalicylates,cms_pa,enrollment,5.87529e-06,4,34915,5.3735e+06
+5-aminosalicylates,cms_pa,unweighted,7.19204e-06,4,34915,5.3735e+06
+5-aminosalicylates,cms_st,enrollment,0.00616829,4,34915,5.3735e+06
+5-aminosalicylates,cms_st,unweighted,0.00462088,4,34915,5.3735e+06
+5-aminosalicylates,cms_ql,enrollment,0.332232,4,34915,5.3735e+06
+5-aminosalicylates,cms_ql,unweighted,0.2047,4,34915,5.3735e+06
+5-aminosalicylates,cms_tier,enrollment,2.70171,4,34915,5.3735e+06
+5-aminosalicylates,cms_tier,unweighted,2.06279,4,34915,5.3735e+06
+5-aminosalicylates,cms_specialty,enrollment,0.000575387,4,34915,5.3735e+06
+5-aminosalicylates,cms_specialty,unweighted,0.000433087,4,34915,5.3735e+06
+5-aminosalicylates,cms_est_oop_30d,enrollment,47.2302,4,34915,5.3735e+06
+5-aminosalicylates,cms_est_oop_30d,unweighted,29.1456,4,34915,5.3735e+06
+5-aminosalicylates,cms_coverage,enrollment,0.995766,4,34915,5.3735e+06
+5-aminosalicylates,cms_coverage,unweighted,0.988542,4,34915,5.3735e+06
+agents for pulmonary hypertension,cms_pa,enrollment,0.995725,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_pa,unweighted,0.997765,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_st,enrollment,1.68354e-06,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_st,unweighted,2.90043e-06,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_ql,enrollment,0.868208,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_ql,unweighted,0.78255,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_tier,enrollment,3.58261,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_tier,unweighted,2.71105,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_specialty,enrollment,0.289045,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_specialty,unweighted,0.232342,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_est_oop_30d,enrollment,599.094,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_est_oop_30d,unweighted,520.514,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_coverage,enrollment,0.921707,9,65363,5.10382e+06
+agents for pulmonary hypertension,cms_coverage,unweighted,0.910102,9,65363,5.10382e+06
+angiotensin converting enzyme inhibitors,cms_pa,enrollment,0.000773845,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_pa,unweighted,0.0508878,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_st,enrollment,0.0030202,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_st,unweighted,0.0178128,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_ql,enrollment,0.236211,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_ql,unweighted,0.0504689,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_tier,enrollment,1.40361,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_tier,unweighted,1.68473,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_specialty,enrollment,0.000228647,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_specialty,unweighted,0.00349291,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_est_oop_30d,enrollment,1.43096,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_est_oop_30d,unweighted,1.50945,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_coverage,enrollment,0.997768,10,98602,2.45717e+08
+angiotensin converting enzyme inhibitors,cms_coverage,unweighted,0.988997,10,98602,2.45717e+08
+angiotensin ii inhibitors,cms_pa,enrollment,1.67715e-05,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_pa,unweighted,4.84143e-05,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_st,enrollment,0.000977366,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_st,unweighted,0.00278514,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_ql,enrollment,0.683982,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_ql,unweighted,0.319667,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_tier,enrollment,1.47293,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_tier,unweighted,1.71875,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_specialty,enrollment,0,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_specialty,unweighted,0,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_est_oop_30d,enrollment,2.47971,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_est_oop_30d,unweighted,1.90017,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_coverage,enrollment,0.992941,7,61618,2.279e+08
+angiotensin ii inhibitors,cms_coverage,unweighted,0.983556,7,61618,2.279e+08
+angiotensin receptor blockers and neprilysin inhibitors,cms_pa,enrollment,0.0623531,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_pa,unweighted,0.105159,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_st,enrollment,0,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_st,unweighted,0,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_ql,enrollment,0.624253,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_ql,unweighted,0.656179,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_tier,enrollment,2.97588,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_tier,unweighted,2.57925,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_specialty,enrollment,0,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_specialty,unweighted,0,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_est_oop_30d,enrollment,58.6033,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_est_oop_30d,unweighted,52.7545,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_coverage,enrollment,0.998014,1,10151,1.21684e+07
+angiotensin receptor blockers and neprilysin inhibitors,cms_coverage,unweighted,0.989273,1,10151,1.21684e+07
+"antiadrenergic agents, centrally acting",cms_pa,enrollment,0.235128,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_pa,unweighted,0.0434435,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_st,enrollment,0.000812842,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_st,unweighted,0.00745645,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_ql,enrollment,0.489191,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_ql,unweighted,0.499313,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_tier,enrollment,1.28137,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_tier,unweighted,1.15845,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_specialty,enrollment,0,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_specialty,unweighted,0,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_est_oop_30d,enrollment,3.12879,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_est_oop_30d,unweighted,2.62842,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_coverage,enrollment,0.995226,3,25093,2.00588e+07
+"antiadrenergic agents, centrally acting",cms_coverage,unweighted,0.98413,3,25093,2.00588e+07
+"antiadrenergic agents, peripherally acting",cms_pa,enrollment,6.93295e-06,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_pa,unweighted,7.83545e-05,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_st,enrollment,9.03539e-05,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_st,unweighted,0.00137536,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_ql,enrollment,0.247119,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_ql,unweighted,0.24971,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_tier,enrollment,1.73964,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_tier,unweighted,1.4077,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_specialty,enrollment,0,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_specialty,unweighted,0,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_est_oop_30d,enrollment,5.48749,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_est_oop_30d,unweighted,4.05003,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_coverage,enrollment,0.994643,8,73422,1.34124e+08
+"antiadrenergic agents, peripherally acting",cms_coverage,unweighted,0.985878,8,73422,1.34124e+08
+antianginal agents,cms_pa,enrollment,0.00816401,4,40593,4.33214e+07
+antianginal agents,cms_pa,unweighted,0.0110336,4,40593,4.33214e+07
+antianginal agents,cms_st,enrollment,0.00119166,4,40593,4.33214e+07
+antianginal agents,cms_st,unweighted,0.00325639,4,40593,4.33214e+07
+antianginal agents,cms_ql,enrollment,0.253003,4,40593,4.33214e+07
+antianginal agents,cms_ql,unweighted,0.167023,4,40593,4.33214e+07
+antianginal agents,cms_tier,enrollment,1.88577,4,40593,4.33214e+07
+antianginal agents,cms_tier,unweighted,1.52728,4,40593,4.33214e+07
+antianginal agents,cms_specialty,enrollment,0,4,40593,4.33214e+07
+antianginal agents,cms_specialty,unweighted,0,4,40593,4.33214e+07
+antianginal agents,cms_est_oop_30d,enrollment,10.3934,4,40593,4.33214e+07
+antianginal agents,cms_est_oop_30d,unweighted,7.31452,4,40593,4.33214e+07
+antianginal agents,cms_coverage,enrollment,0.997705,4,40593,4.33214e+07
+antianginal agents,cms_coverage,unweighted,0.98923,4,40593,4.33214e+07
+antiarrhythmic agents,cms_pa,enrollment,0.0128347,15,137613,8.78585e+07
+antiarrhythmic agents,cms_pa,unweighted,0.0193703,15,137613,8.78585e+07
+antiarrhythmic agents,cms_st,enrollment,0.000167509,15,137613,8.78585e+07
+antiarrhythmic agents,cms_st,unweighted,0.00131692,15,137613,8.78585e+07
+antiarrhythmic agents,cms_ql,enrollment,0.164247,15,137613,8.78585e+07
+antiarrhythmic agents,cms_ql,unweighted,0.0886241,15,137613,8.78585e+07
+antiarrhythmic agents,cms_tier,enrollment,1.93825,15,137613,8.78585e+07
+antiarrhythmic agents,cms_tier,unweighted,1.56773,15,137613,8.78585e+07
+antiarrhythmic agents,cms_specialty,enrollment,0,15,137613,8.78585e+07
+antiarrhythmic agents,cms_specialty,unweighted,0,15,137613,8.78585e+07
+antiarrhythmic agents,cms_est_oop_30d,enrollment,10.4285,15,137613,8.78585e+07
+antiarrhythmic agents,cms_est_oop_30d,unweighted,7.44695,15,137613,8.78585e+07
+antiarrhythmic agents,cms_coverage,enrollment,0.996266,15,137613,8.78585e+07
+antiarrhythmic agents,cms_coverage,unweighted,0.987185,15,137613,8.78585e+07
+anticoagulants,cms_pa,enrollment,0.000230067,8,51988,1.80834e+08
+anticoagulants,cms_pa,unweighted,0.000794525,8,51988,1.80834e+08
+anticoagulants,cms_st,enrollment,0.0174791,8,51988,1.80834e+08
+anticoagulants,cms_st,unweighted,0.00533835,8,51988,1.80834e+08
+anticoagulants,cms_ql,enrollment,0.672544,8,51988,1.80834e+08
+anticoagulants,cms_ql,unweighted,0.487364,8,51988,1.80834e+08
+anticoagulants,cms_tier,enrollment,2.62022,8,51988,1.80834e+08
+anticoagulants,cms_tier,unweighted,2.25067,8,51988,1.80834e+08
+anticoagulants,cms_specialty,enrollment,2.15507e-07,8,51988,1.80834e+08
+anticoagulants,cms_specialty,unweighted,2.69621e-07,8,51988,1.80834e+08
+anticoagulants,cms_est_oop_30d,enrollment,48.5125,8,51988,1.80834e+08
+anticoagulants,cms_est_oop_30d,unweighted,39.056,8,51988,1.80834e+08
+anticoagulants,cms_coverage,enrollment,0.97481,8,51988,1.80834e+08
+anticoagulants,cms_coverage,unweighted,0.978416,8,51988,1.80834e+08
+anticonvulsants,cms_pa,enrollment,0.126797,32,296825,4.57833e+08
+anticonvulsants,cms_pa,unweighted,0.133619,32,296825,4.57833e+08
+anticonvulsants,cms_st,enrollment,0.0134834,32,296825,4.57833e+08
+anticonvulsants,cms_st,unweighted,0.0241078,32,296825,4.57833e+08
+anticonvulsants,cms_ql,enrollment,0.628203,32,296825,4.57833e+08
+anticonvulsants,cms_ql,unweighted,0.620876,32,296825,4.57833e+08
+anticonvulsants,cms_tier,enrollment,2.06798,32,296825,4.57833e+08
+anticonvulsants,cms_tier,unweighted,1.55157,32,296825,4.57833e+08
+anticonvulsants,cms_specialty,enrollment,0.00160611,32,296825,4.57833e+08
+anticonvulsants,cms_specialty,unweighted,0.00138085,32,296825,4.57833e+08
+anticonvulsants,cms_est_oop_30d,enrollment,14.1581,32,296825,4.57833e+08
+anticonvulsants,cms_est_oop_30d,unweighted,8.81757,32,296825,4.57833e+08
+anticonvulsants,cms_coverage,enrollment,0.997516,32,296825,4.57833e+08
+anticonvulsants,cms_coverage,unweighted,0.988739,32,296825,4.57833e+08
+antidepressants,cms_pa,enrollment,0.0610007,29,255007,5.03064e+08
+antidepressants,cms_pa,unweighted,0.045976,29,255007,5.03064e+08
+antidepressants,cms_st,enrollment,0.0267748,29,255007,5.03064e+08
+antidepressants,cms_st,unweighted,0.0295776,29,255007,5.03064e+08
+antidepressants,cms_ql,enrollment,0.443679,29,255007,5.03064e+08
+antidepressants,cms_ql,unweighted,0.391189,29,255007,5.03064e+08
+antidepressants,cms_tier,enrollment,1.59101,29,255007,5.03064e+08
+antidepressants,cms_tier,unweighted,1.35662,29,255007,5.03064e+08
+antidepressants,cms_specialty,enrollment,0,29,255007,5.03064e+08
+antidepressants,cms_specialty,unweighted,0,29,255007,5.03064e+08
+antidepressants,cms_est_oop_30d,enrollment,6.88533,29,255007,5.03064e+08
+antidepressants,cms_est_oop_30d,unweighted,5.02833,29,255007,5.03064e+08
+antidepressants,cms_coverage,enrollment,0.997775,29,255007,5.03064e+08
+antidepressants,cms_coverage,unweighted,0.989043,29,255007,5.03064e+08
+antidiabetic agents,cms_pa,enrollment,0.0770713,53,312119,5.18493e+08
+antidiabetic agents,cms_pa,unweighted,0.0460495,54,312742,5.18493e+08
+antidiabetic agents,cms_st,enrollment,0.0120901,53,312119,5.18493e+08
+antidiabetic agents,cms_st,unweighted,0.0323352,54,312742,5.18493e+08
+antidiabetic agents,cms_ql,enrollment,0.737665,53,312119,5.18493e+08
+antidiabetic agents,cms_ql,unweighted,0.661193,54,312742,5.18493e+08
+antidiabetic agents,cms_tier,enrollment,2.16352,53,312119,5.18493e+08
+antidiabetic agents,cms_tier,unweighted,2.10995,54,312742,5.18493e+08
+antidiabetic agents,cms_specialty,enrollment,0.000834731,53,312119,5.18493e+08
+antidiabetic agents,cms_specialty,unweighted,0.000910838,54,312742,5.18493e+08
+antidiabetic agents,cms_est_oop_30d,enrollment,27.206,53,312119,5.18493e+08
+antidiabetic agents,cms_est_oop_30d,unweighted,24.9083,54,312742,5.18493e+08
+antidiabetic agents,cms_coverage,enrollment,0.94347,53,312119,5.18493e+08
+antidiabetic agents,cms_coverage,unweighted,0.918762,54,312742,5.18493e+08
+antigout agents,cms_pa,enrollment,0.000651109,4,40585,5.55154e+07
+antigout agents,cms_pa,unweighted,0.00605124,4,40585,5.55154e+07
+antigout agents,cms_st,enrollment,0.000142357,4,40585,5.55154e+07
+antigout agents,cms_st,unweighted,0.00105004,4,40585,5.55154e+07
+antigout agents,cms_ql,enrollment,0.0525997,4,40585,5.55154e+07
+antigout agents,cms_ql,unweighted,0.0309779,4,40585,5.55154e+07
+antigout agents,cms_tier,enrollment,1.35346,4,40585,5.55154e+07
+antigout agents,cms_tier,unweighted,1.2265,4,40585,5.55154e+07
+antigout agents,cms_specialty,enrollment,0,4,40585,5.55154e+07
+antigout agents,cms_specialty,unweighted,0,4,40585,5.55154e+07
+antigout agents,cms_est_oop_30d,enrollment,4.27778,4,40585,5.55154e+07
+antigout agents,cms_est_oop_30d,unweighted,3.6667,4,40585,5.55154e+07
+antigout agents,cms_coverage,enrollment,0.998013,4,40585,5.55154e+07
+antigout agents,cms_coverage,unweighted,0.989271,4,40585,5.55154e+07
+antihyperlipidemic agents,cms_pa,enrollment,0.0110935,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_pa,unweighted,0.0130226,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_st,enrollment,0.0230361,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_st,unweighted,0.0292437,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_ql,enrollment,0.641934,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_ql,unweighted,0.530449,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_tier,enrollment,1.55998,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_tier,unweighted,1.74251,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_specialty,enrollment,0.000313841,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_specialty,unweighted,0.000880793,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_est_oop_30d,enrollment,5.03591,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_est_oop_30d,unweighted,3.96199,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_coverage,enrollment,0.993492,22,169908,7.55495e+08
+antihyperlipidemic agents,cms_coverage,unweighted,0.984745,22,169908,7.55495e+08
+antihypertensive combinations,cms_pa,enrollment,0,9,89854,9.72328e+07
+antihypertensive combinations,cms_pa,unweighted,0,9,89854,9.72328e+07
+antihypertensive combinations,cms_st,enrollment,0.000324574,9,89854,9.72328e+07
+antihypertensive combinations,cms_st,unweighted,0.00103079,9,89854,9.72328e+07
+antihypertensive combinations,cms_ql,enrollment,0.40055,9,89854,9.72328e+07
+antihypertensive combinations,cms_ql,unweighted,0.155779,9,89854,9.72328e+07
+antihypertensive combinations,cms_tier,enrollment,1.45228,9,89854,9.72328e+07
+antihypertensive combinations,cms_tier,unweighted,1.5696,9,89854,9.72328e+07
+antihypertensive combinations,cms_specialty,enrollment,0,9,89854,9.72328e+07
+antihypertensive combinations,cms_specialty,unweighted,0,9,89854,9.72328e+07
+antihypertensive combinations,cms_est_oop_30d,enrollment,2.59484,9,89854,9.72328e+07
+antihypertensive combinations,cms_est_oop_30d,unweighted,1.92203,9,89854,9.72328e+07
+antihypertensive combinations,cms_coverage,enrollment,0.994482,9,89854,9.72328e+07
+antihypertensive combinations,cms_coverage,unweighted,0.985413,9,89854,9.72328e+07
+antimalarial agents,cms_pa,enrollment,0.114214,5,43158,4.13912e+07
+antimalarial agents,cms_pa,unweighted,0.10228,5,43158,4.13912e+07
+antimalarial agents,cms_st,enrollment,0.00866862,5,43158,4.13912e+07
+antimalarial agents,cms_st,unweighted,0.00285574,5,43158,4.13912e+07
+antimalarial agents,cms_ql,enrollment,0.121612,5,43158,4.13912e+07
+antimalarial agents,cms_ql,unweighted,0.0751817,5,43158,4.13912e+07
+antimalarial agents,cms_tier,enrollment,2.24155,5,43158,4.13912e+07
+antimalarial agents,cms_tier,unweighted,1.67346,5,43158,4.13912e+07
+antimalarial agents,cms_specialty,enrollment,0,5,43158,4.13912e+07
+antimalarial agents,cms_specialty,unweighted,0,5,43158,4.13912e+07
+antimalarial agents,cms_est_oop_30d,enrollment,14.8599,5,43158,4.13912e+07
+antimalarial agents,cms_est_oop_30d,unweighted,7.40059,5,43158,4.13912e+07
+antimalarial agents,cms_coverage,enrollment,0.998014,5,43158,4.13912e+07
+antimalarial agents,cms_coverage,unweighted,0.989273,5,43158,4.13912e+07
+antimetabolites,cms_pa,enrollment,0.844712,8,65687,1.77196e+07
+antimetabolites,cms_pa,unweighted,0.89203,8,65687,1.77196e+07
+antimetabolites,cms_st,enrollment,0.0146316,8,65687,1.77196e+07
+antimetabolites,cms_st,unweighted,0.0855804,8,65687,1.77196e+07
+antimetabolites,cms_ql,enrollment,0.144073,8,65687,1.77196e+07
+antimetabolites,cms_ql,unweighted,0.140673,8,65687,1.77196e+07
+antimetabolites,cms_tier,enrollment,2.40725,8,65687,1.77196e+07
+antimetabolites,cms_tier,unweighted,1.996,8,65687,1.77196e+07
+antimetabolites,cms_specialty,enrollment,0.138675,8,65687,1.77196e+07
+antimetabolites,cms_specialty,unweighted,0.105731,8,65687,1.77196e+07
+antimetabolites,cms_est_oop_30d,enrollment,670.577,8,65687,1.77196e+07
+antimetabolites,cms_est_oop_30d,unweighted,576.388,8,65687,1.77196e+07
+antimetabolites,cms_coverage,enrollment,0.996632,8,65687,1.77196e+07
+antimetabolites,cms_coverage,unweighted,0.98777,8,65687,1.77196e+07
+antineoplastic hormones,cms_pa,enrollment,0.00949217,10,84142,1.97964e+07
+antineoplastic hormones,cms_pa,unweighted,0.0258965,10,84142,1.97964e+07
+antineoplastic hormones,cms_st,enrollment,0,10,84142,1.97964e+07
+antineoplastic hormones,cms_st,unweighted,0,10,84142,1.97964e+07
+antineoplastic hormones,cms_ql,enrollment,0.257096,10,84142,1.97964e+07
+antineoplastic hormones,cms_ql,unweighted,0.135152,10,84142,1.97964e+07
+antineoplastic hormones,cms_tier,enrollment,1.95945,10,84142,1.97964e+07
+antineoplastic hormones,cms_tier,unweighted,1.58712,10,84142,1.97964e+07
+antineoplastic hormones,cms_specialty,enrollment,0.000324967,10,84142,1.97964e+07
+antineoplastic hormones,cms_specialty,unweighted,0.000260207,10,84142,1.97964e+07
+antineoplastic hormones,cms_est_oop_30d,enrollment,12.9875,10,84142,1.97964e+07
+antineoplastic hormones,cms_est_oop_30d,unweighted,9.09367,10,84142,1.97964e+07
+antineoplastic hormones,cms_coverage,enrollment,0.992646,10,84142,1.97964e+07
+antineoplastic hormones,cms_coverage,unweighted,0.984449,10,84142,1.97964e+07
+antiparkinson agents,cms_pa,enrollment,0.109447,7,69922,5.44744e+07
+antiparkinson agents,cms_pa,unweighted,0.119094,7,69922,5.44744e+07
+antiparkinson agents,cms_st,enrollment,0.159429,7,69922,5.44744e+07
+antiparkinson agents,cms_st,unweighted,0.0746307,7,69922,5.44744e+07
+antiparkinson agents,cms_ql,enrollment,0.10947,7,69922,5.44744e+07
+antiparkinson agents,cms_ql,unweighted,0.0431972,7,69922,5.44744e+07
+antiparkinson agents,cms_tier,enrollment,1.99162,7,69922,5.44744e+07
+antiparkinson agents,cms_tier,unweighted,1.62829,7,69922,5.44744e+07
+antiparkinson agents,cms_specialty,enrollment,0,7,69922,5.44744e+07
+antiparkinson agents,cms_specialty,unweighted,0,7,69922,5.44744e+07
+antiparkinson agents,cms_est_oop_30d,enrollment,9.55318,7,69922,5.44744e+07
+antiparkinson agents,cms_est_oop_30d,unweighted,7.47531,7,69922,5.44744e+07
+antiparkinson agents,cms_coverage,enrollment,0.997089,7,69922,5.44744e+07
+antiparkinson agents,cms_coverage,unweighted,0.988502,7,69922,5.44744e+07
+antiplatelet agents,cms_pa,enrollment,0.00369659,8,55005,8.01349e+07
+antiplatelet agents,cms_pa,unweighted,0.00414666,8,55005,8.01349e+07
+antiplatelet agents,cms_st,enrollment,5.27545e-05,8,55005,8.01349e+07
+antiplatelet agents,cms_st,unweighted,0.000238407,8,55005,8.01349e+07
+antiplatelet agents,cms_ql,enrollment,0.636759,8,55005,8.01349e+07
+antiplatelet agents,cms_ql,unweighted,0.253758,8,55005,8.01349e+07
+antiplatelet agents,cms_tier,enrollment,1.53808,8,55005,8.01349e+07
+antiplatelet agents,cms_tier,unweighted,1.26756,8,55005,8.01349e+07
+antiplatelet agents,cms_specialty,enrollment,0.00178852,8,55005,8.01349e+07
+antiplatelet agents,cms_specialty,unweighted,0.00160005,8,55005,8.01349e+07
+antiplatelet agents,cms_est_oop_30d,enrollment,24.7888,8,55005,8.01349e+07
+antiplatelet agents,cms_est_oop_30d,unweighted,18.6821,8,55005,8.01349e+07
+antiplatelet agents,cms_coverage,enrollment,0.994081,8,55005,8.01349e+07
+antiplatelet agents,cms_coverage,unweighted,0.986408,8,55005,8.01349e+07
+antipsychotics,cms_pa,enrollment,0.253768,18,179207,1.43455e+08
+antipsychotics,cms_pa,unweighted,0.288949,18,179207,1.43455e+08
+antipsychotics,cms_st,enrollment,0.0316783,18,179207,1.43455e+08
+antipsychotics,cms_st,unweighted,0.0673197,18,179207,1.43455e+08
+antipsychotics,cms_ql,enrollment,0.855496,18,179207,1.43455e+08
+antipsychotics,cms_ql,unweighted,0.803344,18,179207,1.43455e+08
+antipsychotics,cms_tier,enrollment,2.55121,18,179207,1.43455e+08
+antipsychotics,cms_tier,unweighted,1.92078,18,179207,1.43455e+08
+antipsychotics,cms_specialty,enrollment,0.0248998,18,179207,1.43455e+08
+antipsychotics,cms_specialty,unweighted,0.0221293,18,179207,1.43455e+08
+antipsychotics,cms_est_oop_30d,enrollment,62.6924,18,179207,1.43455e+08
+antipsychotics,cms_est_oop_30d,unweighted,39.2545,18,179207,1.43455e+08
+antipsychotics,cms_coverage,enrollment,0.997882,18,179207,1.43455e+08
+antipsychotics,cms_coverage,unweighted,0.98894,18,179207,1.43455e+08
+antirheumatics,cms_pa,enrollment,0.627014,7,41574,8.33917e+06
+antirheumatics,cms_pa,unweighted,0.650688,7,41574,8.33917e+06
+antirheumatics,cms_st,enrollment,2.59514e-05,7,41574,8.33917e+06
+antirheumatics,cms_st,unweighted,0.000168156,7,41574,8.33917e+06
+antirheumatics,cms_ql,enrollment,0.724925,7,41574,8.33917e+06
+antirheumatics,cms_ql,unweighted,0.483481,7,41574,8.33917e+06
+antirheumatics,cms_tier,enrollment,4.13686,7,41574,8.33917e+06
+antirheumatics,cms_tier,unweighted,3.3123,7,41574,8.33917e+06
+antirheumatics,cms_specialty,enrollment,0.603321,7,41574,8.33917e+06
+antirheumatics,cms_specialty,unweighted,0.471981,7,41574,8.33917e+06
+antirheumatics,cms_est_oop_30d,enrollment,1317.15,7,41574,8.33917e+06
+antirheumatics,cms_est_oop_30d,unweighted,1130.67,7,41574,8.33917e+06
+antirheumatics,cms_coverage,enrollment,0.931177,7,41574,8.33917e+06
+antirheumatics,cms_coverage,unweighted,0.930547,7,41574,8.33917e+06
+"anxiolytics, sedatives, and hypnotics",cms_pa,enrollment,0.183448,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_pa,unweighted,0.185143,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_st,enrollment,0.000583674,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_st,unweighted,0.00436889,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_ql,enrollment,0.647812,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_ql,unweighted,0.600447,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_tier,enrollment,2.12367,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_tier,unweighted,1.67125,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_specialty,enrollment,0.000279563,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_specialty,unweighted,0.000258057,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_est_oop_30d,enrollment,12.7691,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_est_oop_30d,unweighted,8.61799,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_coverage,enrollment,0.976454,14,103389,1.9034e+08
+"anxiolytics, sedatives, and hypnotics",cms_coverage,unweighted,0.949327,14,103389,1.9034e+08
+beta-adrenergic blocking agents,cms_pa,enrollment,0.00030206,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_pa,unweighted,0.00124607,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_st,enrollment,0.00256209,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_st,unweighted,0.00221415,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_ql,enrollment,0.163138,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_ql,unweighted,0.0742305,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_tier,enrollment,1.12758,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_tier,unweighted,1.08771,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_specialty,enrollment,0.000106178,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_specialty,unweighted,9.25371e-05,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_est_oop_30d,enrollment,2.57,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_est_oop_30d,unweighted,2.34835,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_coverage,enrollment,0.995935,16,131011,4.03549e+08
+beta-adrenergic blocking agents,cms_coverage,unweighted,0.986621,16,131011,4.03549e+08
+bone resorption inhibitors,cms_pa,enrollment,0.0117544,2,20229,4.67078e+07
+bone resorption inhibitors,cms_pa,unweighted,0.0118826,3,20918,4.67078e+07
+bone resorption inhibitors,cms_st,enrollment,0.00576146,2,20229,4.67078e+07
+bone resorption inhibitors,cms_st,unweighted,0.0131533,3,20918,4.67078e+07
+bone resorption inhibitors,cms_ql,enrollment,0.770008,2,20229,4.67078e+07
+bone resorption inhibitors,cms_ql,unweighted,0.606985,3,20918,4.67078e+07
+bone resorption inhibitors,cms_tier,enrollment,1.22406,2,20229,4.67078e+07
+bone resorption inhibitors,cms_tier,unweighted,1.26552,3,20918,4.67078e+07
+bone resorption inhibitors,cms_specialty,enrollment,0,2,20229,4.67078e+07
+bone resorption inhibitors,cms_specialty,unweighted,7.0866e-09,3,20918,4.67078e+07
+bone resorption inhibitors,cms_est_oop_30d,enrollment,3.05366,2,20229,4.67078e+07
+bone resorption inhibitors,cms_est_oop_30d,unweighted,2.54303,3,20918,4.67078e+07
+bone resorption inhibitors,cms_coverage,enrollment,0.996075,2,20229,4.67078e+07
+bone resorption inhibitors,cms_coverage,unweighted,0.988837,3,20918,4.67078e+07
+bronchodilators,cms_pa,enrollment,0.49691,18,114622,1.99939e+08
+bronchodilators,cms_pa,unweighted,0.49434,18,114622,1.99939e+08
+bronchodilators,cms_st,enrollment,0.00345737,18,114622,1.99939e+08
+bronchodilators,cms_st,unweighted,0.0148014,18,114622,1.99939e+08
+bronchodilators,cms_ql,enrollment,0.845994,18,114622,1.99939e+08
+bronchodilators,cms_ql,unweighted,0.868593,18,114622,1.99939e+08
+bronchodilators,cms_tier,enrollment,2.45873,18,114622,1.99939e+08
+bronchodilators,cms_tier,unweighted,2.03191,18,114622,1.99939e+08
+bronchodilators,cms_specialty,enrollment,1.85276e-05,18,114622,1.99939e+08
+bronchodilators,cms_specialty,unweighted,1.64932e-05,18,114622,1.99939e+08
+bronchodilators,cms_est_oop_30d,enrollment,29.9943,18,114622,1.99939e+08
+bronchodilators,cms_est_oop_30d,unweighted,25.0754,18,114622,1.99939e+08
+bronchodilators,cms_coverage,enrollment,0.933315,18,114622,1.99939e+08
+bronchodilators,cms_coverage,unweighted,0.923468,18,114622,1.99939e+08
+calcium channel blocking agents,cms_pa,enrollment,0.00216235,10,81847,2.87625e+08
+calcium channel blocking agents,cms_pa,unweighted,0.00379448,10,81847,2.87625e+08
+calcium channel blocking agents,cms_st,enrollment,0.00457992,10,81847,2.87625e+08
+calcium channel blocking agents,cms_st,unweighted,0.0305024,10,81847,2.87625e+08
+calcium channel blocking agents,cms_ql,enrollment,0.116412,10,81847,2.87625e+08
+calcium channel blocking agents,cms_ql,unweighted,0.0798384,10,81847,2.87625e+08
+calcium channel blocking agents,cms_tier,enrollment,1.16212,10,81847,2.87625e+08
+calcium channel blocking agents,cms_tier,unweighted,1.1101,10,81847,2.87625e+08
+calcium channel blocking agents,cms_specialty,enrollment,1.79773e-06,10,81847,2.87625e+08
+calcium channel blocking agents,cms_specialty,unweighted,2.11004e-06,10,81847,2.87625e+08
+calcium channel blocking agents,cms_est_oop_30d,enrollment,2.16464,10,81847,2.87625e+08
+calcium channel blocking agents,cms_est_oop_30d,unweighted,1.86761,10,81847,2.87625e+08
+calcium channel blocking agents,cms_coverage,enrollment,0.994214,10,81847,2.87625e+08
+calcium channel blocking agents,cms_coverage,unweighted,0.987521,10,81847,2.87625e+08
+cholinesterase inhibitors,cms_pa,enrollment,0.0119379,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_pa,unweighted,0.0127005,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_st,enrollment,0.0241034,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_st,unweighted,0.0423445,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_ql,enrollment,0.856953,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_ql,unweighted,0.61112,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_tier,enrollment,1.56971,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_tier,unweighted,1.35489,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_specialty,enrollment,0,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_specialty,unweighted,0,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_est_oop_30d,enrollment,6.65147,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_est_oop_30d,unweighted,5.32888,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_coverage,enrollment,0.993686,2,16573,4.42601e+07
+cholinesterase inhibitors,cms_coverage,unweighted,0.97893,2,16573,4.42601e+07
+cns stimulants,cms_pa,enrollment,0.274326,11,60311,1.65199e+07
+cns stimulants,cms_pa,unweighted,0.286848,11,60311,1.65199e+07
+cns stimulants,cms_st,enrollment,0.00139635,11,60311,1.65199e+07
+cns stimulants,cms_st,unweighted,0.00845215,11,60311,1.65199e+07
+cns stimulants,cms_ql,enrollment,0.903853,11,60311,1.65199e+07
+cns stimulants,cms_ql,unweighted,0.767399,11,60311,1.65199e+07
+cns stimulants,cms_tier,enrollment,2.90965,11,60311,1.65199e+07
+cns stimulants,cms_tier,unweighted,2.16467,11,60311,1.65199e+07
+cns stimulants,cms_specialty,enrollment,2.30226e-06,11,60311,1.65199e+07
+cns stimulants,cms_specialty,unweighted,6.66059e-06,11,60311,1.65199e+07
+cns stimulants,cms_est_oop_30d,enrollment,38.563,11,60311,1.65199e+07
+cns stimulants,cms_est_oop_30d,unweighted,23.6315,11,60311,1.65199e+07
+cns stimulants,cms_coverage,enrollment,0.935987,11,60311,1.65199e+07
+cns stimulants,cms_coverage,unweighted,0.915285,11,60311,1.65199e+07
+diuretics,cms_pa,enrollment,0.0998264,25,183696,3.27324e+08
+diuretics,cms_pa,unweighted,0.0303522,26,184044,3.27324e+08
+diuretics,cms_st,enrollment,0.00102831,25,183696,3.27324e+08
+diuretics,cms_st,unweighted,0.00499129,26,184044,3.27324e+08
+diuretics,cms_ql,enrollment,0.0120416,25,183696,3.27324e+08
+diuretics,cms_ql,unweighted,0.0176211,26,184044,3.27324e+08
+diuretics,cms_tier,enrollment,1.19577,25,183696,3.27324e+08
+diuretics,cms_tier,unweighted,1.13504,26,184044,3.27324e+08
+diuretics,cms_specialty,enrollment,0,25,183696,3.27324e+08
+diuretics,cms_specialty,unweighted,0,26,184044,3.27324e+08
+diuretics,cms_est_oop_30d,enrollment,2.65968,25,183696,3.27324e+08
+diuretics,cms_est_oop_30d,unweighted,2.09803,26,184044,3.27324e+08
+diuretics,cms_coverage,enrollment,0.99533,25,183696,3.27324e+08
+diuretics,cms_coverage,unweighted,0.985588,26,184044,3.27324e+08
+functional bowel disorder agents,cms_pa,enrollment,0.064161,8,39256,2.28659e+07
+functional bowel disorder agents,cms_pa,unweighted,0.128975,8,39256,2.28659e+07
+functional bowel disorder agents,cms_st,enrollment,0.00201241,8,39256,2.28659e+07
+functional bowel disorder agents,cms_st,unweighted,0.00659263,8,39256,2.28659e+07
+functional bowel disorder agents,cms_ql,enrollment,0.509485,8,39256,2.28659e+07
+functional bowel disorder agents,cms_ql,unweighted,0.433172,8,39256,2.28659e+07
+functional bowel disorder agents,cms_tier,enrollment,2.78733,8,39256,2.28659e+07
+functional bowel disorder agents,cms_tier,unweighted,2.30885,8,39256,2.28659e+07
+functional bowel disorder agents,cms_specialty,enrollment,0.00219554,8,39256,2.28659e+07
+functional bowel disorder agents,cms_specialty,unweighted,0.00209301,8,39256,2.28659e+07
+functional bowel disorder agents,cms_est_oop_30d,enrollment,57.9805,8,39256,2.28659e+07
+functional bowel disorder agents,cms_est_oop_30d,unweighted,38.7796,8,39256,2.28659e+07
+functional bowel disorder agents,cms_coverage,enrollment,0.932004,8,39256,2.28659e+07
+functional bowel disorder agents,cms_coverage,unweighted,0.917581,8,39256,2.28659e+07
+leukotriene modifiers,cms_pa,enrollment,0.0042453,1,10151,6.63592e+07
+leukotriene modifiers,cms_pa,unweighted,0.00345162,1,10151,6.63592e+07
+leukotriene modifiers,cms_st,enrollment,0,1,10151,6.63592e+07
+leukotriene modifiers,cms_st,unweighted,0,1,10151,6.63592e+07
+leukotriene modifiers,cms_ql,enrollment,0.641984,1,10151,6.63592e+07
+leukotriene modifiers,cms_ql,unweighted,0.238315,1,10151,6.63592e+07
+leukotriene modifiers,cms_tier,enrollment,1.39502,1,10151,6.63592e+07
+leukotriene modifiers,cms_tier,unweighted,1.28987,1,10151,6.63592e+07
+leukotriene modifiers,cms_specialty,enrollment,0,1,10151,6.63592e+07
+leukotriene modifiers,cms_specialty,unweighted,0,1,10151,6.63592e+07
+leukotriene modifiers,cms_est_oop_30d,enrollment,3.00743,1,10151,6.63592e+07
+leukotriene modifiers,cms_est_oop_30d,unweighted,3.12509,1,10151,6.63592e+07
+leukotriene modifiers,cms_coverage,enrollment,0.998014,1,10151,6.63592e+07
+leukotriene modifiers,cms_coverage,unweighted,0.989273,1,10151,6.63592e+07
+miscellaneous central nervous system agents,cms_pa,enrollment,0.769855,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_pa,unweighted,0.476327,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_st,enrollment,0.028476,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_st,unweighted,0.0607088,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_ql,enrollment,0.715427,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_ql,unweighted,0.448539,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_tier,enrollment,2.42545,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_tier,unweighted,1.83902,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_specialty,enrollment,0,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_specialty,unweighted,0,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_est_oop_30d,enrollment,20.8515,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_est_oop_30d,unweighted,12.2792,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_coverage,enrollment,0.994905,3,30212,3.42415e+07
+miscellaneous central nervous system agents,cms_coverage,unweighted,0.988539,3,30212,3.42415e+07
+muscle relaxants,cms_pa,enrollment,0.185805,6,43272,1.00138e+08
+muscle relaxants,cms_pa,unweighted,0.241644,6,43272,1.00138e+08
+muscle relaxants,cms_st,enrollment,0.0120794,6,43272,1.00138e+08
+muscle relaxants,cms_st,unweighted,0.00374973,6,43272,1.00138e+08
+muscle relaxants,cms_ql,enrollment,0.143543,6,43272,1.00138e+08
+muscle relaxants,cms_ql,unweighted,0.0706963,6,43272,1.00138e+08
+muscle relaxants,cms_tier,enrollment,2.21075,6,43272,1.00138e+08
+muscle relaxants,cms_tier,unweighted,1.79326,6,43272,1.00138e+08
+muscle relaxants,cms_specialty,enrollment,0.000121852,6,43272,1.00138e+08
+muscle relaxants,cms_specialty,unweighted,0.000215283,6,43272,1.00138e+08
+muscle relaxants,cms_est_oop_30d,enrollment,12.1695,6,43272,1.00138e+08
+muscle relaxants,cms_est_oop_30d,unweighted,9.93553,6,43272,1.00138e+08
+muscle relaxants,cms_coverage,enrollment,0.94016,6,43272,1.00138e+08
+muscle relaxants,cms_coverage,unweighted,0.953328,6,43272,1.00138e+08
+ophthalmic preparations,cms_pa,enrollment,0.0845059,49,366259,1.98018e+08
+ophthalmic preparations,cms_pa,unweighted,0.109234,49,366259,1.98018e+08
+ophthalmic preparations,cms_st,enrollment,0.0119595,49,366259,1.98018e+08
+ophthalmic preparations,cms_st,unweighted,0.0190883,49,366259,1.98018e+08
+ophthalmic preparations,cms_ql,enrollment,0.183445,49,366259,1.98018e+08
+ophthalmic preparations,cms_ql,unweighted,0.215211,49,366259,1.98018e+08
+ophthalmic preparations,cms_tier,enrollment,2.00747,49,366259,1.98018e+08
+ophthalmic preparations,cms_tier,unweighted,1.66314,49,366259,1.98018e+08
+ophthalmic preparations,cms_specialty,enrollment,0.00271878,49,366259,1.98018e+08
+ophthalmic preparations,cms_specialty,unweighted,0.00212214,49,366259,1.98018e+08
+ophthalmic preparations,cms_est_oop_30d,enrollment,26.4744,49,366259,1.98018e+08
+ophthalmic preparations,cms_est_oop_30d,unweighted,21.3677,49,366259,1.98018e+08
+ophthalmic preparations,cms_coverage,enrollment,0.974848,49,366259,1.98018e+08
+ophthalmic preparations,cms_coverage,unweighted,0.965292,49,366259,1.98018e+08
+proton pump inhibitors,cms_pa,enrollment,0.034486,10,50583,3.14092e+08
+proton pump inhibitors,cms_pa,unweighted,0.00871483,10,50583,3.14092e+08
+proton pump inhibitors,cms_st,enrollment,0.0117294,10,50583,3.14092e+08
+proton pump inhibitors,cms_st,unweighted,0.0220179,10,50583,3.14092e+08
+proton pump inhibitors,cms_ql,enrollment,0.719431,10,50583,3.14092e+08
+proton pump inhibitors,cms_ql,unweighted,0.482331,10,50583,3.14092e+08
+proton pump inhibitors,cms_tier,enrollment,1.63603,10,50583,3.14092e+08
+proton pump inhibitors,cms_tier,unweighted,1.29349,10,50583,3.14092e+08
+proton pump inhibitors,cms_specialty,enrollment,5.96347e-05,10,50583,3.14092e+08
+proton pump inhibitors,cms_specialty,unweighted,8.7717e-05,10,50583,3.14092e+08
+proton pump inhibitors,cms_est_oop_30d,enrollment,7.0586,10,50583,3.14092e+08
+proton pump inhibitors,cms_est_oop_30d,unweighted,4.59016,10,50583,3.14092e+08
+proton pump inhibitors,cms_coverage,enrollment,0.983738,10,50583,3.14092e+08
+proton pump inhibitors,cms_coverage,unweighted,0.970471,10,50583,3.14092e+08
+sex hormones,cms_pa,enrollment,0.357495,24,145508,2.93711e+07
+sex hormones,cms_pa,unweighted,0.403311,24,145508,2.93711e+07
+sex hormones,cms_st,enrollment,0.00202082,24,145508,2.93711e+07
+sex hormones,cms_st,unweighted,0.0520007,24,145508,2.93711e+07
+sex hormones,cms_ql,enrollment,0.597116,24,145508,2.93711e+07
+sex hormones,cms_ql,unweighted,0.410896,24,145508,2.93711e+07
+sex hormones,cms_tier,enrollment,2.12241,24,145508,2.93711e+07
+sex hormones,cms_tier,unweighted,1.76248,24,145508,2.93711e+07
+sex hormones,cms_specialty,enrollment,3.58142e-05,24,145508,2.93711e+07
+sex hormones,cms_specialty,unweighted,2.061e-05,24,145508,2.93711e+07
+sex hormones,cms_est_oop_30d,enrollment,15.8233,24,145508,2.93711e+07
+sex hormones,cms_est_oop_30d,unweighted,12.6908,24,145508,2.93711e+07
+sex hormones,cms_coverage,enrollment,0.966006,24,145508,2.93711e+07
+sex hormones,cms_coverage,unweighted,0.961272,24,145508,2.93711e+07
+smoking cessation agents,cms_pa,enrollment,0.00624153,4,33382,4.35568e+07
+smoking cessation agents,cms_pa,unweighted,0.00573053,4,33382,4.35568e+07
+smoking cessation agents,cms_st,enrollment,0.0102516,4,33382,4.35568e+07
+smoking cessation agents,cms_st,unweighted,0.0924309,4,33382,4.35568e+07
+smoking cessation agents,cms_ql,enrollment,0.537781,4,33382,4.35568e+07
+smoking cessation agents,cms_ql,unweighted,0.500298,4,33382,4.35568e+07
+smoking cessation agents,cms_tier,enrollment,2.3096,4,33382,4.35568e+07
+smoking cessation agents,cms_tier,unweighted,1.69124,4,33382,4.35568e+07
+smoking cessation agents,cms_specialty,enrollment,0.00052618,4,33382,4.35568e+07
+smoking cessation agents,cms_specialty,unweighted,0.000496066,4,33382,4.35568e+07
+smoking cessation agents,cms_est_oop_30d,enrollment,18.1687,4,33382,4.35568e+07
+smoking cessation agents,cms_est_oop_30d,unweighted,10.1802,4,33382,4.35568e+07
+smoking cessation agents,cms_coverage,enrollment,0.997968,4,33382,4.35568e+07
+smoking cessation agents,cms_coverage,unweighted,0.989223,4,33382,4.35568e+07
+thyroid hormones,cms_pa,enrollment,0.00047516,2,20302,2.72736e+08
+thyroid hormones,cms_pa,unweighted,0.00224468,2,20302,2.72736e+08
+thyroid hormones,cms_st,enrollment,0.000221379,2,20302,2.72736e+08
+thyroid hormones,cms_st,unweighted,0.00274671,2,20302,2.72736e+08
+thyroid hormones,cms_ql,enrollment,0.00111113,2,20302,2.72736e+08
+thyroid hormones,cms_ql,unweighted,0.00815582,2,20302,2.72736e+08
+thyroid hormones,cms_tier,enrollment,1.19551,2,20302,2.72736e+08
+thyroid hormones,cms_tier,unweighted,1.19119,2,20302,2.72736e+08
+thyroid hormones,cms_specialty,enrollment,0,2,20302,2.72736e+08
+thyroid hormones,cms_specialty,unweighted,0,2,20302,2.72736e+08
+thyroid hormones,cms_est_oop_30d,enrollment,2.1842,2,20302,2.72736e+08
+thyroid hormones,cms_est_oop_30d,unweighted,2.63804,2,20302,2.72736e+08
+thyroid hormones,cms_coverage,enrollment,0.998014,2,20302,2.72736e+08
+thyroid hormones,cms_coverage,unweighted,0.989273,2,20302,2.72736e+08
+urinary antispasmodics,cms_pa,enrollment,0.00111508,9,62966,5.54609e+07
+urinary antispasmodics,cms_pa,unweighted,0.00771131,9,62966,5.54609e+07
+urinary antispasmodics,cms_st,enrollment,0.0323124,9,62966,5.54609e+07
+urinary antispasmodics,cms_st,unweighted,0.0445436,9,62966,5.54609e+07
+urinary antispasmodics,cms_ql,enrollment,0.775459,9,62966,5.54609e+07
+urinary antispasmodics,cms_ql,unweighted,0.541415,9,62966,5.54609e+07
+urinary antispasmodics,cms_tier,enrollment,2.75192,9,62966,5.54609e+07
+urinary antispasmodics,cms_tier,unweighted,2.17917,9,62966,5.54609e+07
+urinary antispasmodics,cms_specialty,enrollment,0,9,62966,5.54609e+07
+urinary antispasmodics,cms_specialty,unweighted,0,9,62966,5.54609e+07
+urinary antispasmodics,cms_est_oop_30d,enrollment,45.0917,9,62966,5.54609e+07
+urinary antispasmodics,cms_est_oop_30d,unweighted,30.5209,9,62966,5.54609e+07
+urinary antispasmodics,cms_coverage,enrollment,0.941962,9,62966,5.54609e+07
+urinary antispasmodics,cms_coverage,unweighted,0.926543,9,62966,5.54609e+07
+vasodilators,cms_pa,enrollment,1.40028e-05,3,25019,3.04586e+07
+vasodilators,cms_pa,unweighted,8.61178e-05,3,25019,3.04586e+07
+vasodilators,cms_st,enrollment,0,3,25019,3.04586e+07
+vasodilators,cms_st,unweighted,0,3,25019,3.04586e+07
+vasodilators,cms_ql,enrollment,0.00193018,3,25019,3.04586e+07
+vasodilators,cms_ql,unweighted,0.000582481,3,25019,3.04586e+07
+vasodilators,cms_tier,enrollment,1.73232,3,25019,3.04586e+07
+vasodilators,cms_tier,unweighted,1.55682,3,25019,3.04586e+07
+vasodilators,cms_specialty,enrollment,0,3,25019,3.04586e+07
+vasodilators,cms_specialty,unweighted,0,3,25019,3.04586e+07
+vasodilators,cms_est_oop_30d,enrollment,5.02085,3,25019,3.04586e+07
+vasodilators,cms_est_oop_30d,unweighted,4.8142,3,25019,3.04586e+07
+vasodilators,cms_coverage,enrollment,0.996698,3,25019,3.04586e+07
+vasodilators,cms_coverage,unweighted,0.987809,3,25019,3.04586e+07

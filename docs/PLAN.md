@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–3 complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–3b complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–3)
+## 11. Findings that change the plan (Phases 1–3b)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -374,3 +374,11 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | bambi/PyMC is heavy on Windows | Slow install and sampling for the hierarchical model | statsmodels `BinomialBayesMixedGLM` (variational Bayes; the plan's named fallback). "Class-specific" requires both a significant interaction LRT (BH q < 0.10) and a random-slope SD ≥ 0.10, because the VB slope-SD prior alone can't separate a real spread from the prior |
 | Survival "stopped" (no purchase after the last-fill round) is broader than L1 (no refill at all) | 55% vs 30% event rate | Reported as a separate "time to last fill" view, not as L1 |
 | L2 discrimination is weak (test AUROC 0.57) | Survey covariates explain little of who under-fills | Reported as is. L2 is used for drivers (branded products, low income), not for targeting |
+| MEPS public files carry per-year variance strata, which cannot be pooled across years | Pooled 2019–2024 class estimates would understate or misstate SEs | Class profiles use the pooled variance structure file (HC-036: `STRA9624`/`PSU9624`, panels 22–29) with Taylor linearization, implemented in `saa.classes.survey` and checked against samplics in a unit test |
+| Most of the 43 profiled classes have under 100 new starts, and some small proportions have RSE > 30% | Many cells can't be published under the AHRQ rule | Published tables blank unreliable cells. Correlations and clustering use any estimate with n ≥ 100 (an RSE rule would drop real near-zero values); correlations run over 18–43 classes depending on the pair |
+| The within-person random-intercept model (statsmodels VB) needed ~4.7 GB and did not finish | Phase 3b within-person analysis blocked | GEE logistic with class fixed effects and an exchangeable within-person correlation (seconds), person-bootstrap CI, plus phi coefficients for common class pairs |
+| Clustering picked a k = 3 solution with antipsychotics alone in a cluster | A one-class "archetype" is an outlier, not a type | k is chosen by silhouette among solutions whose smallest cluster has ≥ 3 classes. Result: k = 2 (generic maintenance vs branded/high-tier), identical under k-means and under the switch-adjusted rerun |
+| Cost sensitivity per +$10 comes from a log(1 + OOP) slope | The same $10 is a larger relative change in cheap classes, so generic classes rank as most sensitive partly by construction | Documented next to the ranking; ranks shown with intervals and P(top 5) rather than as a league table |
+| SPUF PA flags include Part B-vs-D determination PAs (e.g. nebulizer solutions) | Class PA shares overstate clinical PA for some classes (bronchodilators) | Noted in CLASS_PROFILES; H2 also reported for PA and ST separately and with unweighted CMS metrics |
+| H3's symptomatic/asymptomatic class grouping was written after Phase 3 class slopes were visible | Risk of fitting the grouping to the result | Grouping set on clinical grounds only, stored in `src/saa/reference/class_symptom.csv` with that note; H3 was not supported |
+| Only some CCSR category names could be verified in AHRQ's DXCCSR guide | Unverified names would be guesses | `src/saa/reference/ccsr_names.csv` holds only names confirmed in the guide; other categories show as bare codes |

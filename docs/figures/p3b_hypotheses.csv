@@ -1,0 +1,17 @@
+hypothesis,test,estimate,ci_lo,ci_hi,p,n_unweighted,verdict,variant,n_classes
+H1,"OR of non-persistence per +1 SD log OOP/30d, within class (class fixed effects)",1.09218,1.04186,1.14494,0.000248703,7632,supported,"MEPS all payers, 2019-2024",
+H3,"Ratio of OOP odds ratios, asymptomatic (9 classes) vs symptomatic (6) classes",1.05485,0.959373,1.15982,0.269966,6755,not supported,"MEPS all payers, 2019-2024",
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.612722,-0.84883,-0.151691,0.00892281,101,supported,medicare,19
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.658005,-0.873148,-0.220822,0.00408713,101,supported,medicare,19
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.136627,-0.59559,0.402369,0.601057,101,not supported,medicare,19
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.429254,-0.702638,-0.087534,0.0286456,101,supported,all,28
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.461175,-0.725416,-0.0748777,0.0177258,101,supported,all,28
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.041899,-0.429289,0.307953,0.838959,101,not supported,all,28
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.551073,-0.789914,-0.0895934,0.0218613,101,supported,"medicare, CMS unweighted",19
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.670354,-0.861676,-0.255387,0.00323136,101,supported,"medicare, CMS unweighted",19
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.164785,-0.601794,0.323594,0.527374,101,not supported,"medicare, CMS unweighted",19
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.632296,-0.881033,-0.0733176,0.0114314,101,supported,"medicare, excl. 2020",17
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.670189,-0.870778,-0.273488,0.00625831,101,supported,"medicare, excl. 2020",17
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.0124905,-0.535214,0.516642,0.964761,101,not supported,"medicare, excl. 2020",17
+H4,injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.126,0.0280563,-0.0130986,0.0692113,0.18149,762,supported,MEPS all payers,
+H4,injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.126,-0.023345,-0.0869447,0.0402548,0.47187,360,not supported,MEPS medicare payers,
