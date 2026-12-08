@@ -22,7 +22,7 @@ Rename `afs_county.yr` to `contract_year` so it matches the other facts.
 | Table | Grain | Key columns | Main columns |
 |---|---|---|---|
 | `dim_ingredient` | ingredient (1,313) | `ingredient_key` | name, `drug_class`, `is_chronic`, `is_specialty` (specialty tier for ≥ 50% of enrollees in 2024), 2024 claims and patients |
-| `dim_class` | drug class (88) | `drug_class` | ingredients, 2024 claims, specialty ingredients, MEPS archetype (Phase 3b clusters; blank if not profiled) |
+| `dim_class` | drug class (89) | `drug_class` | ingredients, 2024 claims, specialty ingredients, MEPS archetype (Phase 3b clusters; blank if not profiled) |
 | `dim_state` | state (50 + DC) | `state_fips` | postal code, counties, Part D enrollment |
 | `fact_ingredient_year` | ingredient × contract year 2020–2026 | `ingredient_key`, `contract_year` | `afs`, `afs_eq`, `barrier`, `specialty_share`, `n_formularies` |
 | `fact_state_ingredient` | state × ingredient | `state_fips`, `ingredient_key` | `afs_2024`, `afs_2026`, `barrier_2024`, `barrier_2026`, 2024 claims / patients / prescribers, `newly_facing`, `no_longer_facing`, `enr_listing_2024`, `enr_listing_2026` (Part D enrollment in plans listing the drug: the weights for barrier shares) |

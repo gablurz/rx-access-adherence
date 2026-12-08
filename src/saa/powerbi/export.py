@@ -69,11 +69,14 @@ def dim_class(ing: pd.DataFrame) -> pd.DataFrame:
     """Drug classes in the ingredient dimension, with the Phase 3b MEPS archetype if profiled."""
     g = ing.groupby("drug_class").agg(n_ingredients=("ingredient_key", "size"),
                                       claims_2024=("claims_2024", "sum"),
-                                      specialty_ingredients=("is_specialty", "sum"))  # fmt: skip
+                                      specialty_ingredients=("is_specialty", "sum"),
+                                      n_unweighted=("n_unweighted", "sum"))  # fmt: skip
     arche = pd.read_csv(FIG_DIR / "p3b_clusters.csv")[["drug_class", "cluster", "archetype"]]
     g = g.reset_index().merge(arche, on="drug_class", how="left")
     g["meps_profiled"] = g["archetype"].notna()
-    g["n_unweighted"] = g["claims_2024"].fillna(0).round().astype("int64")
+    # Gate on formulary listings, the unit dim_ingredient is gated on, so every class in
+    # dim_ingredient has a dim_class row (a class with no 2024 claims is still a class).
+    g = g[[c for c in g.columns if c != "n_unweighted"] + ["n_unweighted"]]
     return g[g["n_unweighted"] >= MIN_N].sort_values("drug_class").reset_index(drop=True)
 
 
@@ -134,6 +137,8 @@ def run() -> dict[str, pd.DataFrame]:
         df = pd.read_csv(FIG_DIR / src, dtype={"state_fips": str})
         if "state_fips" in df and "state" in df:
             df["state"] = df["state_fips"].map(STATES).fillna(df["state"])
+        if "drug_class" in df:  # keep the star schema's class keys consistent (MODEL_SPEC.md)
+            df = df[df["drug_class"].isin(out["dim_class"]["drug_class"])]
         out[name.removesuffix(".csv")] = _write(df, name)
     return out
 
