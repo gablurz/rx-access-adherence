@@ -1,0 +1,54 @@
+# Lint, type-check and test on every push and pull request.
+#
+# CI never downloads data: the MEPS and CMS files are large and MEPS has a data use agreement,
+# so tests run on fixtures and on the committed, small-cell-gated CSVs. Tests that need the
+# local pipeline outputs skip themselves. The full pipeline (`uv run saa all`) is run from a
+# clean clone before each release instead (README, "Reproducing").
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+        exclude:
+          - os: windows-latest
+            python: "3.12"
+    env:
+      SAA_DATA_DIR: ${{ github.workspace }}/ci-data
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked --all-extras
+      - name: Ruff
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Mypy
+        run: uv run mypy src
+      - name: Pytest
+        run: uv run pytest -q -rs
+      - name: Small-cell gate on committed exports
+        run: uv run saa models check-exports
