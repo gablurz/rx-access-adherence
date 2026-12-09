@@ -120,6 +120,8 @@ Reading: dropping any of these groups strongly changes how well OOP is predicted
 | no class x year effects | ST share | -1.98 | -5.26 | +1.41 | 0.248 | 1,027 |
 | claims-weighted (2019 claims) | PA share | +0.17 | -1.58 | +1.96 | 0.847 | 1,027 |
 | claims-weighted (2019 claims) | ST share | +3.93 | -1.73 | +9.92 | 0.178 | 1,027 |
+| PA / ST / QL on every version (pa_all) | PA share | -2.25 | -4.98 | +0.56 | 0.116 | 1,027 |
+| PA / ST / QL on every version (pa_all) | ST share | -1.39 | -5.12 | +2.48 | 0.475 | 1,027 |
 
 Reading: PA goes with modestly fewer claims (-1.6% per +10 points), more through fewer prescribers than fewer claims per prescriber. Excluding the GLP-1 agonists the estimate is -2.2% (-3.8% to -0.6%): plans added PA to semaglutide, dulaglutide, liraglutide, exenatide and tirzepatide in 2024 *because* demand was surging (off-label weight-loss use), which pulls the pooled estimate toward zero. Weighted by claim volume the estimate is +0.2%, so any effect sits in lower-volume drugs. Chronic ingredients alone (211) are too few for a precise estimate.
 
@@ -151,6 +153,20 @@ Reading: PA goes with modestly fewer claims (-1.6% per +10 points), more through
 | loss | all events | 3 | -7.1 | -21.1 | +9.4 | 26 |
 
 Reading: when PA is added, claims were already rising relative to the controls beforehand (two years before: +6.5% for all events, +8.8% excluding GLP-1s). That is the reverse-causality pattern: plans restrict drugs whose use is growing. In the year of the change claims sit -5.9% (all) and -1.1% (excluding GLP-1s) from the controls, with wide intervals. Removing PA shows no break either (-0.8% in year 0). With 41-63 events the design can rule out large effects (tens of percent) but not the 1-2% the fixed-effects design suggests. Rising use before PA is added biases the fixed-effects estimate toward zero, so if that is the main bias, PA lowers claims at least as much as estimated.
+
+### Sensitivity: PA only when every version is restricted
+
+Phase 5 counts a drug as restricted on a formulary only when **every** listed version needs PA (or ST, or a quantity limit), because the 'any version' flag used above marks common generics as restricted when only a niche product is. Same panel and fixed effects, with all three shares (and the events) redefined that way:
+
+| | primary (any version) | every version |
+|---|---|---|
+| % claims per +10 pts PA | -1.6% (-3.9% to +0.7%) | -2.3% (-5.0% to +0.6%) |
+| % prescribers per +10 pts PA | -1.2% | -1.7% |
+| PA-gain events (>= 15 pts) | see above | 55 |
+| claims 2 years before PA added | see above | +5.9% (-4.5% to +17.5%) |
+| claims in the year PA added | see above | -8.1% (-19.1% to +4.4%) |
+
+Full event-study rows: `p4_access_event_study_pa_all.csv`.
 
 <details><summary>Event ingredients</summary>
 

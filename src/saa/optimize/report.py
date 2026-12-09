@@ -384,8 +384,9 @@ def write_report(o: dict[str, Any]) -> Path:
         "- The uplift is an assumption. Phase 4 found that a 10-point rise in PA share goes "
         "with roughly 1-2% fewer claims, so the access gap an FRM can close per patient is real "
         "but modest.",
-        "- Phases 3b and 4 measured PA as 'any version restricted'. Phase 5 found that this "
-        "makes some generics look restricted when only a niche product is (see PLAN section 11).",
+        "- Phases 3b and 4 use 'any version restricted' as their primary PA measure. Phase 5 found "
+        "that this makes some generics look restricted when only a niche product is; both phases "
+        "also report the every-version result (PLAN section 11).",
     ]  # fmt: skip
     REPORT.write_text("\n".join(parts) + "\n", encoding="utf-8")
     return REPORT

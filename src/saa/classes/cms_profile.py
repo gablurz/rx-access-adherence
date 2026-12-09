@@ -33,8 +33,15 @@ def _p(layer: str, name: str) -> str:
     return f"read_parquet('{(base / f'{name}.parquet').as_posix()}')"
 
 
-def ingredient_access() -> pd.DataFrame:
-    """Ingredient-level metrics (averaged over quarters), both weightings, plus claims."""
+def ingredient_access(restriction: str = "any") -> pd.DataFrame:
+    """Ingredient-level metrics (averaged over quarters), both weightings, plus claims.
+
+    restriction="any" (primary in Phase 3b): a formulary restricts the drug if any listed version
+    needs PA / ST / QL. "all": only if every version does (the Phase 5 definition).
+    """
+    if restriction not in ("any", "all"):
+        raise ValueError(f"restriction must be 'any' or 'all', not {restriction!r}")
+    r = restriction
     sources = ", ".join(f"'{s}'" for s in CLASS_SOURCES)
     sql = f"""
     WITH ic AS (
@@ -42,8 +49,8 @@ def ingredient_access() -> pd.DataFrame:
       FROM {_p('silver', 'ingredient_class')}),
     pda AS (
       SELECT p.release_quarter, p.ingredient_key, p.enrollment,
-             CAST(p.pa_any AS DOUBLE) AS pa, CAST(p.st_any AS DOUBLE) AS st,
-             CAST(p.ql_any AS DOUBLE) AS ql, CAST(p.tier_min AS DOUBLE) AS tier,
+             CAST(p.pa_{r} AS DOUBLE) AS pa, CAST(p.st_{r} AS DOUBLE) AS st,
+             CAST(p.ql_{r} AS DOUBLE) AS ql, CAST(p.tier_min AS DOUBLE) AS tier,
              p.share_specialty_tier AS specialty, p.est_oop_30d
       FROM {_p('gold', 'plan_drug_access')} p
       WHERE p.contract_year BETWEEN {YEARS[0]} AND {YEARS[1]}),

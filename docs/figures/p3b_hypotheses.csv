@@ -13,5 +13,16 @@ H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",
 H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.632296,-0.881033,-0.0733176,0.0114314,101,supported,"medicare, excl. 2020",17
 H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.670189,-0.870778,-0.273488,0.00625831,101,supported,"medicare, excl. 2020",17
 H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.0124905,-0.535214,0.516642,0.964761,101,not supported,"medicare, excl. 2020",17
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.19772,-0.642354,0.340736,0.446847,101,not supported,"medicare, PA/ST on every version",19
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.337997,-0.705177,0.214708,0.184541,101,not supported,"medicare, PA/ST on every version",19
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.168611,-0.624332,0.367744,0.517693,101,not supported,"medicare, PA/ST on every version",19
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.601494,-0.840941,0.0210763,0.0137085,101,not supported,"medicare, excl. bronchodilators",18
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.628625,-0.868011,-0.0874543,0.00910045,101,supported,"medicare, excl. bronchodilators",18
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.213795,-0.669747,0.411904,0.426575,101,not supported,"medicare, excl. bronchodilators",18
+H2,"partial Spearman: PA or ST vs persistence, given OOP/30d and brand use",-0.281142,-0.702841,0.315413,0.291512,101,not supported,"medicare, PA/ST on every version, excl. bronchodilators",18
+H2,"partial Spearman: PA vs persistence, given OOP/30d and brand use",-0.381069,-0.742636,0.271988,0.145323,101,not supported,"medicare, PA/ST on every version, excl. bronchodilators",18
+H2,"partial Spearman: step therapy vs persistence, given OOP/30d and brand use",-0.217767,-0.67937,0.380081,0.417824,101,not supported,"medicare, PA/ST on every version, excl. bronchodilators",18
 H4,injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.126,0.0280563,-0.0130986,0.0692113,0.18149,762,supported,MEPS all payers,
 H4,injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.126,-0.023345,-0.0869447,0.0402548,0.47187,360,not supported,MEPS medicare payers,
+H4,injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.127,0.0280563,-0.0130986,0.0692113,0.18149,762,supported,"MEPS all payers, PA/ST on every version",
+H4,injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.127,-0.023345,-0.0869447,0.0402548,0.47187,360,not supported,"MEPS medicare payers, PA/ST on every version",

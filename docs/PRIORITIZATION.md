@@ -160,4 +160,4 @@ FRMs by state at 100 (states with fewer than 11 covered prescribers are folded i
 - The score is about formulary design. It doesn't see denial rates, PA turnaround or specialty-pharmacy networks, which a hub sees directly.
 - Specialty patients are counted per drug, so a patient on two specialty drugs counts twice.
 - The uplift is an assumption. Phase 4 found that a 10-point rise in PA share goes with roughly 1-2% fewer claims, so the access gap an FRM can close per patient is real but modest.
-- Phases 3b and 4 measured PA as 'any version restricted'. Phase 5 found that this makes some generics look restricted when only a niche product is (see PLAN section 11).
+- Phases 3b and 4 use 'any version restricted' as their primary PA measure. Phase 5 found that this makes some generics look restricted when only a niche product is; both phases also report the every-version result (PLAN section 11).

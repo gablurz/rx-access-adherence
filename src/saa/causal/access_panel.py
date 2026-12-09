@@ -54,7 +54,8 @@ def build_panel() -> pd.DataFrame:
       SELECT DISTINCT release_quarter, contract_year AS yr FROM {_p('gold', 'plan_drug_access')}),
     fy AS (  -- formulary x ingredient x contract year
       SELECT contract_year AS yr, formulary_id, ingredient_key,
-             AVG(pa_any) AS pa, AVG(st_any) AS st, AVG(ql_any) AS ql, AVG(tier_min) AS tier
+             AVG(pa_any) AS pa, AVG(st_any) AS st, AVG(ql_any) AS ql, AVG(tier_min) AS tier,
+             AVG(pa_all) AS pa_a, AVG(st_all) AS st_a, AVG(ql_all) AS ql_a
       FROM {_p('gold', 'plan_drug_access')}
       WHERE contract_year BETWEEN {y0} AND {y1}
       GROUP BY ALL),
@@ -88,7 +89,10 @@ def build_panel() -> pd.DataFrame:
              SUM(fs.enr * fy.pa) / NULLIF(SUM(fs.enr), 0) AS pa_share,
              SUM(fs.enr * fy.st) / NULLIF(SUM(fs.enr), 0) AS st_share,
              SUM(fs.enr * fy.ql) / NULLIF(SUM(fs.enr), 0) AS ql_share,
-             SUM(fs.enr * fy.tier) / NULLIF(SUM(fs.enr), 0) AS mean_tier
+             SUM(fs.enr * fy.tier) / NULLIF(SUM(fs.enr), 0) AS mean_tier,
+             SUM(fs.enr * fy.pa_a) / NULLIF(SUM(fs.enr), 0) AS pa_share_all,
+             SUM(fs.enr * fy.st_a) / NULLIF(SUM(fs.enr), 0) AS st_share_all,
+             SUM(fs.enr * fy.ql_a) / NULLIF(SUM(fs.enr), 0) AS ql_share_all
       FROM fy JOIN fs USING (yr, formulary_id)
       GROUP BY ALL),
     rx AS (
@@ -145,6 +149,7 @@ def _finish(d: pd.DataFrame) -> pd.DataFrame:
 
 
 # ----------------------------------------------------------------------------- TWFE
+ALL_VERSIONS = "PA / ST / QL on every version (pa_all)"
 CONTROLS = ["ql_share", "mean_tier", "coverage", "log_cost_30d"]
 
 
@@ -158,6 +163,13 @@ def twfe(panel: pd.DataFrame) -> pd.DataFrame:
         "excluding 2020 (D1)": base[base["yr"] != 2020],
         "no class x year effects": base,
         "claims-weighted (2019 claims)": base,
+        # Phase 5 definition: restricted only when every listed version of the drug is, so a
+        # niche product under PA doesn't mark a common generic as restricted.
+        ALL_VERSIONS: base.assign(
+            pa_share=base["pa_share_all"],
+            st_share=base["st_share_all"],
+            ql_share=base["ql_share_all"],
+        ),
     }
     w2019 = base[base["yr"] == YEARS[0]].set_index("cell")["claims"]
     rows = []
@@ -182,16 +194,17 @@ def twfe(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 # ----------------------------------------------------------------------------- event study
-def national_pa(panel: pd.DataFrame) -> pd.DataFrame:
+def national_pa(panel: pd.DataFrame, col: str = "pa_share") -> pd.DataFrame:
     """Ingredient x year PA share across all states (enrollment-weighted)."""
-    p = panel.assign(wpa=panel["pa_share"] * panel["enr_listing"])
+    p = panel.assign(wpa=panel[col] * panel["enr_listing"])
     g = p.groupby(["ingredient_key", "yr"])[["wpa", "enr_listing"]].sum()
     return (g["wpa"] / g["enr_listing"]).rename("pa_nat").unstack("yr")
 
 
-def events(panel: pd.DataFrame, direction: str = "gain") -> tuple[pd.DataFrame, list[str]]:
+def events(panel: pd.DataFrame, direction: str = "gain",
+           col: str = "pa_share") -> tuple[pd.DataFrame, list[str]]:  # fmt: skip
     """Ingredients with one clear national PA jump, and clean never-changing controls."""
-    nat = national_pa(panel)
+    nat = national_pa(panel, col)
     diff = nat.diff(axis=1).iloc[:, 1:]
     big = diff.abs() >= EVENT_JUMP
     sign = 1 if direction == "gain" else -1

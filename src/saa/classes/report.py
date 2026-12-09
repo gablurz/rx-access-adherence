@@ -163,6 +163,9 @@ def fig_clusters(cl: dict[str, Any], descriptors: dict[int, str]) -> None:
     _save(fig, "p3b_cluster_heatmap.png")
 
 
+ALL_VERSIONS = "medicare, PA/ST on every version"
+
+
 # ----------------------------------------------------------------------------- pieces
 def _with_derived(m: pd.DataFrame) -> pd.DataFrame:
     m = m.copy()
@@ -187,7 +190,7 @@ def h2_rows(m: pd.DataFrame, variant: str) -> list[dict[str, object]]:
     return rows
 
 
-def h4(data: dict[str, pd.DataFrame], ing: pd.DataFrame) -> pd.DataFrame:
+def h4(data: dict[str, pd.DataFrame], ing: pd.DataFrame, suffix: str = "") -> pd.DataFrame:
     """Injectables vs oral solids: more restricted (Part D) but not proportionally less persistent
     (MEPS)? Margin: persistence difference not below -5 points (95% lower bound)."""
     route = cp.wide(cp.group_access(ing, "route_group"), by="route_group")
@@ -202,7 +205,7 @@ def h4(data: dict[str, pd.DataFrame], ing: pd.DataFrame) -> pd.DataFrame:
         se = float(np.hypot(inj["se"], ora["se"]))
         dpa = route.loc["injectable", "cms_pa_st"] - route.loc["oral solid", "cms_pa_st"]
         ok = dpa > 0 and diff - 1.96 * se > -0.05
-        rows.append({"hypothesis": "H4", "variant": f"MEPS {pop} payers",
+        rows.append({"hypothesis": "H4", "variant": f"MEPS {pop} payers{suffix}",
                      "test": "injectable minus oral solid: persistence (MEPS); PA or ST share "
                              f"(Part D) differs by {dpa:+.3f}",
                      "estimate": diff, "ci_lo": diff - 1.96 * se, "ci_hi": diff + 1.96 * se,
@@ -222,6 +225,10 @@ def run() -> dict[str, pd.DataFrame]:
     ing = cp.ingredient_access()
     cms_long = cp.group_access(ing).rename(columns={"multum_l2_name": "drug_class"})
     cms_long = cms_long[cms_long["drug_class"].isin(classes)]
+    # Sensitivity: restriction only when every listed version is restricted (Phase 5 definition).
+    ing_all = cp.ingredient_access("all")
+    cms_all = cp.group_access(ing_all).rename(columns={"multum_l2_name": "drug_class"})
+    cms_all = cms_all[cms_all["drug_class"].isin(classes)]
     cond = mp.switching_by_condition(data)
 
     l1 = frames.load("L1")
@@ -239,7 +246,16 @@ def run() -> dict[str, pd.DataFrame]:
         "medicare, excl. 2020": _with_derived(
             mp.wide(prof, "medicare", "excl. 2020").join(cms_w).join(cs)
         ),  # fmt: skip
+        ALL_VERSIONS: _with_derived(
+            mp.wide(prof, "medicare").join(cp.wide(cms_all, "enrollment")).join(cs)
+        ),
     }
+    # Bronchodilators carry most any-version PA (nebulizer Part B-vs-D determinations, not
+    # clinical restrictions), so H2 is also run without them under both definitions.
+    mats["medicare, excl. bronchodilators"] = mats["medicare"].drop(
+        index="bronchodilators", errors="ignore")  # fmt: skip
+    mats[ALL_VERSIONS + ", excl. bronchodilators"] = mats[ALL_VERSIONS].drop(
+        index="bronchodilators", errors="ignore")  # fmt: skip
     mins = {"medicare": an.min_persons(prof, "medicare"), "all": an.min_persons(prof, "all")}
     corr = an.correlations(mats["medicare"], CORR_METRICS, mins["medicare"])
     corr_all = an.correlations(mats["all"], CORR_METRICS, mins["all"])
@@ -252,7 +268,8 @@ def run() -> dict[str, pd.DataFrame]:
                              "not supported")  # fmt: skip
     h2["n_unweighted"] = int(mins["medicare"].min())
     hyp = pd.concat([hyp_person.assign(variant="MEPS all payers, 2019-2024", n_classes=np.nan),
-                     h2, h4(data, ing)], ignore_index=True)  # fmt: skip
+                     h2, h4(data, ing), h4(data, ing_all, ", PA/ST on every version")],
+                    ignore_index=True)  # fmt: skip
 
     # Clusters on all-payer MEPS metrics (more classes) + Part D access; rerun with switches
     # counted as persistence ("true discontinuation" view).
@@ -294,7 +311,9 @@ def run() -> dict[str, pd.DataFrame]:
     pub = pub[pub["n_unweighted"] >= config.MIN_CELL_SIZE_FOR_EXPORT]
     pub = pub.sort_values(["population", "period", "drug_class", "metric"], kind="mergesort")
     _write(pub, "p3b_class_profile_meps.csv")
-    _write(cms_long, "p3b_class_access_cms.csv")
+    _write(pd.concat([cms_long.assign(restriction="any version"),
+                      cms_all.assign(restriction="every version")], ignore_index=True),
+           "p3b_class_access_cms.csv")  # fmt: skip
     condp = cond[cond["n_unweighted"] >= survey.MIN_N_RELIABLE].copy()
     condp["estimate"] = condp["estimate"].where(condp["reliable"])
     _write(condp, "p3b_outcomes_by_condition.csv")
@@ -314,7 +333,7 @@ def run() -> dict[str, pd.DataFrame]:
     fig_cost(cost)
     fig_clusters(cl, desc)
 
-    res = {"profile": prof, "cms": cms_long, "condition": condp, "corr": corr,
+    res = {"profile": prof, "cms": cms_long, "cms_all": cms_all, "condition": condp, "corr": corr,
            "corr_all": corr_all, "cost": cost, "hyp": hyp, "members": members, "wp_summary":
            wp["summary"], "wp_pairs": wp["pairs"], "d1": d1}  # fmt: skip
     write_report(res, cl, ari_switch, outcomes, mats)
@@ -330,6 +349,40 @@ def _fmt_table(w: pd.DataFrame, cols: list[str], pct: set[str]) -> str:
                                                                  else f"{v:,.2f}"))  # fmt: skip
     t = t.rename(columns={c: NAMES.get(c, c) for c in t.columns})
     return _md(t.reset_index().rename(columns={"drug_class": "class"}))
+
+
+def _h2_definition_note(hyp: pd.DataFrame, m_all: pd.DataFrame) -> list[str]:
+    """How H2 (PA vs persistence) depends on the restriction definition."""
+
+    def row(variant: str) -> pd.Series:
+        h = hyp[(hyp["hypothesis"] == "H2") & (hyp["variant"] == variant)]
+        return h[h["test"].str.contains("partial Spearman: PA vs")].iloc[0]
+
+    def fmt(r: pd.Series) -> str:
+        p = "p < 0.01" if r["p"] < 0.01 else f"p = {r['p']:.2f}"
+        return f"{r['estimate']:+.2f} ({r['ci_lo']:+.2f} to {r['ci_hi']:+.2f}, {p})"
+
+    # Classes in the H2 test (Medicare persistence and Part D PA both present).
+    pa_all = m_all.dropna(subset=["persistence", "cms_pa"])["cms_pa"]
+    return [
+        "### H2 depends on how PA is counted",
+        "",
+        "The primary H2 counts a formulary as restricting a drug when **any** listed version needs "
+        f"PA: {fmt(row('medicare'))}. Without bronchodilators, whose any-version PA is mostly "
+        "nebulizer Part B-vs-D determinations, it is "
+        f"{fmt(row('medicare, excl. bronchodilators'))}. Counting PA only when **every** version "
+        f"needs it (the Phase 5 definition), it is {fmt(row(ALL_VERSIONS))}: same direction, "
+        "not significant. Under that definition Part D almost never restricts these chronic "
+        f"classes (at most {pa_all.max():.1%} of enrollees in any of the {len(pa_all)} classes "
+        "tested), "
+        "so there is little variation left to test.",
+        "",
+        "**Reading:** classes where some versions carry PA have lower persistence, beyond what "
+        "cost and brand use explain. This data cannot show that PA a patient cannot avoid lowers "
+        "persistence. The Phase 4 panel, which uses within-drug changes over time, is the "
+        "better evidence on PA's effect, and it gives a similar estimate under both definitions "
+        "(CAUSAL_RESULTS.md).",
+    ]
 
 
 def write_report(res: dict[str, pd.DataFrame], cl: dict[str, Any], ari_switch: float,
@@ -465,12 +518,15 @@ def write_report(res: dict[str, pd.DataFrame], cl: dict[str, Any], ari_switch: f
         "## Pre-specified hypotheses", "",
         "H1/H3: person-level logistic on L1 new starts with class fixed effects and "
         "person-clustered SEs (odds ratios). H2: class-level partial Spearman, MEPS Medicare "
-        "subset × Part D, with D6 (unweighted) and D1 (excl. 2020) variants. H4: injectables vs "
+        "subset × Part D, with D6 (unweighted) and D1 (excl. 2020) variants, and with PA / ST "
+        "counted only when every listed version is restricted (the Phase 5 definition; the "
+        "primary counts a restriction on any version). H4: injectables vs "
         "oral solids; supported if Part D restricts injectables more and their MEPS persistence "
         "is not lower by more than 5 points (95% lower bound). H3's class grouping is in "
         "`src/saa/reference/class_symptom.csv`.", "",
         _md(hyp[["hypothesis", "variant", "test", "estimate", "ci_lo", "ci_hi", "p",
                  "n_classes", "verdict"]], {"n_classes": ".0f"}), "",
+        *_h2_definition_note(hyp, mats[ALL_VERSIONS]), "",
     ]  # fmt: skip
     d1 = res["d1"]
     parts += [

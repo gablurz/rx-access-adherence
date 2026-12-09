@@ -178,6 +178,21 @@ def run_access() -> dict[str, pd.DataFrame]:
                              ))  # fmt: skip
     es = pd.concat(rows, ignore_index=True)
     events = pd.concat(evs, ignore_index=True)
+    # Sensitivity: events defined on the Phase 5 restriction (PA on every listed version).
+    rows_all, n_ev_all = [], {}
+    for direction in ("gain", "loss"):
+        ev, clean = ap.events(panel, direction, col="pa_share_all")
+        n_ev_all[direction] = (len(ev), len(clean))
+        samples = {"all events": ev}
+        if direction == "gain":
+            samples["excluding GLP-1 agonists"] = ev[~ev["glp1"]]
+        for sample, e in samples.items():
+            if len(e):
+                rows_all.append(ap.event_study(panel, e, clean, "log_claims").assign(
+                    direction=direction, sample=sample, n_events=len(e),
+                    n_clean_controls=len(clean)))  # fmt: skip
+    es_all = pd.concat(rows_all, ignore_index=True)
+    es_all["n_unweighted"] = es_all["n_obs"]
     events["drug_class"] = events["drug_class"].replace("unclassified", np.nan)
     info = pd.DataFrame([{"n_obs": len(panel), "n_ingredients": panel["ingredient_key"].nunique(),
                           "n_states": panel["state_fips"].nunique(),
@@ -189,6 +204,7 @@ def run_access() -> dict[str, pd.DataFrame]:
     return {"twfe": _write(tw, "p4_access_twfe.csv"),
             "event_study": _write(es, "p4_access_event_study.csv"),
             "events": _write(events, "p4_access_events.csv"),
+            "event_study_pa_all": _write(es_all, "p4_access_event_study_pa_all.csv"),
             "panel_info": _write(info, "p4_access_panel_info.csv")}  # fmt: skip
 
 
@@ -207,6 +223,47 @@ def _pp(r: pd.Series) -> str:
     return f"{r['pp_per_10']:+.1f} points ({r['pp_ci_lo']:+.1f} to {r['pp_ci_hi']:+.1f})"
 
 
+def _pa_all_section(prim: pd.DataFrame, alln: pd.DataFrame, es_all: pd.DataFrame) -> list[str]:
+    """Phase 4 access results under the Phase 5 restriction definition (PA on every version)."""
+
+    def pct(r: pd.Series, c: str) -> str:
+        return f"{r[f'pct_per_10pp_{c}']:+.1f}%"
+
+    def es_at(direction: str, sample: str, rel: int) -> str:
+        r = es_all[(es_all["direction"] == direction) & (es_all["sample"] == sample)
+                   & (es_all["rel"] == rel)]  # fmt: skip
+        if r.empty:
+            return "n/a"
+        lo, hi = (np.exp(r[["ci_lo", "ci_hi"]].iloc[0]) - 1) * 100
+        return f"{(np.exp(r['coef'].iloc[0]) - 1) * 100:+.1f}% ({lo:+.1f}% to {hi:+.1f}%)"
+
+    def n_ev(direction: str) -> int:
+        r = es_all[es_all["direction"] == direction]
+        return int(r["n_events"].iloc[0]) if len(r) else 0
+
+    c, a = prim.loc["log_claims"], alln.loc["log_claims"]
+    pr, ap_ = prim.loc["log_prescribers"], alln.loc["log_prescribers"]
+    return [
+        "### Sensitivity: PA only when every version is restricted",
+        "",
+        "Phase 5 counts a drug as restricted on a formulary only when **every** listed version "
+        "needs PA (or ST, or a quantity limit), because the 'any version' flag used above marks "
+        "common generics as restricted when only a niche product is. Same panel and fixed "
+        "effects, with all three shares (and the events) redefined that way:",
+        "",
+        "| | primary (any version) | every version |",
+        "|---|---|---|",
+        f"| % claims per +10 pts PA | {pct(c, 'coef')} ({pct(c, 'ci_lo')} to {pct(c, 'ci_hi')}) "
+        f"| {pct(a, 'coef')} ({pct(a, 'ci_lo')} to {pct(a, 'ci_hi')}) |",
+        f"| % prescribers per +10 pts PA | {pct(pr, 'coef')} | {pct(ap_, 'coef')} |",
+        f"| PA-gain events (>= 15 pts) | see above | {n_ev('gain')} |",
+        f"| claims 2 years before PA added | see above | {es_at('gain', 'all events', -2)} |",
+        f"| claims in the year PA added | see above | {es_at('gain', 'all events', 0)} |",
+        "",
+        "Full event-study rows: `p4_access_event_study_pa_all.csv`.",
+    ]
+
+
 def write_report(aff: dict[str, pd.DataFrame], acc: dict[str, pd.DataFrame]) -> Path:
     s = aff["summary"].iloc[0]
     sens = aff["sensitivity"].set_index("variant")
@@ -215,6 +272,8 @@ def write_report(aff: dict[str, pd.DataFrame], acc: dict[str, pd.DataFrame]) -> 
     other = g[g["dimension"] != "drug_class"]
     tw = acc["twfe"]
     prim = tw[(tw["variant"] == "primary") & (tw["term"] == "pa_share")].set_index("outcome")
+    alln = tw[(tw["variant"] == ap.ALL_VERSIONS) & (tw["term"] == "pa_share")].set_index("outcome")
+    es_all = acc["event_study_pa_all"]
     info = acc["panel_info"].iloc[0]
     es = acc["event_study"]
     events = acc["events"]
@@ -428,6 +487,7 @@ def write_report(aff: dict[str, pd.DataFrame], acc: dict[str, pd.DataFrame]) -> 
         "not the 1-2% the fixed-effects design suggests. Rising use before PA is added biases the "
         "fixed-effects estimate toward zero, so if that is the main bias, PA lowers claims at "
         "least as much as estimated.", "",
+        *_pa_all_section(prim, alln, es_all), "",
         "<details><summary>Event ingredients</summary>", "",
         _md(ev_tab, {"pa_before": ".2f", "pa_after": ".2f", "event_year": "d"}), "",
         "</details>", "",

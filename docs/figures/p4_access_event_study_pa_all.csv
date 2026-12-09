@@ -1,0 +1,22 @@
+term,coef,se,ci_lo,ci_hi,p,n_obs,n_clusters,rel,n_event_ingredients,pretrend_joint_note,outcome,n_unweighted,direction,sample,n_events,n_clean_controls
+rel_-3,0.00902826,0.100739,-0.188692,0.206749,0.928609,836886,866,-3,33,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_-2,0.0577177,0.0527269,-0.0457699,0.161205,0.273973,836886,866,-2,50,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_-1,0,0,0,0,,836886,866,-1,55,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_0,-0.0844396,0.0650841,-0.212181,0.0433016,0.194842,836886,866,0,55,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_1,-0.0280925,0.0730119,-0.171394,0.115209,0.700506,836886,866,1,42,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_2,0.0190505,0.0990429,-0.175342,0.213443,0.847517,836886,866,2,35,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_3,0.0874096,0.145827,-0.198806,0.373625,0.549058,836886,866,3,22,0 of 2 lead coefficients have p < 0.05,log_claims,836886,gain,all events,55,811
+rel_-3,0.0538655,0.0846983,-0.112374,0.220105,0.524966,835874,861,-3,28,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_-2,0.0829585,0.0498673,-0.0149174,0.180834,0.0965599,835874,861,-2,45,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_-1,0,0,0,0,,835874,861,-1,50,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_0,-0.0268748,0.0406264,-0.106613,0.0528638,0.508462,835874,861,0,50,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_1,0.00181747,0.0729511,-0.141366,0.145,0.98013,835874,861,1,42,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_2,0.0486722,0.0994416,-0.146504,0.243849,0.624644,835874,861,2,35,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_3,0.116053,0.147267,-0.172992,0.405098,0.430888,835874,861,3,22,0 of 2 lead coefficients have p < 0.05,log_claims,835874,gain,excluding GLP-1 agonists,50,811
+rel_-3,-0.194163,0.172585,-0.532912,0.144585,0.260898,832527,842,-3,12,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811
+rel_-2,-0.010363,0.102052,-0.21067,0.189944,0.919141,832527,842,-2,18,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811
+rel_-1,0,0,0,0,,832527,842,-1,31,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811
+rel_0,0.0222854,0.0352913,-0.0469839,0.0915547,0.527905,832527,842,0,31,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811
+rel_1,0.049322,0.0654729,-0.0791874,0.177831,0.451469,832527,842,1,22,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811
+rel_2,0.0204856,0.0945935,-0.165182,0.206153,0.8286,832527,842,2,20,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811
+rel_3,-0.0324091,0.114271,-0.256699,0.19188,0.776774,832527,842,3,19,0 of 2 lead coefficients have p < 0.05,log_claims,832527,loss,all events,31,811

@@ -282,7 +282,7 @@ Ward clustering of z-scored class metrics (MEPS all payers + Part D) for 25 clas
 
 ## Pre-specified hypotheses
 
-H1/H3: person-level logistic on L1 new starts with class fixed effects and person-clustered SEs (odds ratios). H2: class-level partial Spearman, MEPS Medicare subset × Part D, with D6 (unweighted) and D1 (excl. 2020) variants. H4: injectables vs oral solids; supported if Part D restricts injectables more and their MEPS persistence is not lower by more than 5 points (95% lower bound). H3's class grouping is in `src/saa/reference/class_symptom.csv`.
+H1/H3: person-level logistic on L1 new starts with class fixed effects and person-clustered SEs (odds ratios). H2: class-level partial Spearman, MEPS Medicare subset × Part D, with D6 (unweighted) and D1 (excl. 2020) variants, and with PA / ST counted only when every listed version is restricted (the Phase 5 definition; the primary counts a restriction on any version). H4: injectables vs oral solids; supported if Part D restricts injectables more and their MEPS persistence is not lower by more than 5 points (95% lower bound). H3's class grouping is in `src/saa/reference/class_symptom.csv`.
 
 | hypothesis | variant | test | estimate | ci_lo | ci_hi | p | n_classes | verdict |
 |---|---|---|---|---|---|---|---|---|
@@ -300,8 +300,25 @@ H1/H3: person-level logistic on L1 new starts with class fixed effects and perso
 | H2 | medicare, excl. 2020 | partial Spearman: PA or ST vs persistence, given OOP/30d and brand use | -0.632 | -0.881 | -0.073 | 0.011 | 17 | supported |
 | H2 | medicare, excl. 2020 | partial Spearman: PA vs persistence, given OOP/30d and brand use | -0.670 | -0.871 | -0.273 | 0.006 | 17 | supported |
 | H2 | medicare, excl. 2020 | partial Spearman: step therapy vs persistence, given OOP/30d and brand use | -0.012 | -0.535 | 0.517 | 0.965 | 17 | not supported |
+| H2 | medicare, PA/ST on every version | partial Spearman: PA or ST vs persistence, given OOP/30d and brand use | -0.198 | -0.642 | 0.341 | 0.447 | 19 | not supported |
+| H2 | medicare, PA/ST on every version | partial Spearman: PA vs persistence, given OOP/30d and brand use | -0.338 | -0.705 | 0.215 | 0.185 | 19 | not supported |
+| H2 | medicare, PA/ST on every version | partial Spearman: step therapy vs persistence, given OOP/30d and brand use | -0.169 | -0.624 | 0.368 | 0.518 | 19 | not supported |
+| H2 | medicare, excl. bronchodilators | partial Spearman: PA or ST vs persistence, given OOP/30d and brand use | -0.601 | -0.841 | 0.021 | 0.014 | 18 | not supported |
+| H2 | medicare, excl. bronchodilators | partial Spearman: PA vs persistence, given OOP/30d and brand use | -0.629 | -0.868 | -0.087 | 0.009 | 18 | supported |
+| H2 | medicare, excl. bronchodilators | partial Spearman: step therapy vs persistence, given OOP/30d and brand use | -0.214 | -0.670 | 0.412 | 0.427 | 18 | not supported |
+| H2 | medicare, PA/ST on every version, excl. bronchodilators | partial Spearman: PA or ST vs persistence, given OOP/30d and brand use | -0.281 | -0.703 | 0.315 | 0.292 | 18 | not supported |
+| H2 | medicare, PA/ST on every version, excl. bronchodilators | partial Spearman: PA vs persistence, given OOP/30d and brand use | -0.381 | -0.743 | 0.272 | 0.145 | 18 | not supported |
+| H2 | medicare, PA/ST on every version, excl. bronchodilators | partial Spearman: step therapy vs persistence, given OOP/30d and brand use | -0.218 | -0.679 | 0.380 | 0.418 | 18 | not supported |
 | H4 | MEPS all payers | injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.126 | 0.028 | -0.013 | 0.069 | 0.181 |  | supported |
 | H4 | MEPS medicare payers | injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.126 | -0.023 | -0.087 | 0.040 | 0.472 |  | not supported |
+| H4 | MEPS all payers, PA/ST on every version | injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.127 | 0.028 | -0.013 | 0.069 | 0.181 |  | supported |
+| H4 | MEPS medicare payers, PA/ST on every version | injectable minus oral solid: persistence (MEPS); PA or ST share (Part D) differs by +0.127 | -0.023 | -0.087 | 0.040 | 0.472 |  | not supported |
+
+### H2 depends on how PA is counted
+
+The primary H2 counts a formulary as restricting a drug when **any** listed version needs PA: -0.66 (-0.87 to -0.22, p < 0.01). Without bronchodilators, whose any-version PA is mostly nebulizer Part B-vs-D determinations, it is -0.63 (-0.87 to -0.09, p < 0.01). Counting PA only when **every** version needs it (the Phase 5 definition), it is -0.34 (-0.71 to +0.21, p = 0.18): same direction, not significant. Under that definition Part D almost never restricts these chronic classes (at most 3.3% of enrollees in any of the 19 classes tested), so there is little variation left to test.
+
+**Reading:** classes where some versions carry PA have lower persistence, beyond what cost and brand use explain. This data cannot show that PA a patient cannot avoid lowers persistence. The Phase 4 panel, which uses within-drug changes over time, is the better evidence on PA's effect, and it gives a similar estimate under both definitions (CAUSAL_RESULTS.md).
 
 ## Sensitivity: excluding 2020 (decision D1)
 
