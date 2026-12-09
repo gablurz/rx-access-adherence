@@ -38,7 +38,7 @@ Younger patients stop more often in every drug class we looked at. So do patient
 
 ![Copay cap by class](figures/p4_copay_cap_by_class.png)
 
-Once the drug's price and the patient's insurance are accounted for, an extra $10 a month in copay has only a small average effect on staying on therapy. The effect is concentrated where many patients face real costs. Capping copays at $10 a month would keep about **42 more of every 1,000 new anticoagulant (blood thinner) patients on therapy**, because 64% of them pay more than that. For most generics, few patients pay that much, so a cap changes little.
+Once the drug's price and the patient's insurance are accounted for, an extra $10 a month in copay has only a small average effect on staying on therapy. The effect is concentrated where many patients face real costs. Capping copays at $10 a month would keep about **40 more of every 1,000 new anticoagulant (blood thinner) patients on therapy**, because 64% of them pay more than that. For most generics, few patients pay that much, so a cap changes little.
 
 ### 4. Prior authorization reduces use modestly, and plans add it where use is already rising
 
@@ -61,13 +61,13 @@ Friction barely differs between counties, because national plans use the same fo
 
 ![FRM deployment](figures/p5_frm_optimizer.png)
 
-We compared two ways of assigning field reimbursement managers (FRMs) to prescribers under the same capacity: the usual "highest-volume prescribers first", and a plan that favors prescribers whose patients actually face PA or step therapy. With 100 FRMs, the friction-aware plan reaches **13% more patients facing a barrier** (808,000 vs 716,000). With 25–50 FRMs the gain is 21–32%. It does this while visiting prescribers with about 15% fewer specialty patients in total, because it skips high-volume prescribers whose drugs have no barriers to solve.
+We compared two ways of assigning field reimbursement managers (FRMs) to prescribers under the same capacity: the usual "highest-volume prescribers first", and a plan that favors prescribers whose patients actually face PA or step therapy. With 100 FRMs, the friction-aware plan reaches **13% more patients facing a barrier** (808,000 vs 716,000). With 25–50 FRMs the gain is 22–32%. It does this while visiting prescribers with about 16% fewer specialty patients in total, because it skips high-volume prescribers whose drugs have no barriers to solve.
 
 ### 7. One risk cut-off can leave older patients behind
 
 ![Who an outreach list reaches](figures/p6_fairness_tpr.png)
 
-The risk model works about equally well for every group we checked (by insurance, income, race and ethnicity, region and sex). But because younger patients really are at higher risk, a list built from "the top 20% by risk" catches 71% of 18–44-year-olds who will stop and only 16% of those over 65. In a Medicare-heavy program, that's most of the patients. **Setting capacity by age group fixes this at almost no cost:** 31% instead of 33% of all at-risk patients caught, with every age group reached about equally. We also found that the model's predictions drifted low in the latest survey wave, so it would need recalibrating before use.
+The risk model works about equally well for every group we checked (by insurance, income, race and ethnicity, region and sex). But because younger patients really are at higher risk, a list built from "the top 20% by risk" catches 71% of 18–44-year-olds who will stop and only 14% of those over 65. In a Medicare-heavy program, that's most of the patients. **Setting capacity by age group fixes this at almost no cost:** 30% instead of 32% of all at-risk patients caught, with every age group reached about equally. We also found that the model's predictions drifted low in the latest survey wave, so it would need recalibrating before use.
 
 ## What a hub or field team would do differently
 

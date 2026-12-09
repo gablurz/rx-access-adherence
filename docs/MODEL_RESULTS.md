@@ -18,29 +18,29 @@ Train = panels ≤ 27 with grouped 5-fold CV by person (out-of-fold); test = pan
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | L1 | logistic | cv (panels <= 27) | 10,954 | 28.9% | 0.661 | 0.437 | 0.192 | -0.084 | 0.900 | 1.855 | 1.648 |
 | L1 | logistic | test (panel 28+) | 3,599 | 31.8% | 0.663 (0.645–0.681) | 0.472 | 0.202 | 0.134 | 0.939 | 1.784 | 1.596 |
-| L1 | lightgbm | cv (panels <= 27) | 10,954 | 28.9% | 0.666 | 0.449 | 0.190 | 0.019 | 1.022 | 1.930 | 1.662 |
-| L1 | lightgbm | test (panel 28+) | 3,599 | 31.8% | 0.664 (0.646–0.683) | 0.483 | 0.202 | 0.231 | 1.048 | 1.863 | 1.649 |
+| L1 | lightgbm | cv (panels <= 27) | 10,954 | 28.9% | 0.666 | 0.445 | 0.190 | 0.006 | 1.007 | 1.899 | 1.658 |
+| L1 | lightgbm | test (panel 28+) | 3,599 | 31.8% | 0.662 (0.645–0.681) | 0.478 | 0.202 | 0.200 | 1.014 | 1.819 | 1.601 |
 | L2 | logistic | cv (panels <= 27) | 17,014 | 39.7% | 0.578 | 0.462 | 0.235 | -0.082 | 0.798 | 1.288 | 1.263 |
 | L2 | logistic | test (panel 28+) | 4,923 | 39.9% | 0.559 (0.533–0.581) | 0.445 | 0.238 | -0.143 | 0.610 | 1.244 | 1.189 |
-| L2 | lightgbm | cv (panels <= 27) | 17,014 | 39.7% | 0.574 | 0.462 | 0.236 | -0.006 | 0.990 | 1.288 | 1.207 |
-| L2 | lightgbm | test (panel 28+) | 4,923 | 39.9% | 0.568 (0.548–0.589) | 0.457 | 0.237 | -0.002 | 0.940 | 1.234 | 1.192 |
+| L2 | lightgbm | cv (panels <= 27) | 17,014 | 39.7% | 0.576 | 0.462 | 0.235 | -0.034 | 0.924 | 1.274 | 1.219 |
+| L2 | lightgbm | test (panel 28+) | 4,923 | 39.9% | 0.564 (0.543–0.584) | 0.452 | 0.237 | -0.059 | 0.808 | 1.228 | 1.179 |
 | L3 | logistic | cv (panels <= 27) | 175,629 | 35.6% | 0.786 | 0.642 | 0.177 | -0.001 | 0.996 | 2.040 | 1.908 |
 | L3 | logistic | test (panel 28+) | 49,013 | 34.9% | 0.784 (0.778–0.791) | 0.617 | 0.178 | -0.126 | 0.978 | 1.967 | 1.884 |
-| L3 | lightgbm | cv (panels <= 27) | 175,629 | 35.6% | 0.822 | 0.707 | 0.163 | -0.000 | 0.995 | 2.300 | 2.095 |
-| L3 | lightgbm | test (panel 28+) | 49,013 | 34.9% | 0.824 (0.818–0.829) | 0.697 | 0.162 | -0.113 | 1.022 | 2.296 | 2.115 |
+| L3 | lightgbm | cv (panels <= 27) | 175,629 | 35.6% | 0.822 | 0.708 | 0.162 | 0.001 | 1.000 | 2.301 | 2.095 |
+| L3 | lightgbm | test (panel 28+) | 49,013 | 34.9% | 0.824 (0.818–0.829) | 0.697 | 0.161 | -0.113 | 1.028 | 2.298 | 2.117 |
 
 **Sensitivity checks (test panel):** survey-weighted logistic fit (population-average risk), LightGBM retrained without 2020 data (decision D1), and test rows with no imputed days supply.
 
 | label | model | split | n | auroc | auprc | brier | cal_slope | lift_top10 |
 |---|---|---|---|---|---|---|---|---|
 | L1 | logistic, survey-weighted fit | test (panel 28+) | 3,599 | 0.662 | 0.464 | 0.203 | 0.904 | 1.723 |
-| L1 | lightgbm, trained without 2020 | test (panel 28+) | 3,599 | 0.663 | 0.479 | 0.202 | 1.024 | 1.846 |
-| L1 | lightgbm | test, no imputed days supply | 2,584 | 0.675 | 0.497 | 0.202 | 1.112 | 1.885 |
+| L1 | lightgbm, trained without 2020 | test (panel 28+) | 3,599 | 0.661 | 0.478 | 0.202 | 1.022 | 1.854 |
+| L1 | lightgbm | test, no imputed days supply | 2,584 | 0.674 | 0.493 | 0.202 | 1.082 | 1.825 |
 | L2 | logistic, survey-weighted fit | test (panel 28+) | 4,923 | 0.563 | 0.447 | 0.238 | 0.603 | 1.188 |
-| L2 | lightgbm, trained without 2020 | test (panel 28+) | 4,923 | 0.567 | 0.458 | 0.237 | 0.929 | 1.244 |
-| L2 | lightgbm | test, no imputed days supply | 3,120 | 0.559 | 0.448 | 0.236 | 0.833 | 1.264 |
+| L2 | lightgbm, trained without 2020 | test (panel 28+) | 4,923 | 0.563 | 0.452 | 0.238 | 0.759 | 1.228 |
+| L2 | lightgbm | test, no imputed days supply | 3,120 | 0.556 | 0.445 | 0.236 | 0.729 | 1.272 |
 | L3 | logistic, survey-weighted fit | test (panel 28+) | 49,013 | 0.784 | 0.618 | 0.178 | 0.970 | 1.977 |
-| L3 | lightgbm, trained without 2020 | test (panel 28+) | 49,013 | 0.823 | 0.696 | 0.162 | 1.016 | 2.291 |
+| L3 | lightgbm, trained without 2020 | test (panel 28+) | 49,013 | 0.823 | 0.696 | 0.162 | 1.023 | 2.289 |
 
 ![Calibration](figures/p3_calibration.png)
 
@@ -54,40 +54,40 @@ Mean |SHAP| of the LightGBM model on the log-odds scale, over all panels (up to 
 
 | feature | mean_abs_shap | direction |
 |---|---|---|
-| drug_class | 0.247 | highest: leukotriene modifiers; lowest: thyroid hormones |
-| fill_90d | 0.230 | highest: 0; lowest: 1 |
+| drug_class | 0.248 | highest: sex hormones; lowest: thyroid hormones |
+| fill_90d | 0.231 | highest: 0; lowest: 1 |
 | age | 0.162 | higher value -> lower risk |
-| rounds_followed | 0.154 | higher value -> lower risk |
-| region | 0.108 | highest: south; lowest: midwest |
-| n_conditions | 0.092 | higher value -> lower risk |
-| health | 0.035 | highest: excellent; lowest: fair |
+| rounds_followed | 0.159 | higher value -> lower risk |
+| region | 0.106 | highest: south; lowest: midwest |
+| n_conditions | 0.094 | higher value -> lower risk |
+| health | 0.031 | highest: excellent; lowest: fair |
 | log_cost_30d | 0.030 | higher value -> higher risk |
 
 **L2**
 
 | feature | mean_abs_shap | direction |
 |---|---|---|
-| drug_class | 0.127 | highest: anticonvulsants; lowest: antidiabetic agents |
-| n_conditions | 0.073 | higher value -> lower risk |
+| drug_class | 0.135 | highest: anticonvulsants; lowest: antidiabetic agents |
+| n_conditions | 0.081 | higher value -> lower risk |
+| region | 0.076 | highest: south; lowest: northeast |
 | payer_medicare | 0.071 | highest: 0; lowest: 1 |
-| region | 0.068 | highest: south; lowest: northeast |
-| oop_share | 0.045 | higher value -> higher risk |
-| age | 0.025 | higher value -> lower risk |
-| income | 0.025 | highest: poor; lowest: low income |
-| health | 0.018 | highest: very good; lowest: poor |
+| oop_share | 0.048 | higher value -> higher risk |
+| income | 0.035 | highest: poor; lowest: low income |
+| age | 0.031 | higher value -> lower risk |
+| route | 0.024 | highest: injectable; lowest: oral solid |
 
 **L3**
 
 | feature | mean_abs_shap | direction |
 |---|---|---|
-| log_cost_30d | 0.940 | higher value -> lower risk |
-| insurance | 0.552 | highest: uninsured; lowest: public only |
-| drug_class | 0.312 | highest: agents for pulmonary hypertension; lowest: antidiabetic agents |
-| income | 0.217 | highest: high income; lowest: poor |
-| age | 0.160 | higher value -> higher risk |
-| n_conditions | 0.107 | higher value -> lower risk |
+| log_cost_30d | 0.923 | higher value -> lower risk |
+| insurance | 0.555 | highest: uninsured; lowest: public only |
+| drug_class | 0.307 | highest: agents for pulmonary hypertension; lowest: antihyperlipidemic agents |
+| income | 0.214 | highest: high income; lowest: poor |
+| age | 0.162 | higher value -> higher risk |
+| n_conditions | 0.106 | higher value -> lower risk |
 | n_fills | 0.062 | higher value -> lower risk |
-| route | 0.059 | highest: topical; lowest: other |
+| route | 0.055 | highest: topical; lowest: other |
 
 ## Cross-class comparison
 
@@ -121,26 +121,26 @@ Class-specific log-odds from the hierarchical model; * = 90% interval excludes 0
 | class | persons | events | OOP per 30 days (log, per SD) | Age (per SD) | Low income (< 200% FPL) | Branded product | Fair/poor self-rated health | SHAP top 3 |
 |---|---|---|---|---|---|---|---|---|
 | angiotensin converting enzyme inhibitors | 544 | 159 | +0.11* | -0.39* | -0.00 | +0.08 | -0.06 | fill_90d, rounds_followed, age |
-| angiotensin ii inhibitors | 515 | 100 | +0.08 | -0.28* | +0.03 | +0.07 | +0.05 | fill_90d, rounds_followed, age |
+| angiotensin ii inhibitors | 515 | 100 | +0.08 | -0.28* | +0.03 | +0.07 | +0.05 | fill_90d, rounds_followed, region |
 | antiadrenergic agents, peripherally acting | 295 | 95 | +0.10* | -0.51* | +0.04 | +0.11 | -0.01 | fill_90d, age, rounds_followed |
 | antiarrhythmic agents | 206 | 84 | +0.10 | -0.39* | +0.01 | +0.20 | -0.05 | fill_90d, age, rounds_followed |
 | anticoagulants | 308 | 103 | +0.11* | -0.45* | +0.01 | -0.06 | -0.01 | fill_90d, age, rounds_followed |
 | anticonvulsants | 766 | 314 | +0.13* | -0.27* | -0.01 | +0.17 | -0.19* | fill_90d, age, rounds_followed |
 | antidepressants | 1,275 | 461 | +0.09* | -0.23* | +0.01 | +0.15 | -0.03 | fill_90d, age, rounds_followed |
-| antidiabetic agents | 1,343 | 400 | +0.13* | -0.26* | +0.03 | -0.15* | -0.05 | fill_90d, region, rounds_followed |
+| antidiabetic agents | 1,343 | 400 | +0.13* | -0.26* | +0.03 | -0.15* | -0.05 | fill_90d, rounds_followed, region |
 | antihyperlipidemic agents | 1,541 | 319 | +0.04 | -0.38* | +0.02 | +0.14 | +0.06 | fill_90d, rounds_followed, region |
 | antihypertensive combinations | 236 | 58 | +0.09 | -0.27* | +0.02 | +0.09 | +0.03 | fill_90d, rounds_followed, age |
-| beta-adrenergic blocking agents | 657 | 129 | +0.08 | -0.39* | -0.00 | +0.05 | +0.01 | fill_90d, rounds_followed, region |
-| bronchodilators | 350 | 148 | +0.06 | -0.30* | +0.02 | -0.10 | +0.00 | fill_90d, age, rounds_followed |
+| beta-adrenergic blocking agents | 657 | 129 | +0.08 | -0.39* | -0.00 | +0.05 | +0.01 | fill_90d, rounds_followed, age |
+| bronchodilators | 350 | 148 | +0.06 | -0.30* | +0.02 | -0.10 | +0.00 | fill_90d, rounds_followed, age |
 | calcium channel blocking agents | 600 | 123 | +0.12* | -0.35* | +0.08 | +0.08 | +0.03 | fill_90d, rounds_followed, region |
 | cns stimulants | 238 | 83 | +0.04 | -0.10* | +0.03 | +0.09 | +0.06 | age, fill_90d, rounds_followed |
 | diuretics | 762 | 241 | +0.11* | -0.13* | +0.01 | +0.08 | -0.01 | fill_90d, rounds_followed, age |
 | leukotriene modifiers | 216 | 88 | +0.08 | -0.34* | +0.04 | +0.08 | -0.02 | age, fill_90d, rounds_followed |
 | ophthalmic preparations | 236 | 92 | +0.06 | -0.44* | +0.01 | +0.15 | -0.01 | fill_90d, age, rounds_followed |
-| proton pump inhibitors | 868 | 338 | +0.07 | -0.54* | -0.03 | +0.04 | -0.03 | fill_90d, age, rounds_followed |
+| proton pump inhibitors | 868 | 338 | +0.07 | -0.54* | -0.03 | +0.04 | -0.03 | fill_90d, rounds_followed, age |
 | sex hormones | 453 | 233 | +0.05 | -0.35* | +0.05 | +0.02 | +0.12 | age, fill_90d, rounds_followed |
 | smoking cessation agents | 200 | 66 | +0.07 | -0.30* | +0.02 | +0.15 | -0.03 | fill_90d, age, rounds_followed |
-| thyroid hormones | 336 | 47 | +0.12* | -0.34* | +0.02 | +0.20 | -0.02 | fill_90d, rounds_followed, age |
+| thyroid hormones | 336 | 47 | +0.12* | -0.34* | +0.02 | +0.20 | -0.02 | fill_90d, age, rounds_followed |
 
 ### Per-class drivers: L2 (low_adherence)
 
@@ -148,27 +148,27 @@ Class-specific log-odds from the hierarchical model; * = 90% interval excludes 0
 
 | class | persons | events | OOP share of cost (per SD) | Age (per SD) | Low income (< 200% FPL) | Branded product | Fair/poor self-rated health | SHAP top 3 |
 |---|---|---|---|---|---|---|---|---|
-| angiotensin converting enzyme inhibitors | 1,252 | 460 | +0.06 | -0.03 | +0.10 | +0.34* | -0.10 | payer_medicare, region, n_conditions |
+| angiotensin converting enzyme inhibitors | 1,252 | 460 | +0.06 | -0.03 | +0.10 | +0.34* | -0.10 | region, payer_medicare, n_conditions |
 | angiotensin ii inhibitors | 997 | 365 | +0.07 | -0.11* | +0.10 | +0.35* | -0.07 | region, payer_medicare, n_conditions |
-| antiadrenergic agents, peripherally acting | 369 | 133 | +0.02 | -0.03 | +0.06 | +0.33* | -0.06 | payer_medicare, n_conditions, region |
+| antiadrenergic agents, peripherally acting | 369 | 133 | +0.02 | -0.03 | +0.06 | +0.33* | -0.06 | n_conditions, region, payer_medicare |
 | antiarrhythmic agents | 291 | 123 | +0.06 | -0.09 | +0.11 | +0.28* | +0.01 | region, n_conditions, payer_medicare |
 | anticoagulants | 415 | 172 | +0.06 | -0.09 | +0.08 | +0.42* | -0.14 | payer_medicare, n_conditions, oop_share |
 | anticonvulsants | 940 | 513 | +0.04 | +0.09* | +0.04 | +0.33* | -0.07 | n_conditions, oop_share, region |
-| antidepressants | 1,756 | 758 | +0.03 | -0.08* | +0.08 | +0.33* | -0.04 | n_conditions, payer_medicare, region |
+| antidepressants | 1,756 | 758 | +0.03 | -0.08* | +0.08 | +0.33* | -0.04 | n_conditions, region, payer_medicare |
 | antidiabetic agents | 1,955 | 1,033 | +0.08* | -0.10* | +0.06 | +0.51* | -0.21* | n_conditions, payer_medicare, region |
-| antigout agents | 217 | 84 | +0.08 | -0.10 | +0.08 | +0.34* | -0.10 | payer_medicare, region, n_conditions |
+| antigout agents | 217 | 84 | +0.08 | -0.10 | +0.08 | +0.34* | -0.10 | region, payer_medicare, n_conditions |
 | antihyperlipidemic agents | 2,958 | 1,096 | +0.05 | -0.16* | +0.05 | +0.32* | -0.07 | payer_medicare, region, n_conditions |
-| antihypertensive combinations | 433 | 180 | +0.06 | -0.11 | +0.10 | +0.34* | -0.13 | payer_medicare, region, n_conditions |
+| antihypertensive combinations | 433 | 180 | +0.06 | -0.11 | +0.10 | +0.34* | -0.13 | region, n_conditions, payer_medicare |
 | beta-adrenergic blocking agents | 1,451 | 552 | +0.04 | -0.13* | +0.09 | +0.40* | +0.03 | region, payer_medicare, n_conditions |
 | bronchodilators | 292 | 169 | +0.05 | -0.06 | +0.07 | +0.38* | -0.18* | n_conditions, route, oop_share |
-| calcium channel blocking agents | 1,082 | 401 | +0.02 | -0.13* | +0.15* | +0.36* | -0.03 | region, payer_medicare, n_conditions |
+| calcium channel blocking agents | 1,082 | 401 | +0.02 | -0.13* | +0.15* | +0.36* | -0.03 | region, n_conditions, payer_medicare |
 | cns stimulants | 333 | 153 | +0.06 | -0.03 | +0.09 | +0.19 | -0.08 | region, n_conditions, oop_share |
 | diuretics | 986 | 423 | +0.09* | -0.03 | +0.11 | +0.34* | +0.01 | region, n_conditions, payer_medicare |
-| leukotriene modifiers | 298 | 124 | +0.07 | -0.04 | +0.10 | +0.34* | -0.13 | n_conditions, payer_medicare, region |
-| proton pump inhibitors | 972 | 414 | +0.08* | -0.06 | +0.06 | +0.35* | -0.09 | n_conditions, payer_medicare, oop_share |
+| leukotriene modifiers | 298 | 124 | +0.07 | -0.04 | +0.10 | +0.34* | -0.13 | n_conditions, region, payer_medicare |
+| proton pump inhibitors | 972 | 414 | +0.08* | -0.06 | +0.06 | +0.35* | -0.09 | n_conditions, payer_medicare, region |
 | sex hormones | 357 | 159 | +0.05 | +0.04 | +0.08 | +0.26* | -0.04 | n_conditions, oop_share, region |
 | smoking cessation agents | 273 | 119 | +0.05 | +0.01 | +0.09 | +0.40* | -0.02 | region, n_conditions, payer_medicare |
-| thyroid hormones | 1,366 | 501 | +0.05 | -0.04 | +0.11 | +0.31* | -0.04 | payer_medicare, n_conditions, region |
+| thyroid hormones | 1,366 | 501 | +0.05 | -0.04 | +0.11 | +0.31* | -0.04 | region, n_conditions, payer_medicare |
 
 ## Time on therapy (L1 new starts)
 

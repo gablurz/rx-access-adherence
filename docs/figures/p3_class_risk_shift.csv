@@ -1,89 +1,89 @@
 drug_class,class_shap,n_unweighted,label
-thyroid hormones,-0.406496,336,L1
-beta-adrenergic blocking agents,-0.365579,657,L1
-antihyperlipidemic agents,-0.330278,1541,L1
-calcium channel blocking agents,-0.303797,600,L1
-angiotensin ii inhibitors,-0.281269,515,L1
-antidiabetic agents,-0.270933,1343,L1
-cns stimulants,-0.257193,238,L1
-antidepressants,-0.00413072,1275,L1
-smoking cessation agents,0.0122809,200,L1
-antihypertensive combinations,0.0149571,236,L1
-angiotensin converting enzyme inhibitors,0.0296885,544,L1
-diuretics,0.107459,762,L1
-"antiadrenergic agents, peripherally acting",0.175184,295,L1
-anticoagulants,0.205456,308,L1
-anticonvulsants,0.229227,766,L1
-ophthalmic preparations,0.243135,236,L1
-bronchodilators,0.254293,350,L1
-other,0.288396,1551,L1
-antiarrhythmic agents,0.335834,206,L1
-proton pump inhibitors,0.341076,868,L1
-sex hormones,0.421474,453,L1
-leukotriene modifiers,0.435519,216,L1
-antidiabetic agents,-0.131466,1846,L2
-antihyperlipidemic agents,-0.123203,2715,L2
-angiotensin ii inhibitors,-0.120159,904,L2
-thyroid hormones,-0.113189,1246,L2
-calcium channel blocking agents,-0.109375,984,L2
-"antiadrenergic agents, peripherally acting",-0.106945,329,L2
-angiotensin converting enzyme inhibitors,-0.0849538,1136,L2
-beta-adrenergic blocking agents,-0.052925,1324,L2
-antidepressants,-0.0186494,1619,L2
-antigout agents,-0.01455,200,L2
-cns stimulants,0.00466417,307,L2
-diuretics,0.0411174,897,L2
-anticoagulants,0.058113,379,L2
-antihypertensive combinations,0.0581379,394,L2
-antiarrhythmic agents,0.0831715,258,L2
-leukotriene modifiers,0.103792,268,L2
-smoking cessation agents,0.110375,244,L2
-sex hormones,0.153728,326,L2
-proton pump inhibitors,0.202008,897,L2
-other,0.253524,1310,L2
-bronchodilators,0.354338,276,L2
-anticonvulsants,0.388701,874,L2
-antidiabetic agents,-0.404692,1982,L3
-antihyperlipidemic agents,-0.403471,2322,L3
-angiotensin converting enzyme inhibitors,-0.325525,938,L3
-sex hormones,-0.238966,464,L3
-calcium channel blocking agents,-0.228643,889,L3
-angiotensin ii inhibitors,-0.187726,776,L3
-leukotriene modifiers,-0.109176,278,L3
-antirheumatics,-0.0755025,24,L3
-diuretics,-0.0442501,952,L3
-antihypertensive combinations,-0.0441257,355,L3
-angiotensin receptor blockers and neprilysin inhibitors,-0.0418159,39,L3
-bronchodilators,-0.041289,434,L3
-functional bowel disorder agents,-0.0289029,22,L3
-antineoplastic hormones,-0.0265514,50,L3
-antigout agents,0.060003,148,L3
-"antiadrenergic agents, centrally acting",0.0629799,93,L3
-beta-adrenergic blocking agents,0.0726434,1084,L3
-bone resorption inhibitors,0.11909,85,L3
-antiplatelet agents,0.11957,201,L3
-antimetabolites,0.121566,39,L3
-proton pump inhibitors,0.137415,996,L3
-ophthalmic preparations,0.16916,262,L3
-"anxiolytics, sedatives, and hypnotics",0.208357,97,L3
-vasodilators,0.21974,72,L3
-anticoagulants,0.229921,385,L3
-antidepressants,0.232765,1666,L3
-"antiadrenergic agents, peripherally acting",0.248968,340,L3
-anticonvulsants,0.386578,963,L3
-5-alpha-reductase inhibitors,0.41607,117,L3
-antiarrhythmic agents,0.420939,280,L3
-muscle relaxants,0.425272,71,L3
-thyroid hormones,0.425459,859,L3
-cholinesterase inhibitors,0.441032,67,L3
-antianginal agents,0.465175,83,L3
-antipsychotics,0.477211,184,L3
-antiparkinson agents,0.543185,80,L3
-5-aminosalicylates,0.566349,20,L3
-urinary antispasmodics,0.615685,136,L3
-miscellaneous central nervous system agents,0.642889,29,L3
-antimalarial agents,0.689842,60,L3
-smoking cessation agents,0.727726,270,L3
-other,0.762174,68,L3
-cns stimulants,0.974151,294,L3
-agents for pulmonary hypertension,2.26183,43,L3
+thyroid hormones,-0.40419,336,L1
+beta-adrenergic blocking agents,-0.361997,657,L1
+antihyperlipidemic agents,-0.319271,1541,L1
+calcium channel blocking agents,-0.300679,600,L1
+angiotensin ii inhibitors,-0.291255,515,L1
+antidiabetic agents,-0.273905,1343,L1
+cns stimulants,-0.261441,238,L1
+antidepressants,-0.0179758,1275,L1
+smoking cessation agents,0.00362323,200,L1
+antihypertensive combinations,0.0276215,236,L1
+angiotensin converting enzyme inhibitors,0.034983,544,L1
+diuretics,0.112806,762,L1
+ophthalmic preparations,0.193171,236,L1
+"antiadrenergic agents, peripherally acting",0.197814,295,L1
+anticonvulsants,0.204389,766,L1
+anticoagulants,0.22632,308,L1
+bronchodilators,0.282019,350,L1
+other,0.289165,1551,L1
+proton pump inhibitors,0.344089,868,L1
+antiarrhythmic agents,0.347958,206,L1
+leukotriene modifiers,0.428982,216,L1
+sex hormones,0.437838,453,L1
+antidiabetic agents,-0.148229,1834,L2
+antihyperlipidemic agents,-0.134086,2683,L2
+calcium channel blocking agents,-0.126873,978,L2
+thyroid hormones,-0.126068,1253,L2
+angiotensin ii inhibitors,-0.120736,904,L2
+"antiadrenergic agents, peripherally acting",-0.103572,329,L2
+angiotensin converting enzyme inhibitors,-0.0896669,1165,L2
+beta-adrenergic blocking agents,-0.0443828,1332,L2
+antidepressants,-0.0160506,1627,L2
+antigout agents,-0.0103287,189,L2
+cns stimulants,0.00298304,301,L2
+diuretics,0.0384197,904,L2
+anticoagulants,0.0765411,379,L2
+antihypertensive combinations,0.0803305,392,L2
+antiarrhythmic agents,0.0811402,270,L2
+smoking cessation agents,0.0946751,252,L2
+leukotriene modifiers,0.118359,271,L2
+sex hormones,0.145925,331,L2
+proton pump inhibitors,0.227773,896,L2
+other,0.263814,1321,L2
+bronchodilators,0.356242,264,L2
+anticonvulsants,0.423286,879,L2
+antihyperlipidemic agents,-0.409165,2341,L3
+antidiabetic agents,-0.383214,1959,L3
+angiotensin converting enzyme inhibitors,-0.318568,953,L3
+calcium channel blocking agents,-0.233699,868,L3
+sex hormones,-0.215945,464,L3
+angiotensin ii inhibitors,-0.182326,738,L3
+functional bowel disorder agents,-0.121841,24,L3
+antirheumatics,-0.113002,24,L3
+angiotensin receptor blockers and neprilysin inhibitors,-0.0792211,29,L3
+leukotriene modifiers,-0.072184,298,L3
+antineoplastic hormones,-0.0565645,54,L3
+diuretics,-0.0416972,926,L3
+antihypertensive combinations,-0.040113,366,L3
+bronchodilators,-0.0337826,421,L3
+antigout agents,0.0488255,163,L3
+"antiadrenergic agents, centrally acting",0.0528396,95,L3
+beta-adrenergic blocking agents,0.0704819,1076,L3
+antiplatelet agents,0.114333,210,L3
+proton pump inhibitors,0.143002,1069,L3
+bone resorption inhibitors,0.1463,96,L3
+antimetabolites,0.175538,53,L3
+ophthalmic preparations,0.176025,278,L3
+vasodilators,0.191386,85,L3
+"anxiolytics, sedatives, and hypnotics",0.206388,114,L3
+anticoagulants,0.222817,360,L3
+"antiadrenergic agents, peripherally acting",0.230568,351,L3
+antidepressants,0.238975,1689,L3
+anticonvulsants,0.377653,944,L3
+5-alpha-reductase inhibitors,0.406412,104,L3
+thyroid hormones,0.420429,858,L3
+antiarrhythmic agents,0.421701,283,L3
+cholinesterase inhibitors,0.423422,64,L3
+muscle relaxants,0.443036,65,L3
+antianginal agents,0.466808,72,L3
+antipsychotics,0.471094,219,L3
+antiparkinson agents,0.496234,66,L3
+5-aminosalicylates,0.605411,26,L3
+urinary antispasmodics,0.639365,134,L3
+miscellaneous central nervous system agents,0.672466,31,L3
+smoking cessation agents,0.704,255,L3
+other,0.704251,72,L3
+antimalarial agents,0.719433,52,L3
+cns stimulants,0.994755,290,L3
+agents for pulmonary hypertension,2.24289,29,L3

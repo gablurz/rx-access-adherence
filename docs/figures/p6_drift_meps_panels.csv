@@ -7,7 +7,7 @@ L1,24,False,oop_share,0.0266001,3542,stable
 L1,24,False,log_cost_30d,0.0341144,3542,stable
 L1,24,False,rounds_followed,0.000357592,3542,stable
 L1,24,False,days_imputed,0,3542,stable
-L1,24,False,risk score,0.00457503,3542,stable
+L1,24,False,risk score,0.00444602,3542,stable
 L1,24,False,sex,0.00230706,3542,stable
 L1,24,False,region,0.00199054,3542,stable
 L1,24,False,income,0.00166946,3542,stable
@@ -28,7 +28,7 @@ L1,25,False,oop_share,0.00412566,2047,stable
 L1,25,False,log_cost_30d,0.0203115,2047,stable
 L1,25,False,rounds_followed,0.000507052,2047,stable
 L1,25,False,days_imputed,0,2047,stable
-L1,25,False,risk score,0.00343984,2047,stable
+L1,25,False,risk score,0.00332924,2047,stable
 L1,25,False,sex,0.00697331,2047,stable
 L1,25,False,region,0.00219133,2047,stable
 L1,25,False,income,0.0123658,2047,stable
@@ -49,7 +49,7 @@ L1,26,False,oop_share,0.00461739,2414,stable
 L1,26,False,log_cost_30d,0.0101027,2414,stable
 L1,26,False,rounds_followed,6.33824e-05,2414,stable
 L1,26,False,days_imputed,0,2414,stable
-L1,26,False,risk score,0.00494272,2414,stable
+L1,26,False,risk score,0.00354219,2414,stable
 L1,26,False,sex,7.69882e-05,2414,stable
 L1,26,False,region,0.00297562,2414,stable
 L1,26,False,income,0.00504805,2414,stable
@@ -70,7 +70,7 @@ L1,27,False,oop_share,0.018966,2951,stable
 L1,27,False,log_cost_30d,0.00735826,2951,stable
 L1,27,False,rounds_followed,0.00200737,2951,stable
 L1,27,False,days_imputed,0,2951,stable
-L1,27,False,risk score,0.00500215,2951,stable
+L1,27,False,risk score,0.00368598,2951,stable
 L1,27,False,sex,4.42478e-05,2951,stable
 L1,27,False,region,0.00586828,2951,stable
 L1,27,False,income,0.00257769,2951,stable
@@ -91,7 +91,7 @@ L1,28,True,oop_share,0.0441801,3599,stable
 L1,28,True,log_cost_30d,0.011578,3599,stable
 L1,28,True,rounds_followed,4.46728e-07,3599,stable
 L1,28,True,days_imputed,0,3599,stable
-L1,28,True,risk score,0.00618144,3599,stable
+L1,28,True,risk score,0.00660745,3599,stable
 L1,28,True,sex,0.00447404,3599,stable
 L1,28,True,region,0.00199628,3599,stable
 L1,28,True,income,0.0176725,3599,stable
@@ -109,7 +109,7 @@ L2,24,False,n_conditions,0.00298739,5285,stable
 L2,24,False,n_chronic_ingredients,0.00330545,5285,stable
 L2,24,False,oop_share,0.032974,5285,stable
 L2,24,False,days_imputed,0,5285,stable
-L2,24,False,risk score,0.00520123,5285,stable
+L2,24,False,risk score,0.00615373,5285,stable
 L2,24,False,sex,1.67605e-05,5285,stable
 L2,24,False,region,0.000394801,5285,stable
 L2,24,False,income,0.00132977,5285,stable
@@ -127,7 +127,7 @@ L2,25,False,n_conditions,0.00877817,3113,stable
 L2,25,False,n_chronic_ingredients,0.0164502,3113,stable
 L2,25,False,oop_share,0.00487885,3113,stable
 L2,25,False,days_imputed,0,3113,stable
-L2,25,False,risk score,0.00238934,3113,stable
+L2,25,False,risk score,0.00306178,3113,stable
 L2,25,False,sex,5.52156e-06,3113,stable
 L2,25,False,region,0.00110357,3113,stable
 L2,25,False,income,0.00926777,3113,stable
@@ -145,7 +145,7 @@ L2,26,False,n_conditions,0.00435396,3996,stable
 L2,26,False,n_chronic_ingredients,0.00789891,3996,stable
 L2,26,False,oop_share,0.00877948,3996,stable
 L2,26,False,days_imputed,0,3996,stable
-L2,26,False,risk score,0.00303931,3996,stable
+L2,26,False,risk score,0.00228706,3996,stable
 L2,26,False,sex,0.000163029,3996,stable
 L2,26,False,region,0.0022378,3996,stable
 L2,26,False,income,0.00585516,3996,stable
@@ -163,7 +163,7 @@ L2,27,False,n_conditions,0.0156982,4620,stable
 L2,27,False,n_chronic_ingredients,0.00526802,4620,stable
 L2,27,False,oop_share,0.022168,4620,stable
 L2,27,False,days_imputed,0,4620,stable
-L2,27,False,risk score,0.00535465,4620,stable
+L2,27,False,risk score,0.00706624,4620,stable
 L2,27,False,sex,6.28713e-05,4620,stable
 L2,27,False,region,0.00122575,4620,stable
 L2,27,False,income,0.00169179,4620,stable
@@ -181,7 +181,7 @@ L2,28,True,n_conditions,0.00560844,4923,stable
 L2,28,True,n_chronic_ingredients,0.0152837,4923,stable
 L2,28,True,oop_share,0.0363324,4923,stable
 L2,28,True,days_imputed,0,4923,stable
-L2,28,True,risk score,0.00803884,4923,stable
+L2,28,True,risk score,0.00601353,4923,stable
 L2,28,True,sex,3.69125e-05,4923,stable
 L2,28,True,region,0.00497459,4923,stable
 L2,28,True,income,0.0161285,4923,stable
@@ -198,7 +198,7 @@ L3,23,False,age,0.0034824,45608,stable
 L3,23,False,n_conditions,0.00457121,45608,stable
 L3,23,False,log_cost_30d,0.00400947,45608,stable
 L3,23,False,n_fills,0.00275892,45608,stable
-L3,23,False,risk score,0.00150963,45608,stable
+L3,23,False,risk score,0.00160202,45608,stable
 L3,23,False,sex,5.13589e-06,45608,stable
 L3,23,False,region,0.00143997,45608,stable
 L3,23,False,income,0.00213494,45608,stable
@@ -212,7 +212,7 @@ L3,24,False,age,0.00175916,55177,stable
 L3,24,False,n_conditions,0.000875829,55177,stable
 L3,24,False,log_cost_30d,0.00304278,55177,stable
 L3,24,False,n_fills,0.00142274,55177,stable
-L3,24,False,risk score,0.00323058,55177,stable
+L3,24,False,risk score,0.00332471,55177,stable
 L3,24,False,sex,9.35834e-05,55177,stable
 L3,24,False,region,0.00169984,55177,stable
 L3,24,False,income,0.00168945,55177,stable
@@ -226,7 +226,7 @@ L3,25,False,age,0.00415803,21674,stable
 L3,25,False,n_conditions,0.0127238,21674,stable
 L3,25,False,log_cost_30d,0.0045142,21674,stable
 L3,25,False,n_fills,0.000821163,21674,stable
-L3,25,False,risk score,0.00340339,21674,stable
+L3,25,False,risk score,0.00335633,21674,stable
 L3,25,False,sex,1.91065e-05,21674,stable
 L3,25,False,region,0.000729326,21674,stable
 L3,25,False,income,0.00286475,21674,stable
@@ -240,7 +240,7 @@ L3,26,False,age,0.00628186,24579,stable
 L3,26,False,n_conditions,0.00324164,24579,stable
 L3,26,False,log_cost_30d,0.00849294,24579,stable
 L3,26,False,n_fills,0.00497658,24579,stable
-L3,26,False,risk score,0.00360688,24579,stable
+L3,26,False,risk score,0.00378954,24579,stable
 L3,26,False,sex,0.000231194,24579,stable
 L3,26,False,region,0.00340999,24579,stable
 L3,26,False,income,0.00276969,24579,stable
@@ -254,7 +254,7 @@ L3,27,False,age,0.00619489,28591,stable
 L3,27,False,n_conditions,0.00213126,28591,stable
 L3,27,False,log_cost_30d,0.00721353,28591,stable
 L3,27,False,n_fills,0.0105213,28591,stable
-L3,27,False,risk score,0.00572343,28591,stable
+L3,27,False,risk score,0.00569358,28591,stable
 L3,27,False,sex,2.83898e-05,28591,stable
 L3,27,False,region,0.00215578,28591,stable
 L3,27,False,income,0.00217069,28591,stable
@@ -268,7 +268,7 @@ L3,28,True,age,0.00923377,32316,stable
 L3,28,True,n_conditions,0.00258821,32316,stable
 L3,28,True,log_cost_30d,0.00754047,32316,stable
 L3,28,True,n_fills,0.0184081,32316,stable
-L3,28,True,risk score,0.00504344,32316,stable
+L3,28,True,risk score,0.00512265,32316,stable
 L3,28,True,sex,0.00118097,32316,stable
 L3,28,True,region,0.00280949,32316,stable
 L3,28,True,income,0.017935,32316,stable
@@ -282,7 +282,7 @@ L3,29,True,age,0.0132064,16697,stable
 L3,29,True,n_conditions,0.00300749,16697,stable
 L3,29,True,log_cost_30d,0.0180047,16697,stable
 L3,29,True,n_fills,0.00624102,16697,stable
-L3,29,True,risk score,0.00527003,16697,stable
+L3,29,True,risk score,0.0057521,16697,stable
 L3,29,True,sex,0.000180151,16697,stable
 L3,29,True,region,0.00601013,16697,stable
 L3,29,True,income,0.0136525,16697,stable

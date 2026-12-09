@@ -42,9 +42,9 @@ Inputs: age, sex, region, income, insurance, self-rated health, number of condit
 
 | | AUROC (95% CI) | AUPRC | Brier | Calibration slope | Lift, top 10% | Observed / expected |
 |---|---|---|---|---|---|---|
-| L1 | 0.664 (0.646–0.683) | 0.483 | 0.202 | 1.05 | 1.86× | 1.13 |
-| L2 | 0.568 (0.548–0.589) | 0.457 | 0.237 | 0.94 | 1.23× | 1.01 |
-| L3 | 0.824 (0.818–0.829) | 0.697 | 0.162 | 1.02 | 2.30× | 0.95 |
+| L1 | 0.662 (0.645–0.681) | 0.478 | 0.202 | 1.01 | 1.82× | 1.13 |
+| L2 | 0.564 (0.543–0.584) | 0.452 | 0.237 | 0.81 | 1.23× | 1.01 |
+| L3 | 0.824 (0.818–0.829) | 0.697 | 0.161 | 1.03 | 2.30× | 0.95 |
 
 Logistic regression is within 0.01 AUROC for L1 and L2 and 0.04 below LightGBM for L3. Results hold when 2020 is excluded and when rows with imputed days supply are dropped (MODEL_RESULTS.md).
 
@@ -54,10 +54,10 @@ Logistic regression is within 0.01 AUROC for L1 and L2 and 0.04 below LightGBM f
 
 Full tables are in MONITORING.md section 1. On the L1 test panel:
 
-- **Ranking quality is similar across groups.** Group AUROCs run from 0.62 to 0.71, and every group's interval overlaps the overall one.
-- **Calibration is shifted for everyone in the same direction** (observed / expected 1.05–1.28 across groups with n ≥ 100), mostly the panel drift below. Hispanic patients (1.28) and the 'other' group (1.26) sit about 13% above even the shifted overall rate, so calibration by group must be rechecked after the overall recalibration.
-- **Who a list reaches depends strongly on age.** With one cut-off at the top 20% of risk, the list catches 71% of non-persistent 18–44-year-olds but 16% of those 65+, because younger starters really are at higher risk. The gap by insurance is 16 points (public-only lower) and by race/ethnicity up to 39 points (the 'other' group, n = 100, is lowest; Black patients 27% vs White 33%).
-- **Mitigation:** taking the top 20% within each age group cuts the TPR gap from 55 to 5 points and catches 31% instead of 33% of all events. Programs serving mostly Medicare-age patients should set capacity by age band or payer rather than use one global cut-off.
+- **Ranking quality is similar across groups.** Group AUROCs run from 0.61 to 0.71, and every group's interval overlaps the overall one.
+- **Calibration is shifted for everyone in the same direction** (observed / expected 1.06–1.28 across groups with n ≥ 100), mostly the panel drift below. Hispanic patients (1.28) and the 'other' group (1.26) sit about 13% above even the shifted overall rate, so calibration by group must be rechecked after the overall recalibration.
+- **Who a list reaches depends strongly on age.** With one cut-off at the top 20% of risk, the list catches 71% of non-persistent 18–44-year-olds but 14% of those 65+, because younger starters really are at higher risk. The gap by insurance is 18 points (public-only lower) and by race/ethnicity up to 35 points (the 'other' group, n = 100, is lowest; Black patients 25% vs White 32%).
+- **Mitigation:** taking the top 20% within each age group cuts the TPR gap from 56 to 6 points and catches 30% instead of 32% of all events. Programs serving mostly Medicare-age patients should set capacity by age band or payer rather than use one global cut-off.
 - **L3:** the list catches 11% of high-burden public-only patients vs 53% of privately insured ones. This mostly reflects real need, but an assistance program should check that low-income Medicare patients are not crowded out.
 
 These are unweighted numbers on one test panel, with wide intervals for small groups.
