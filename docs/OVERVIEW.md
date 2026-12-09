@@ -44,7 +44,7 @@ Once the drug's price and the patient's insurance are accounted for, an extra $1
 
 ![PA event study](figures/p4_pa_event_study.png)
 
-When 10% more of a drug's Medicare enrollees face prior authorization, prescriptions fall by about 2% (1.6% across all drugs, 2.2% leaving out the GLP-1 drugs), mostly because fewer prescribers start it. But plans tend to add PA to drugs whose use is already climbing, such as the GLP-1 diabetes and weight drugs in 2024. A simple before-and-after comparison therefore understates the effect.
+When 10% more of a drug's Medicare enrollees face prior authorization, prescriptions fall by about 2% (1.6% across all drugs, 2.2% leaving out the GLP-1 drugs), mostly because fewer prescribers start it. The estimate is about the same (2.3%) when a drug only counts as restricted if every version of it needs PA. But plans tend to add PA to drugs whose use is already climbing, such as the GLP-1 diabetes and weight drugs in 2024. A simple before-and-after comparison therefore understates the effect.
 
 ### 5. Restrictions are rising, and they're about the drug, not the place
 
