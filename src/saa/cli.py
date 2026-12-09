@@ -317,12 +317,9 @@ def platforms_snowflake() -> None:
         typer.echo(f"wrote {p.relative_to(config.REPO_ROOT).as_posix()}")
 
 
-PIPELINE_STAGES: tuple[str, ...] = ("report",)
-
-
 @app.command(name="all")
 def run_all() -> None:
-    """Run every pipeline stage in order. Stages are filled in phase by phase."""
+    """Run every pipeline stage in order (download through Power BI and Snowflake exports)."""
     init_dirs()
     typer.echo(f"data dir: {config.DATA_DIR}")
     ingest_all()
@@ -333,8 +330,7 @@ def run_all() -> None:
     prioritize_run()
     monitor_run()
     powerbi_export()
-    for stage in PIPELINE_STAGES:
-        typer.echo(f"--  {stage}: not implemented yet (see docs/PLAN.md section 7)")
+    platforms_snowflake()
 
 
 if __name__ == "__main__":
