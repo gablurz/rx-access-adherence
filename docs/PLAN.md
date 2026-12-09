@@ -1,6 +1,6 @@
 # PLAN: rx-access-adherence
 
-Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–8 complete.** Last updated 2026-12-08.
+Status: **Phase 0 approved 2026-12-02 with the decisions in section 10. Phases 1–9 complete.** Last updated 2026-12-08.
 
 All file numbers and URLs in section 2 were checked against AHRQ, the data.cms.gov catalog (`data.json`), NLM and HRSA on 2026-12-02. Phase 1 (2026-12-02) confirmed every file and variable against the downloaded data; see [meps_variable_check.md](meps_variable_check.md) and [DATA_SOURCES.md](DATA_SOURCES.md). Section 11 lists what Phases 1–3 changed.
 
@@ -344,7 +344,7 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 
 ---
 
-## 11. Findings that change the plan (Phases 1–8)
+## 11. Findings that change the plan (Phases 1–9)
 
 | Finding | Impact | Change |
 |---|---|---|
@@ -403,3 +403,4 @@ SQL is written in portable ANSI style (no DuckDB-only syntax in gold models), an
 | No Databricks workspace or Snowflake account is available | Phase 8 can't be tested live | Bundle and DDL validated offline (`tests/test_platforms.py`: structure, CLI-command check, sqlglot parse and transpile, views run in DuckDB against the marts); PLATFORMS.md says so |
 | DuckDB needs a real file system, and MEPS person-level files must not reach shared storage | A Spark-native rewrite or a Unity Catalog volume as the data directory would not fit | Databricks job runs the CLI on a single-node cluster with the data directory on local disk; only CMS gold and the gated marts are published |
 | The foreign-key check found two drug classes in `dim_ingredient` / `fact_class_year` with no `dim_class` row (gated on 2024 claims; one class had none) | Power BI would show them under a blank class | `dim_class` gated on formulary listings (as `dim_ingredient` is); class-keyed copies filtered to `dim_class` (7 `fact_class_year` rows for decongestants dropped) |
+| On Python 3.11 the lockfile resolves PuLP 3.3 (PuLP 4 needs 3.12), whose `solve()` returns an int status code | The FRM solver crashed on 3.11, which the project claims to support; local runs on 3.12 never showed it | Found by the first CI run (Ubuntu and Windows, 3.11 and 3.12); the solver now reads the status in both forms. Mypy on 3.11 also needed `pulp` in the untyped-module list |

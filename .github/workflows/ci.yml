@@ -35,8 +35,8 @@ jobs:
       SAA_DATA_DIR: ${{ github.workspace }}/ci-data
       MPLBACKEND: Agg
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # no floating major tag; bump deliberately
         with:
           python-version: ${{ matrix.python }}
           enable-cache: true
