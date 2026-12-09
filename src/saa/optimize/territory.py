@@ -52,7 +52,8 @@ def solve(d: pd.DataFrame, value: str, headcount: int, time_limit: int = 120) ->
     """PuLP / HiGHS solve of the deployment model, maximizing the column `value`."""
     prob = pulp.LpProblem("frm_deployment", pulp.LpMaximize)
     idx = d.index.tolist()
-    # PuLP 4: variables are created through the problem.
+    # Variables are created through the problem (PuLP 4 dropped LpVariable.dicts; PuLP 3.3 has
+    # add_variable too, so this runs on both).
     x = {i: prob.add_variable(f"x_{i}", cat="Binary") for i in idx}
     states = sorted(d["state_fips"].unique())
     n = {
@@ -68,8 +69,15 @@ def solve(d: pd.DataFrame, value: str, headcount: int, time_limit: int = 120) ->
     stats = prob.solve(pulp.HiGHS(msg=False, timeLimit=time_limit, gapRel=1e-4))
     sel = pd.Series({i: (x[i].value() or 0) > 0.5 for i in idx})
     frms = pd.Series({s: int(round(n[s].value() or 0)) for s in states})
-    return Plan(sel, frms, float(pulp.value(prob.objective) or 0.0),
-                str(stats.status_str))  # fmt: skip
+    return Plan(sel, frms, float(pulp.value(prob.objective) or 0.0), _status(stats))
+
+
+def _status(stats: object) -> str:
+    """Solver status text. PuLP 4 (Python 3.12+) returns a result object with `status_str`;
+    PuLP 3 (what the lockfile resolves on Python 3.11) returns an int code for `LpStatus`."""
+    if hasattr(stats, "status_str"):
+        return str(stats.status_str)
+    return str(pulp.LpStatus[stats])  # type: ignore[attr-defined,unused-ignore]
 
 
 def greedy(d: pd.DataFrame, value: str, headcount: int) -> float:
