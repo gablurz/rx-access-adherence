@@ -275,8 +275,8 @@ def benchmarks(d: pd.DataFrame, full: Residuals, theta: float) -> pd.DataFrame:
     for name, cols in BENCHMARKS.items():
         short = residualize(d, controls=[c for c in all_cols if c not in cols])
         th_s = final_stage(short)["theta"]
-        cd2 = max(1 - s2_t / np.var(short.t_res), 0.0)
-        cy2 = max(1 - s2_y / np.var(short.y_res - th_s * short.t_res), 0.0)
+        cd2 = max(float(1 - s2_t / np.var(short.t_res)), 0.0)
+        cy2 = max(float(1 - s2_y / np.var(short.y_res - th_s * short.t_res)), 0.0)
         rows.append({"benchmark": name, "cy2": cy2, "cd2": cd2, "theta_without": th_s,
                      "bias_bound_1x": ovb_bound(full, theta, cy2, cd2) if cd2 < 1 else np.nan,
                      "n_unweighted": int(d["dupersid"].nunique())})  # fmt: skip
