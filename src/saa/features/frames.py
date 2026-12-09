@@ -123,11 +123,18 @@ def _parquet(layer: Path, name: str) -> str:
 
 
 def _query(sql: str) -> pd.DataFrame:
+    """Run a query and sort the rows on every column. DuckDB returns join results in no fixed
+    order, and row order feeds GroupKFold folds and LightGBM bagging, so without this sort the
+    same data gave slightly different models on each rebuild (found by the Phase 9 clean-clone
+    run)."""
     con = duckdb.connect()
     try:
-        return con.execute(sql).df()
+        d = con.execute(sql).df()
     finally:
         con.close()
+    return d.sort_values(list(d.columns), kind="mergesort", na_position="last").reset_index(
+        drop=True
+    )
 
 
 def load_raw(label: str) -> pd.DataFrame:

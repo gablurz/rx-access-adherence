@@ -132,6 +132,7 @@ def run() -> dict[str, Any]:
     county = res["county"].dropna(subset=["fips", "svi_overall"])
     county = county[(county["partd_enrollment"] >= 11) & (county["svi_overall"] >= 0)].copy()
     county["n_unweighted"] = county["partd_enrollment"].round().astype(int)
+    county = county.sort_values(["yr", "fips"])  # fixed order for reproducible exports
     _write(county[["yr", "fips", "state", "county_name", "partd_enrollment", "n_formularies",
                    "afs_all", "afs_specialty", "barrier_specialty", "svi_overall",
                    "whole_county_hpsa", "n_unweighted"]], "afs_county.csv", PBI_DIR)  # fmt: skip

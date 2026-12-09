@@ -292,6 +292,7 @@ def run() -> dict[str, pd.DataFrame]:
     pub["estimate"] = pub["estimate"].where(pub["reliable"])
     pub["se"] = pub["se"].where(pub["reliable"])
     pub = pub[pub["n_unweighted"] >= config.MIN_CELL_SIZE_FOR_EXPORT]
+    pub = pub.sort_values(["population", "period", "drug_class", "metric"], kind="mergesort")
     _write(pub, "p3b_class_profile_meps.csv")
     _write(cms_long, "p3b_class_access_cms.csv")
     condp = cond[cond["n_unweighted"] >= survey.MIN_N_RELIABLE].copy()

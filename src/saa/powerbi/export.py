@@ -97,7 +97,8 @@ def fact_ingredient_year(iy: pd.DataFrame, keys: set[str]) -> pd.DataFrame:
     ].copy()
     d = d.rename(columns={"yr": "contract_year"})
     d["n_unweighted"] = d["n_formularies"]
-    return d[d["n_unweighted"] >= MIN_N].reset_index(drop=True)
+    d = d[d["n_unweighted"] >= MIN_N]
+    return d.sort_values(["contract_year", "ingredient_key"]).reset_index(drop=True)
 
 
 def fact_state_ingredient(si: pd.DataFrame, keys: set[str]) -> pd.DataFrame:

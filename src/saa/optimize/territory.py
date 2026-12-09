@@ -23,11 +23,14 @@ prescribers are chosen.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 import pulp
+
+log = logging.getLogger(__name__)
 
 VISITS_PER_FRM = 240  # about 4 visits a day over 60 field days a quarter
 PATIENTS_PER_VISIT_TIER = 100
@@ -48,7 +51,12 @@ def visits(patients: pd.Series) -> pd.Series:
     return np.ceil(patients / PATIENTS_PER_VISIT_TIER).clip(1, MAX_VISITS).astype(int)
 
 
-def solve(d: pd.DataFrame, value: str, headcount: int, time_limit: int = 120) -> Plan:
+# The hardest case (25 FRMs, friction-aware) takes about 50 s on a laptop. The old 120 s limit
+# was hit in the Phase 9 clean-clone run and returned a plan worse than the greedy check.
+TIME_LIMIT_S = 900
+
+
+def solve(d: pd.DataFrame, value: str, headcount: int, time_limit: int = TIME_LIMIT_S) -> Plan:
     """PuLP / HiGHS solve of the deployment model, maximizing the column `value`."""
     prob = pulp.LpProblem("frm_deployment", pulp.LpMaximize)
     idx = d.index.tolist()
@@ -69,7 +77,10 @@ def solve(d: pd.DataFrame, value: str, headcount: int, time_limit: int = 120) ->
     stats = prob.solve(pulp.HiGHS(msg=False, timeLimit=time_limit, gapRel=1e-4))
     sel = pd.Series({i: (x[i].value() or 0) > 0.5 for i in idx})
     frms = pd.Series({s: int(round(n[s].value() or 0)) for s in states})
-    return Plan(sel, frms, float(pulp.value(prob.objective) or 0.0), _status(stats))
+    status = _status(stats)
+    if status != "Optimal":
+        log.warning("FRM MIP (%s, %d FRMs) stopped with status %s", value, headcount, status)
+    return Plan(sel, frms, float(pulp.value(prob.objective) or 0.0), status)
 
 
 def _status(stats: object) -> str:
@@ -121,7 +132,8 @@ def evaluate(d: pd.DataFrame, plan: Plan, headcount: int, name: str) -> dict[str
 
 def run(d: pd.DataFrame, headcounts: tuple[int, ...] = HEADCOUNTS) -> dict[str, pd.DataFrame]:
     """Friction-aware plan vs top-volume baseline at each headcount."""
-    d = d.reset_index(drop=True).copy()
+    # A fixed row order, so tied optima resolve the same way on every run.
+    d = d.sort_values(list(d.columns), kind="mergesort").reset_index(drop=True)
     d["visits"] = visits(d["patients"])
     rows, alloc = [], []
     for h in headcounts:

@@ -44,6 +44,9 @@ LGB_PARAMS: dict[str, object] = {
     "cat_smooth": 20,
     "verbose": -1,
     "seed": SEED,
+    # Same result on every run with the same data (with the sorted frames in features.frames).
+    "deterministic": True,
+    "force_row_wise": True,
 }
 MODEL_DIR = config.DATA_DIR / "models"
 
